@@ -1,5 +1,4 @@
 using Expenses.Domain.Budget;
-using Expenses.Domain.Budget.Amounts;
 
 namespace Expenses.Application.Features.Budget.Queries.GetBudget;
 
@@ -13,5 +12,5 @@ public sealed record SpendingLimitItem(
     string Name,
     LimitPeriod Period,
     decimal Amount,
-    IReadOnlyList<AmountStep> Amounts,
+    IReadOnlyList<AmountStepItem> Amounts,
     IReadOnlyList<Guid> CategoryIds);

@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using BuildingBlocks.Domain.Modeling;
 
-namespace ArchitectureTests.Boundaries;
+namespace ArchitectureTests.DomainModel;
 
 /// <summary>
 /// Every entity has its own id type, and the Domain holds no bare <see cref="Guid"/>: a <c>NoteId</c> cannot be passed

@@ -34,7 +34,7 @@ Code: [`src/Modules/Notifications`](../../src/Modules/Notifications). Schema: `n
 | Expenses of the week (Monday–Sunday) and the month so far | Sunday 20:00–23:59 | family group, or both people |
 | Full month summary | last day of the month 20:00–23:59, catch-up on the 1st until 11:59 | family group, or both people |
 
-A message with nothing to say (no tasks for today, an empty list) is not sent. A window that no tick hit is skipped. Every keyed tick first records its time (`scheduler_heartbeat`); the status
+A message with nothing to say (no tasks for today, an empty list) is not sent. A window that no tick hit is skipped. Every keyed tick first records its time (`scheduler_heartbeats`); the status
 reports `schedulerSilent` when no tick came for over an hour, and the «Телеграм» page shows it in red.
 The personal and the common morning messages leave in the same outbox tick, so their order in Telegram is not
 guaranteed. Audit: [notifications/001 audit](../specs/notifications/001-telegram-bot/audit.md).

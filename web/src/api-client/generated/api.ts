@@ -1128,7 +1128,7 @@ export interface components {
          * @description One step of a limit's amounts: the amount that applies from From (the first day of a month, or
          *     of a quarter for a quarterly limit) until the next step.
          */
-        AmountStep: {
+        AmountStepItem: {
             /** Format: date */
             from: string;
             /** Format: double */
@@ -1173,7 +1173,7 @@ export interface components {
             version: number;
             /** Format: double */
             monthlyLimit: number;
-            monthlyLimits: components["schemas"]["AmountStep"][];
+            monthlyLimits: components["schemas"]["AmountStepItem"][];
             /** Format: double */
             savingsGoal: number;
             /** Format: date */
@@ -2094,7 +2094,7 @@ export interface components {
             period: components["schemas"]["LimitPeriod"];
             /** Format: double */
             amount: number;
-            amounts: components["schemas"]["AmountStep"][];
+            amounts: components["schemas"]["AmountStepItem"][];
             categoryIds: string[];
         };
         SpendingLimitRequest: {

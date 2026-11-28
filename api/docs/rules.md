@@ -21,6 +21,12 @@ names the test for each rule and the reason for each rule that is review only
   (`new NoteId(c.Id)`), a query compares typed ids and unwraps `.Value` only in the final projection.
   `ModuleDbContext` maps the ids to `uuid` columns by convention ([ADR 0047](decisions/0047-typed-ids-for-every-entity.md)).
   **(tested)**
+- A value object (a value without an identity: an amount step, a parsed line, a profile) is a `readonly record struct`;
+  one that holds a collection writes its own `Equals` over the items. The Domain has no record classes and no class
+  with value equality ([ADR 0048](decisions/0048-value-objects-and-checked-aggregate-roots.md)). **(tested)**
+- Every stored Domain type is an `Entity<TId>`; aggregate roots carry `IAggregateRoot`, only roots get a `DbSet`, and
+  every other entity is held by its root and changed through it. HTTP responses carry Application read records, not
+  Domain values ([ADR 0048](decisions/0048-value-objects-and-checked-aggregate-roots.md)). **(tested)**
 - Folders follow features and aggregates, never kinds of classes: `Features/Products/Commands/CreateProduct/`, not
   `Handlers/` or `Services/`. Names such as `Shared`, `Common`, `Helpers`, `Utils`, `Services`, `Entities` are not
   allowed as folders. **(tested)**
@@ -144,8 +150,10 @@ push. "Review only" rules are checked by the audit of each feature.
 | Host calls `Add<Module>Module` / `Map<Module>Module` for every module | `Hosting/HostRulesTests.The_Host_AddsAndMapsEveryModule…` |
 | Host validates scopes and the build in every environment | `HostRulesTests.The_Host_ValidatesScopesAndTheBuild_InEveryEnvironment`; every integration test boots the host with it |
 | No background threads; scheduled work is an HTTP endpoint | `HostRulesTests.Nothing_RunsInTheBackground` (allow-list: `DatabaseStartup`, a development-only startup step) |
-| No public setters in `Domain` | `Boundaries/DomainEncapsulationTests.Domain_Properties_HaveNoPublicSetters` |
-| Typed ids: each entity its own id type, no bare `Guid` in `Domain` | `Boundaries/TypedIdTests.Every_Entity_HasItsOwnTypedId`, `.Entities_DoNotShare_AnIdType`, `.The_Domain_HoldsNoBareGuid`; the mapping keeps the schema (`DataOwnershipTests.The_Migrations_MatchTheModel`) |
+| No public setters in `Domain` | `DomainModel/DomainEncapsulationTests.Domain_Properties_HaveNoPublicSetters` |
+| Typed ids: each entity its own id type, no bare `Guid` in `Domain` | `DomainModel/TypedIdTests.Every_Entity_HasItsOwnTypedId`, `.Entities_DoNotShare_AnIdType`, `.The_Domain_HoldsNoBareGuid`; the mapping keeps the schema (`DataOwnershipTests.The_Migrations_MatchTheModel`) |
+| Value objects are `readonly record struct`, no record classes or value-equal classes in `Domain` | `DomainModel/ValueObjectTests.The_Domain_HoldsNoRecordClasses`, `.Record_Structs_AreReadOnly`, `.No_Class_ComparesItselfByValue` |
+| Stored Domain types are entities, roots marked, `DbSet` only for roots, parts held by a root | `DomainModel/AggregateRootTests.Every_StoredDomainType_IsAnEntity`, `.Only_AggregateRoots_HaveADbSet`, `.Every_AggregateRoot_IsAnEntity`, `.Every_Part_IsHeldByItsRoot` |
 | One schema per module, only own types, no FK across schemas | `Boundaries/DataOwnershipTests.A_Module_MapsOnlyItsOwnTypes_InItsOwnSchema` |
 | Migrations match the model | `DataOwnershipTests.The_Migrations_MatchTheModel` |
 | At most six code files per folder | `Structure/FolderRulesTests.A_Folder_HoldsAtMostSixCodeFiles` (`src`, `tests`) |

@@ -16,8 +16,8 @@ public sealed class DigestInputsReader(ITodosDigest todos, IGiftsDigest gifts, I
     public async Task<DigestInputs> ReadAsync(IReadOnlyCollection<DueSlot> slots, DateOnly today, CancellationToken cancellationToken)
     {
         bool Due(DigestKind kind) => slots.Any(s => s.Kind == kind);
-        var week = slots.FirstOrDefault(s => s.Kind == DigestKind.ExpensesWeek);
-        var month = slots.FirstOrDefault(s => s.Kind == DigestKind.ExpensesMonth);
+        var week = Slot(slots, DigestKind.ExpensesWeek);
+        var month = Slot(slots, DigestKind.ExpensesMonth);
 
         return new DigestInputs(
             Todos: Due(DigestKind.TodosMorning) || Due(DigestKind.TodosCommon) ? await todos.ListActiveAsync(cancellationToken) : null,
@@ -25,8 +25,12 @@ public sealed class DigestInputsReader(ITodosDigest todos, IGiftsDigest gifts, I
                 ? await gifts.ListPurchasesDueAsync(today, today.AddDays(GiftReminderDays), cancellationToken)
                 : null,
             Shopping: Due(DigestKind.ShoppingEvening) ? await shopping.ListNeededAsync(cancellationToken) : null,
-            Week: week is null ? null : await expenses.GetPeriodAsync(week.From, week.To, cancellationToken),
-            WeekMonth: week is null ? null : await expenses.GetMonthAsync(week.To.Year, week.To.Month, cancellationToken),
-            Month: month is null ? null : await expenses.GetMonthAsync(month.From.Year, month.From.Month, cancellationToken));
+            Week: week is { } w ? await expenses.GetPeriodAsync(w.From, w.To, cancellationToken) : null,
+            WeekMonth: week is { } wm ? await expenses.GetMonthAsync(wm.To.Year, wm.To.Month, cancellationToken) : null,
+            Month: month is { } m ? await expenses.GetMonthAsync(m.From.Year, m.From.Month, cancellationToken) : null);
     }
+
+    /// <summary>The due slot of <paramref name="kind"/>, or null when it is not due.</summary>
+    private static DueSlot? Slot(IEnumerable<DueSlot> slots, DigestKind kind) =>
+        slots.Where(s => s.Kind == kind).Select(s => (DueSlot?)s).FirstOrDefault();
 }

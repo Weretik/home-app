@@ -22,9 +22,8 @@ internal sealed class SessionAuthenticationHandler(
         if (MemberClaims.BearerToken(Request) is not { } token)
             return AuthenticateResult.NoResult();
 
-        var member = await authenticator.AuthenticateAsync(token, Context.RequestAborted);
-        return member is null
-            ? AuthenticateResult.Fail("The session is not active.")
-            : AuthenticateResult.Success(new AuthenticationTicket(MemberClaims.Principal(member, Scheme.Name), Scheme.Name));
+        return await authenticator.AuthenticateAsync(token, Context.RequestAborted) is { } member
+            ? AuthenticateResult.Success(new AuthenticationTicket(MemberClaims.Principal(member, Scheme.Name), Scheme.Name))
+            : AuthenticateResult.Fail("The session is not active.");
     }
 }

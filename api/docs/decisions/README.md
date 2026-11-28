@@ -55,6 +55,7 @@ database server) live in [../../docs/decisions](../../../docs/decisions/README.m
 | 0045 | [The deploy check reads with its own key; the scheduler key only runs the ticks](0045-separate-deploy-check-key.md) |
 | 0046 | [A session ends 90 days after sign-in at the latest; a member can sign out everywhere](0046-session-max-age-and-sign-out-everywhere.md) |
 | 0047 | [Every entity has its own typed id](0047-typed-ids-for-every-entity.md) |
+| 0048 | [Value objects are record structs, aggregate roots are checked](0048-value-objects-and-checked-aggregate-roots.md) |
 
 ## Decisions that must have a record
 

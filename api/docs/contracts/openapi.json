@@ -5887,7 +5887,7 @@
           }
         }
       },
-      "AmountStep": {
+      "AmountStepItem": {
         "required": [
           "from",
           "amount"
@@ -6001,7 +6001,7 @@
           "monthlyLimits": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AmountStep"
+              "$ref": "#/components/schemas/AmountStepItem"
             }
           },
           "savingsGoal": {
@@ -8628,7 +8628,7 @@
           "amounts": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AmountStep"
+              "$ref": "#/components/schemas/AmountStepItem"
             }
           },
           "categoryIds": {
