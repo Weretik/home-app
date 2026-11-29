@@ -6,8 +6,7 @@ namespace Notifications.Infrastructure.Persistence;
 
 /// <summary>
 /// <c>notifications.scheduler_heartbeats</c>: exactly one row, seeded by the migration, updated by every tick. It replaced
-/// <c>scheduler_heartbeat</c> with its <c>int</c> key; the old table stays for the previous release until a later
-/// migration drops it.
+/// <c>scheduler_heartbeat</c> with its <c>int</c> key (ADR 0048).
 /// </summary>
 internal sealed class SchedulerHeartbeatConfiguration : IEntityTypeConfiguration<SchedulerHeartbeat>
 {
