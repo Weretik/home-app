@@ -1,5 +1,3 @@
-using Expenses.Domain.Budget.Amounts;
-
 namespace Expenses.Application.Features.Budget.Queries.GetBudget;
 
 /// <summary>
@@ -9,7 +7,7 @@ namespace Expenses.Application.Features.Budget.Queries.GetBudget;
 public sealed record BudgetView(
     uint Version,
     decimal MonthlyLimit,
-    IReadOnlyList<AmountStep> MonthlyLimits,
+    IReadOnlyList<AmountStepItem> MonthlyLimits,
     decimal SavingsGoal,
     DateOnly LimitsFrom,
     IReadOnlyList<SpendingLimitItem> Limits);

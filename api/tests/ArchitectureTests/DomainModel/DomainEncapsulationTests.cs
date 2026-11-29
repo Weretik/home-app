@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace ArchitectureTests.Boundaries;
+namespace ArchitectureTests.DomainModel;
 
 /// <summary>Aggregates change only through their methods, so every business rule has one home.</summary>
 public sealed class DomainEncapsulationTests

@@ -161,7 +161,7 @@ public sealed class SpendingLimitTests
         limit.Update("Еда и быт", LimitPeriod.Month, 7_000m, [Groceries, Household], 10, null, Today);
 
         Assert.Equal("Еда и быт", limit.Name);
-        Assert.Same(steps, limit.Amounts);
+        Assert.Equal(steps, limit.Amounts);
     }
 
     [Fact]

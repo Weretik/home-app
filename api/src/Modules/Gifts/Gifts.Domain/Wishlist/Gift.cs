@@ -173,9 +173,8 @@ public sealed class Gift : Entity<GiftId>, IAggregateRoot
     internal static string? Normalize(string? text) =>
         string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-    private static bool IsVariant(VariantDraft? variant) =>
-        variant is not null
-        && variant.Link is not null
+    private static bool IsVariant(VariantDraft variant) =>
+        variant.Link is not null
         && IsLink(variant.Link)
         && Normalize(variant.Title) is not { Length: > MaxNameLength }
         && (variant.Price is null || IsPrice(variant.Price.Value));

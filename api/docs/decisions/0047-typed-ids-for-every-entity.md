@@ -24,7 +24,7 @@ it in every module at once.
 - Persistence: `ModuleDbContext` maps every typed id of the module's Domain with `TypedIdConventions.AddTypedIds`
   (a value converter per id type, also as the default mapping for query and raw SQL parameters). The columns stay
   `uuid`, so there is no migration; `DataOwnershipTests.The_Migrations_MatchTheModel` proves it.
-- `ArchitectureTests/Boundaries/TypedIdTests` fails when an entity uses a bare or shared id type, or when a Domain type
+- `ArchitectureTests/DomainModel/TypedIdTests` (moved there by [ADR 0048](0048-value-objects-and-checked-aggregate-roots.md)) fails when an entity uses a bare or shared id type, or when a Domain type
   has a `Guid` field, property, parameter or return value.
 
 ## Options considered

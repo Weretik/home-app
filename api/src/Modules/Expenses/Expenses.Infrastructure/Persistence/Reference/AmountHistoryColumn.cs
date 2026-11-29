@@ -22,7 +22,7 @@ internal static class AmountHistoryColumn
         json => Read(json));
 
     public static readonly ValueComparer<AmountHistory> Comparer = new(
-        (a, b) => a == null ? b == null : a.Equals(b),
+        (a, b) => a.Equals(b),
         history => history.GetHashCode(),
         history => history);
 
