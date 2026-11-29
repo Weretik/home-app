@@ -47,4 +47,5 @@ Vitaliy decided on 2026-11-28 to finish F7.
 
 - A nullable value object is `Nullable<T>`: code reads it with `is { } value` instead of a null check on a reference.
 - A new value type, entity or `DbSet` that breaks the rules fails the architecture tests.
-- One follow-up migration drops `notifications.scheduler_heartbeat` after this change is deployed.
+- The follow-up migration `DropOldSchedulerHeartbeat` drops `notifications.scheduler_heartbeat` after this change is
+  deployed.
