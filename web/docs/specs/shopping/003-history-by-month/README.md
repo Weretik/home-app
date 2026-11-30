@@ -5,7 +5,7 @@
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md),
   [design rules](../../../design.md), feature [001](../001-shopping-list/README.md) (R-10 history, R-15 states)
 - **Status:** implemented, audited
-- **Owner:** Vitaliy · **Created:** 2026-11-26 · **Updated:** 2026-11-26
+- **Owner:** product owner · **Created:** 2026-11-26 · **Updated:** 2026-11-26
 - **Backend SDD:** none: the existing `listShoppingHistory` (newest bought first, paged) is enough
 
 The «История» tab groups its days under months, so a long history reads like a diary: «Ноябрь 2026 · 38 покупок»,

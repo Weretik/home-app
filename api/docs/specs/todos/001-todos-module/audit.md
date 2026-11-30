@@ -84,7 +84,7 @@ not caused by this module).
   time, create as `Done` stamps it (unit tests).
 - **R-012 active order:** priority rank, due date with nulls last, creation, id (integration test).
 - **R-013:** `KyivCalendar` (`Europe/Kyiv`, fallback ids), unit tests around midnight UTC; overdue / due today
-  counted only for active tasks; three assignees always present in order Maria, Vitaliy, Shared.
+  counted only for active tasks; three assignees always present in order member A, member B, Shared.
 - **Summary focus:** overdue by due date, then today, then other `Urgent`; archived never; at most 8 (unit and
   integration tests).
 - **Rate limiting (R-015):** all 10 writes have `RequireRateLimiting(PublicWrite)` and list `429`; integration test

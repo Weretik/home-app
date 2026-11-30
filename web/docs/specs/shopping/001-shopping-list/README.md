@@ -7,13 +7,13 @@
 - **Domain:** shopping
 - **Product brief:** `/mnt/project-files/home-app/specs/shopping-module.md` (scope, UX, endpoint names)
 - **Status:** accepted, implemented
-- **Owner:** Виталий
+- **Owner:** product owner
 - **Created / updated:** 2026-11-26
 
-The shared shopping list of two people replaces the Google Sheet «🛒 Список покупок» and its Telegram bot: quick add
+The shared shopping list of the family members replaces the Google Sheet «🛒 Список покупок» and its Telegram bot: quick add
 from text, a list grouped by store department with big checkboxes that both phones see within 20 seconds, the cart and
 its history, frequent items, and the department dictionary moved into settings. The home page gets a «Покупки»
-summary. No sign-in: «Я: Виталий / Маша» is chosen once per device.
+summary. No sign-in: «Я: учасник Б / учасник А» is chosen once per device.
 
 ## State
 

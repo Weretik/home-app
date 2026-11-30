@@ -5,7 +5,7 @@ Status: accepted, 2026-11-26
 ## Context
 
 The old Apps Script bots reminded the family of their to-dos, the shopping list and the budget. With the data now on
-the site, Vitaliy wants one bot for the site: a weekly and a monthly expenses summary, a morning to-do digest for each
+the site, the owner wants one bot for the site: a weekly and a monthly expenses summary, a morning to-do digest for each
 person plus a common one, an evening shopping list reminder and a reminder to buy a gift two weeks before its date.
 The API runs on App Service F1, which has no Always On: the process sleeps when idle, so it cannot keep a long-polling
 loop (`getUpdates`) or an in-process timer. The specification is

@@ -4,7 +4,7 @@
 - **Application:** `web/`
 - **Domain:** identity, page «Профіль»
 - **Status:** implemented, audited
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-28
 - **Backend counterpart:** [api identity 003](../../../../../api/docs/specs/identity/003-session-limit-and-sign-out-everywhere/README.md)
 - **Decision:** [api ADR 0046](../../../../../api/docs/decisions/0046-session-max-age-and-sign-out-everywhere.md)

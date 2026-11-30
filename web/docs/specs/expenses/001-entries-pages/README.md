@@ -5,7 +5,7 @@
 - **Project architecture source:** [web architecture](../../../architecture.md), [web rules](../../../rules.md), [design rules](../../../design.md)
 - **Domain:** expenses
 - **Status:** **retroactive, describes implemented behavior** — implemented in PR #7 `824799b`, PR #8 `12ba66c`, period filter in PR #9 `b6fb5d7`
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Updated:** 2026-11-26
 - **Backend counterpart:** [api 001](../../../../../api/docs/specs/expenses/001-entries-and-sheet-import/README.md)

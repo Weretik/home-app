@@ -15,7 +15,7 @@
 
 [quality-targets.md](../../../architecture/quality-targets.md) exists; every value is still *proposed, to confirm*
 and *not measured* (recorded there, not repeated here). The module is not on a hot path: hundreds of notes, about ten
-categories, two users. The file had no line for Notes; one was added (AF-004). No speed verdict beyond that.
+categories, a family. The file had no line for Notes; one was added (AF-004). No speed verdict beyond that.
 
 ## Boundaries and layers
 
@@ -71,11 +71,11 @@ No side effect leaves the transaction, so no outbox. Reads are `AsNoTracking` pr
 | --- | --- | --- | --- | --- |
 | AF-001 | Medium | The Notes enum `Person` gave the OpenAPI schema `Person`, which Expenses, Shopping and Todos already produce: four types silently became one schema with Expenses' description, and a later change to any one of them would change the others' contract. `ContractSchemaNameTests` checked only records. | `Notes.Domain/Notes/Person.cs`, `openapi.json` `#/components/schemas/Person` | fixed: renamed to `NotePerson` (schema `NotePerson`, same values); `ContractSchemaNameTests` gained `Enums_HaveNames_NoOtherModuleUses` and `Shared_EnumNames_KeepTheSameMembers_InEveryModule`; a probe enum `Person` in Notes makes the test fail. Docs: design, module page, rules. The web client must be regenerated (web half). |
 | AF-002 | Low | Expenses, Shopping and Todos still share the schema `Person` (identical members `Vitaliy`, `Maria`). | `Expenses.Domain/Parties/Person.cs`, `Shopping.Domain/Items/Person.cs`, `Todos.Domain/Parties/Person.cs` | accepted: outside this feature; renaming changes three modules' contract and the web client. The new test allows exactly these three modules and fails if their members ever differ or a fourth module joins. |
-| AF-003 | Low | A category deleted between the "category exists" check and the save of `createNote` / `updateNote` makes the foreign key fail; `ModuleDbContext` maps only unique violations, so the answer is `500`, not `404`. | `CreateNoteHandler`, `UpdateNoteHandler`, `BuildingBlocks.Infrastructure/Persistence/ModuleDbContext.cs` | accepted: a window of milliseconds between two people; a retry answers `404`; Todos has the same shape. A fix belongs to BuildingBlocks (map foreign-key violations), not to this module. |
+| AF-003 | Low | A category deleted between the "category exists" check and the save of `createNote` / `updateNote` makes the foreign key fail; `ModuleDbContext` maps only unique violations, so the answer is `500`, not `404`. | `CreateNoteHandler`, `UpdateNoteHandler`, `BuildingBlocks.Infrastructure/Persistence/ModuleDbContext.cs` | accepted: a window of milliseconds between the family members; a retry answers `404`; Todos has the same shape. A fix belongs to BuildingBlocks (map foreign-key violations), not to this module. |
 | AF-004 | Low | `quality-targets.md` had no line on the Notes load and volume. | `architecture/quality-targets.md` | fixed: a Notes note (volumes, one query each, measure before an index or paging). |
 | AF-005 | Low | The design and ADR 0039 said the search is `ILIKE`; the code runs `LIKE` on lower-cased columns with lower-cased patterns (same result). | `ListNotesHandler`, `SearchPattern` | fixed: design and ADR 0039 now describe the code. |
-| AF-006 | Low | Personal data: preferences and facts about two named people, kept without a retention period. | `notes.notes` | accepted: the purpose of the module (ADR 0039); visible only to the two members (closed by default, `NotesAccessApiTests`); a note is deleted for good on request. |
-| AF-007 | Low | No action journal beyond `created_by`, `updated_by`, `updated_at_utc`; a deleted note leaves no trace. | `Note` | accepted: two users editing shared notes; who wrote and who changed last is what the list shows (R-008). |
+| AF-006 | Low | Personal data: preferences and facts about two named people, kept without a retention period. | `notes.notes` | accepted: the purpose of the module (ADR 0039); visible only to the members (closed by default, `NotesAccessApiTests`); a note is deleted for good on request. |
+| AF-007 | Low | No action journal beyond `created_by`, `updated_by`, `updated_at_utc`; a deleted note leaves no trace. | `Note` | accepted: a family editing shared notes; who wrote and who changed last is what the list shows (R-008). |
 
 ## Architecture records
 
@@ -93,7 +93,7 @@ No side effect leaves the transaction, so no outbox. Reads are `AsNoTracking` pr
 | Scenario or rule | Test |
 | --- | --- |
 | SC-001, R-008 | `NotesItemsApiTests.Vitaliy_WritesAboutMasha_AndTheListSaysWhoWroteIt`, `The_Author_ComesFromTheSession_NotFromTheRequest`; `NoteAuthorsTests`; `CurrentMemberTests` |
-| SC-002, R-013 | `NotesItemsApiTests` (Masha's note), `NotesListApiTests.Filters_Combine_Person_Kinds_AndCategory` |
+| SC-002, R-013 | `NotesItemsApiTests` (member A's note), `NotesListApiTests.Filters_Combine_Person_Kinds_AndCategory` |
 | SC-003 | `NotesItemsApiTests.Masha_Edits_VitaliysNote_AndBecomesTheLastEditor`; `NoteTests.Update_…` |
 | SC-004, R-009 | `NotesItemsApiTests.A_Stale_Version_AnswersConflict_ForAnEdit_AndADelete` |
 | SC-005, R-006, R-011 | `NotesCategoriesApiTests.A_Category_IsCreated_Renamed_AndDeleted_ItsNotesStay_WithoutACategory`; `NoteCategoryTests` |

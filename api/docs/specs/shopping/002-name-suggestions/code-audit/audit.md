@@ -28,7 +28,7 @@
 ## Step 0: quality targets
 
 [`docs/architecture/quality-targets.md`](../../../../architecture/quality-targets.md): read P95 / P99 300 / 800 ms
-(proposed, not measured), peak under 1 request per second for 2 people, data volume stated for Expenses only.
+(proposed, not measured), peak under 1 request per second for a family, data volume stated for Expenses only.
 This feature is on the quick-add path: at most one request per 200 ms typing pause per person, so a few requests a
 second at the very peak. Expected work per request: four short statements (top names, latest rows, settings,
 in-list keys). On the local database the top-names statement took 0.15 ms over 66 rows with a sequential scan;

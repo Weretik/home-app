@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to see, add, change and delete our expenses and incomes on my phone, so that we no longer
+As either member, I want to see, add, change and delete our expenses and incomes on my phone, so that we no longer
 open the Google Sheet.
 
 ## In scope (implemented)

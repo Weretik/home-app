@@ -18,7 +18,7 @@ read by due date instead.
   Today is the date in Europe/Kyiv, as on the backend. `/todos/archive` («Архив») lists done and cancelled tasks,
   newest completion first, with «Вернуть». `/todos/settings` (the gear) holds the categories. Tabs and gear as in
   [ADR 0006](0006-section-pages-as-tabs-with-state-in-the-url.md).
-- The filters (`?who=&category=&q=`) live in the URL and are kept across the two tabs. «Маша» and «Виталий» also show
+- The filters (`?who=&category=&q=`) live in the URL and are kept across the two tabs. «учасник А» and «учасник Б» also show
   the shared tasks, as the sheet's per-person tabs did; the search writes the URL 300 ms after typing stops.
 - A quick-add field sits on top of the list: Enter adds a task for the chosen «Кому» («Общее» for «Все»), Обычно,
   without a date, with an `Idempotency-Key` that is renewed after each success, so the same title added twice on

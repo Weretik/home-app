@@ -5,7 +5,7 @@
 ## Context
 
 The site replaces several Google Sheets and Telegram bots (expenses, shopping list, to-dos, gift wishlist) and may
-grow. Vitaliy already has [fullstack-modular-template](https://github.com/Weretik/fullstack-modular-template): a .NET
+grow. Member B already has [fullstack-modular-template](https://github.com/Weretik/fullstack-modular-template): a .NET
 modular monolith with a React frontend, used as the base for real projects. A first version of this repository
 simplified it (one API project, no layers); that was dropped on purpose so that growth does not mean a rewrite.
 

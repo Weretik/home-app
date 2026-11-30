@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to see how much is in the jar, what moved this month and how far we are from our goal.
+As either member, I want to see how much is in the jar, what moved this month and how far we are from our goal.
 
 ## In scope (implemented)
 

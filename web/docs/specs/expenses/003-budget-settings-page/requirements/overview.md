@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to change our limits and the jar's goal on the site, so that the summary compares against
+As either member, I want to change our limits and the jar's goal on the site, so that the summary compares against
 our current plan.
 
 ## In scope (implemented)

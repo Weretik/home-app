@@ -4,8 +4,8 @@ Status: accepted, 2026-11-27
 
 ## Context
 
-The site was written with Russian texts, the language of the old sheets and bots. Vitaliy asked for the whole interface
-in Ukrainian (2026-11-27). Two people use the site; nobody asked for a language switch.
+The site was written with Russian texts, the language of the old sheets and bots. The owner asked for the whole interface
+in Ukrainian (2026-11-27). Family members use the site; nobody asked for a language switch.
 
 ## Decision
 

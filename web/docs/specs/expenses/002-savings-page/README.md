@@ -5,7 +5,7 @@
 - **Project architecture source:** [web architecture](../../../architecture.md), [web rules](../../../rules.md), [design rules](../../../design.md)
 - **Domain:** expenses
 - **Status:** **retroactive, describes implemented behavior** — implemented in PR #8 `12ba66c`, goal card in PR #9 `b6fb5d7`
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Updated:** 2026-11-26
 - **Backend counterpart:** [api 002](../../../../../api/docs/specs/expenses/002-savings-jar/README.md)

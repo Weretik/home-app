@@ -1,6 +1,6 @@
 # Todos module
 
-The family's to-do list: Masha and Vitaliy give tasks to themselves, to each other or to both, break them into steps,
+The family's to-do list: the family members give tasks to themselves, to each other or to both, break them into steps,
 change their status and priority, sort them by categories and find finished ones in an archive. It replaces the Google
 Sheet «✅ Список дел» (sheet «Все дела») and its Telegram bot. The module was added in
 [ADR 0030](../decisions/0030-todos-module-model.md) from the specification [specs/todos/001-todos-module](../specs/todos/001-todos-module/README.md).
@@ -75,7 +75,7 @@ escaped `LIKE` on `lower(title)`. Date filters (R-017): `dueFrom` / `dueTo` (bot
 the archive `completedFrom` / `completedTo` are Kyiv days, turned into UTC bounds from Kyiv midnight to the midnight
 after the last day (`KyivCalendar.StartOfDayInKyiv`).
 
-Summary (R-013): "today" is the date in `Europe/Kyiv`. Per assignee (always Maria, Vitaliy, Shared in that order):
+Summary (R-013): "today" is the date in `Europe/Kyiv`. Per assignee (always member A, member B, Shared in that order):
 active tasks, overdue (active with a due date before today) and due today. `doneLast7Days` counts tasks with status
 `Done` completed in the last seven days. `focus` holds at most 8 active tasks: overdue by due date, then due today,
 then the other `Urgent` ones, each group in list order (`SummaryFocus`, unit tested). The database applies the same
@@ -171,10 +171,10 @@ once through the SQL script `todos-import.sql`, kept with the other import scrip
    `INSERT … ON CONFLICT (import_key) DO NOTHING`, so running it again adds nothing twice.
 3. Check: the active list shows the open rows, the archive the done ones.
 
-Mapping: Чьё Маша / Виталий / Общее → `assignee` `Maria` / `Vitaliy` / `Shared`; Статус empty or Ждёт → `Todo`,
+Mapping: Чьё учасник А / учасник Б / Общее → `assignee` `Maria` / `Vitaliy` / `Shared`; Статус empty or Ждёт → `Todo`,
 Сделано → `Done`, Не актуально → `Cancelled`; Приоритет «1 🔥…» → `Urgent`, «2 ⭐…» → `High`, «3 💭…» → `Low`, empty
 → `Normal`; Добавил(а) → `author`; Добавлено / Выполнено (Kyiv time) → `created_at_utc` (also `updated_at_utc`) /
-`completed_at_utc`; ID → `import_key`; a «Виталию:» / «Маше:» prefix the old bot left in a title is dropped. The
+`completed_at_utc`; ID → `import_key`; a «учасник Б:» / «Маше:» prefix the old bot left in a title is dropped. The
 script sets `id` itself (any unique uuid, for example `gen_random_uuid()`); `xmin` is managed by PostgreSQL.
 
 ## Tests

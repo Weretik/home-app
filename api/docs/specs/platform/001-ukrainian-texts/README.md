@@ -3,12 +3,12 @@
 - **Service:** `api/`, modules Notifications, Todos, Gifts, Shopping, Expenses
 - **Architecture source:** [architecture](../../../architecture/README.md), [rules](../../../rules.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Frontend SDD:** [web/docs/specs/platform/001-ukrainian-interface](../../../../../web/docs/specs/platform/001-ukrainian-interface/README.md)
   · **Words:** [glossary](../../../../../web/docs/specs/platform/001-ukrainian-interface/glossary.md)
 - **Decision:** [ADR 0037](../../../decisions/0037-ukrainian-user-facing-texts.md)
 
-Vitaliy, 2026-11-27: the whole interface in Ukrainian, which includes what the Telegram bot sends and the messages the
+the owner, 2026-11-27: the whole interface in Ukrainian, which includes what the Telegram bot sends and the messages the
 API returns for the site to show. Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`),
 condensed: no contract, schema or data change.
 
@@ -16,7 +16,7 @@ condensed: no contract, schema or data change.
 
 | ID     | Requirement |
 | ------ | ----------- |
-| FR-001 | Every Telegram message, button and command reply the bot writes is Ukrainian: `/start` and the «Хто ви?» buttons («Я Віталій», «Я Маша»), link replies, the test message «✅ Бот на зв’язку», the morning to-dos, the evening shopping list, the weekly and monthly expenses summaries, the gift reminders. |
+| FR-001 | Every Telegram message, button and command reply the bot writes is Ukrainian: `/start` and the «Хто ви?» buttons («Я учасник Б», «Я учасник А»), link replies, the test message «✅ Бот на зв’язку», the morning to-dos, the evening shopping list, the weekly and monthly expenses summaries, the gift reminders. |
 | FR-002 | The schedule titles and «when» texts the API returns for the «Телеграм» page are Ukrainian. |
 | FR-003 | Problem details the site shows (`title`, `detail`, validation messages, domain error messages) are Ukrainian. Error `code`s do not change. |
 | FR-004 | Texts the API creates as data from now on are Ukrainian: the to-do made from a gift («Купити подарунок …»). Rows already stored stay as they are. |

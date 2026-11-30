@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to open a month and see what came in, what went out, how much is left in each limit and
+As either member, I want to open a month and see what came in, what went out, how much is left in each limit and
 per day, and where the jar stands, so that the sheet's «Сводка» tab is no longer needed.
 
 ## In scope (implemented)

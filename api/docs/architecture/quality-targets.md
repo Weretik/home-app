@@ -1,6 +1,6 @@
 # Quality targets
 
-The numbers a design, a review or an audit of home-app (API and web) is measured against. Vitaliy set the order of
+The numbers a design, a review or an audit of home-app (API and web) is measured against. The owner set the order of
 importance and confirmed every threshold on 2026-11-27: **security → offline use → cost → ease of change → speed**.
 Each target is a scenario: situation → what must happen → threshold → how it is checked. A feature on a hot path
 states its expected load against these targets in its SDD; a review marks each target met, partly met, missed or
@@ -13,7 +13,7 @@ The latest review against these targets: [architecture review, 2026-11-29, after
 
 | Id | Attribute | Situation | What must happen | Threshold | How it is checked | Current value |
 | --- | --- | --- | --- | --- | --- | --- |
-| SEC1 | Security | anyone but Masha and Vitaliy opens the site or the API | sees and changes nothing | 100 % of requests without a session get `401`, except the listed anonymous endpoints | `AuthorizationRulesTests` and a manual call without a token | met (2026-11-27) |
+| SEC1 | Security | anyone but the family members opens the site or the API | sees and changes nothing | 100 % of requests without a session get `401`, except the listed anonymous endpoints | `AuthorizationRulesTests` and a manual call without a token | met (2026-11-27) |
 | SEC2 | Security | a session token is stolen from a device | the harm is limited in time | a session ends after 30 days without use; sign-out revokes it at once | session code and tests | met: 30 days sliding, at most 90 days from sign-in, sign out everywhere (2026-11-29) |
 | SEC3 | Security | the key held by an outside service (scheduler, Telegram, CI) leaks | no family data is exposed | 0 outside keys can read family data | the list of keys and what each can do | partly met (2026-11-29): the scheduler key no longer reads; GitHub keys accepted (F3); Telegram webhook secret open (F6) |
 | OFF1 | Offline use | no internet in the shop | the list opens, items and to-dos can be ticked | 100 % of the shopping and to-do screens work offline | manual check in airplane mode | met by code (2026-11-27); manual check pending |
@@ -27,7 +27,7 @@ The latest review against these targets: [architecture review, 2026-11-29, after
 
 ## Load and data (for designs)
 
-- Users: 2 people, under 1 request per second; `PublicWrite` limit 60 writes a minute per address.
+- Users: a family, under 1 request per second; `PublicWrite` limit 60 writes a minute per address.
 - Scheduler: two keyed calls every 15 minutes (192 a day), each a few indexed reads and at most a handful of
   Telegram calls; the 15-minute tick is also the delivery delay of integration events
   ([ADR 0034](../decisions/0034-scheduler-github-actions-cron.md), [ADR 0043](../decisions/0043-external-cron-and-scheduler-heartbeat.md)).

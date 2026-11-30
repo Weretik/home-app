@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, when I start typing «мол» in the quick add, I want to see «Молоко», «Молоко овсяное» and
+As either member, when I start typing «мол» in the quick add, I want to see «Молоко», «Молоко овсяное» and
 «Мороженое молочное» with their departments and how often we took them, so that I pick the usual spelling in one tap
 instead of typing it, and see at once when it is already in the list.
 

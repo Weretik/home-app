@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to sign in to the site with my Google account once on each device and stay signed in, so
+As either member, I want to sign in to the site with my Google account once on each device and stay signed in, so
 that nobody else can see or change our expenses, gifts, to-dos and shopping list.
 
 ## In scope
@@ -26,7 +26,7 @@ that nobody else can see or change our expenses, gifts, to-dos and shopping list
 
 ## Actors
 
-- Masha, Vitaliy: members, each with one Google account on the allowlist.
+- Member A, member B: members, each with one Google account on the allowlist.
 - Google: issues the ID token (`aud` = our OAuth client id) and publishes its signing keys.
 - GitHub Actions: the deploy smoke checks (scheduler key) and the cron ticks (unchanged).
 - Anyone else: gets `401` from every protected endpoint and `403` from the sign-in.
@@ -52,12 +52,12 @@ that nobody else can see or change our expenses, gifts, to-dos and shopping list
 
 | ID | Scenario |
 | --- | --- |
-| SC-001 | Vitaliy opens the site, presses «Увійти через Google», picks his account: the site opens; `GET /api/expenses` with his token answers `200`. |
+| SC-001 | Member B opens the site, presses «Увійти через Google», picks his account: the site opens; `GET /api/expenses` with his token answers `200`. |
 | SC-002 | A stranger signs in with their Google account: `403` `identity.not_a_member`; no session is stored. |
 | SC-003 | A request without a token, with a made-up token, or with an expired token answers `401` on every module. |
-| SC-004 | Vitaliy presses «Вийти»: the same token answers `401`; Masha's phone stays signed in. |
-| SC-005 | Masha opens the site 20 days after her last visit: still signed in; after 31 days without a visit: `401`, she signs in again. |
-| SC-006 | Vitaliy removes Masha's e-mail from the App Service settings: her next request answers `401`. |
+| SC-004 | Member B presses «Вийти»: the same token answers `401`; member A's phone stays signed in. |
+| SC-005 | Member A opens the site 20 days after her last visit: still signed in; after 31 days without a visit: `401`, she signs in again. |
+| SC-006 | Member B removes member A's e-mail from the App Service settings: her next request answers `401`. |
 | SC-007 | The deploy's smoke check reads every section with `X-Scheduler-Key`: `200`; a `POST` with that header: `401`; the same reads without any header: `401`. |
 | SC-008 | `/health`, the Telegram webhook and the ticks behave exactly as before. |
 

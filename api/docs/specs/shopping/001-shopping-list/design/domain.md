@@ -28,9 +28,9 @@ None. `Shopping.Contracts` stays empty; `Person` is a copy, not a reference to E
 
 ## Risks
 
-- Two people tick the same item: `SetStatus` sets a target value, so the second request is a no-op, not a reversal.
-- Two people edit the same item, department or keyword: `xmin` row version, `If-Match` → 409.
+- Family members tick the same item: `SetStatus` sets a target value, so the second request is a no-op, not a reversal.
+- Family members edit the same item, department or keyword: `xmin` row version, `If-Match` → 409.
 - Two adds of the same new name at the same moment can produce two rows (no unique index on the name, because the
-  same name may be in history many times and in the list once); acceptable for two people, the second is visible
+  same name may be in history many times and in the list once); acceptable for a family, the second is visible
   at once and can be deleted.
 - Learning a keyword races with a manual keyword of the same text: the unique index answers 409.

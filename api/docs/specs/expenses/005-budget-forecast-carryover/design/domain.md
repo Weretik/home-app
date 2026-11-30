@@ -28,7 +28,7 @@ None. Expenses owns all data involved; `Expenses.Contracts` stays empty.
 
 ## Risks
 
-- **Concurrency.** Two people editing one plan: guarded by the row version (`xmin`, `If-Match`)
+- **Concurrency.** Family members editing one plan: guarded by the row version (`xmin`, `If-Match`)
   ([ADR 0017](../../../../decisions/0017-row-version-via-xmin-for-edits.md)). Recording and editing the same plan at
   once: the record's delete is version-checked inside the same `SaveChanges`, so one of them gets 409 and the record
   creates no expense.

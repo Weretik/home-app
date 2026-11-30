@@ -5,7 +5,7 @@
   shopping and todos features (queued writes)
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md), [design rules](../../../design.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Decisions:** [web ADR 0021](../../../decisions/0021-service-worker-with-update-prompt.md) (service worker, precached
   shell, update prompt), [web ADR 0022](../../../decisions/0022-offline-cache-and-queued-writes.md) (IndexedDB cache,
   queued writes, last write wins)
@@ -13,7 +13,7 @@
   (the push payload the service worker shows)
 - **Related:** [notifications/002 — push settings](../../notifications/002-push-settings/README.md)
 
-On 2026-11-27 Vitaliy asked to make «Дім» a full PWA: it opens at once from the home screen, works without a network
+On 2026-11-27 the owner asked to make «Дім» a full PWA: it opens at once from the home screen, works without a network
 with the data last seen, keeps the changes made offline and sends them when the network is back, offers a new version
 when one is deployed, and shows the push notifications of the family bot. Written from the frontend SDD template
 (Weretik/obsidian `Templates/frontend-sdd`), React variant, condensed.
@@ -113,6 +113,6 @@ src/platform/offline/     query-persistence.ts (+test: IndexedDB persister, what
 
 ## Readiness
 
-- [x] Behaviour, states and conflict rule defined (Vitaliy agreed: last write wins, deleted stays deleted).
+- [x] Behaviour, states and conflict rule defined (the owner agreed: last write wins, deleted stays deleted).
 - [x] Delivery: typecheck, lint, tests, structure check, build green locally (CI on the pull request).
 - [x] Final frontend code audit: [audit.md](audit.md).

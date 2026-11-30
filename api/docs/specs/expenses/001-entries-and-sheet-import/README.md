@@ -3,7 +3,7 @@
 - **Module:** Expenses
 - **Type:** feature — **retroactive, describes implemented behavior**
 - **Status:** implemented (PR #7 `824799b`, PR #8 `12ba66c`, period filter in PR #9 `b6fb5d7`); this SDD written 2026-11-26 from the code at `8378e4a`
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Frontend counterpart:** [web 001](../../../../../web/docs/specs/expenses/001-entries-pages/README.md)
 

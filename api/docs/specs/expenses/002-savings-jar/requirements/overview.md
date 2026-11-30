@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to record what we put into and take out of the jar and see its balance by month and
+As either member, I want to record what we put into and take out of the jar and see its balance by month and
 against our goal, so that the «Копилка» tab of the sheet is no longer needed.
 
 ## In scope (implemented)
@@ -21,7 +21,7 @@ against our goal, so that the «Копилка» tab of the sheet is no longer n
 
 ## Actors
 
-- Masha, Vitaliy via the web app. The import (001) may load the sheet's «Копилка» tab.
+- Member A, member B via the web app. The import (001) may load the sheet's «Копилка» tab.
 
 ## Non-functional requirements
 

@@ -3,7 +3,7 @@
 - **Module:** Expenses
 - **Type:** feature — **retroactive, describes implemented behavior**
 - **Status:** implemented (PR #9 `b6fb5d7`); SDD written 2026-11-26 from the code at `8378e4a`
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Frontend counterpart:** [web 004](../../../../../web/docs/specs/expenses/004-home-expenses-summary/README.md)
 - **Changed by:** [005 forecast and carry-over](../005-budget-forecast-carryover/README.md) (carry-over, outside-limits

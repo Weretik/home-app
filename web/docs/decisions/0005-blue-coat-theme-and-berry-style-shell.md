@@ -4,9 +4,9 @@ Status: accepted, 2026-11-26
 
 ## Context
 
-The site replaces Google Sheets and Telegram bots for two people and is used on phones and on a computer. Before any
+The site replaces Google Sheets and Telegram bots for a family and is used on phones and on a computer. Before any
 feature is built it needs one look, one colour system and one frame with navigation, so that expenses, shopping,
-to-dos and gifts all look alike. Vitaliy compared three palettes and four MUI dashboard templates (the official MUI
+to-dos and gifts all look alike. Member B compared three palettes and four MUI dashboard templates (the official MUI
 dashboard, Minimal, Berry, Mantis).
 
 ## Decision

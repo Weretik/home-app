@@ -3,7 +3,7 @@
 - **Module:** Shopping (new)
 - **Type:** feature (new module)
 - **Status:** implemented, verified (unit + architecture tests; integration tests compiled, run in CI)
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 
 Moves the shared shopping list of the Google Sheet «🛒 Список покупок» and its Telegram bot to the site, and makes it

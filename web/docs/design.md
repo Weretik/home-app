@@ -147,13 +147,13 @@ Most use is the installed app on an Android phone ([ADR 0020](decisions/0020-pho
 - Phone row: the name alone on the first line at full width (never squeezed beside the price), then «price ·
   category», the purchase line and notes (two lines), then one line of small outlined chips (priority or how it ended,
   the occasion), «Посилання», «N варіантів» unfolding the links and «⋮» at its end with every action.
-- A priority chip is neutral (outlined); «🔥 Очень хочу» is only bolder. Crimson belongs to Маша (see below).
+- A priority chip is neutral (outlined); «🔥 Очень хочу» is only bolder. Crimson belongs to учасник А (see below).
 - A gift price drops «,00» («1 625 ₴») and keeps real kopecks («1 234,50 ₴»); «цена не указана» in
   `text.secondary`, never 0. A person's group sum is rounded («≈ 4 500 ₴»).
 
 ## Person colours
 
-- Each person has one theme colour everywhere in Gifts and in the gifts summary: **Виталий `primary`**, **Маша
+- Each person has one theme colour everywhere in Gifts and in the gifts summary: **учасник Б `primary`**, **учасник А
   `secondary`**, **Вместе `info`**. The mapping lives in one file per feature (`gifts/display/recipient-tones.ts`;
   the home summary keeps its own copy, because features never import each other). Never a literal colour.
 - The mark is a circle in `<tone>.main` with `<tone>.contrastText`: «В», «М», or the two-people icon for «Вместе»
@@ -200,9 +200,9 @@ Most use is the installed app on an Android phone ([ADR 0020](decisions/0020-pho
 - The kind mark at the top of a card: the icon in `success` (heart, «Любить»), `error` (crossed circle, «Не
   любить») or `info` (lightbulb, «Факт») on a 0.12 tint of the same colour, the word in `text.primary` 600, so the
   contrast holds in both schemes and the colour is never the only hint. These colours mark the kind only there.
-- Then ⭐ when important, and in «Усі» the person circle (Віталій `primary`, Маша `secondary`, with an `aria-label`);
+- Then ⭐ when important, and in «Усі» the person circle (учасник Б `primary`, учасник А `secondary`, with an `aria-label`);
   the title `subtitle1` 600, the place as a small outlined chip with a shop icon, the description clamped to three
-  lines, and «Маша · 27.11 · змінив Віталій» in `text.secondary`. The whole card opens the dialog.
+  lines, and «учасник А · 27.11 · змінив учасник Б» in `text.secondary`. The whole card opens the dialog.
 
 ## Cards
 

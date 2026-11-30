@@ -31,7 +31,7 @@ page answered 500 in production. A BotFather token has a colon (`123456:ABC…`)
 ## Consequences
 
 - A bad setting, a missing migration or an outside call that throws now turns the deploy red within minutes instead of
-  being found by Vitaliy on the site. The smoke test cannot roll back by itself: the fix still goes through a pull
+  being found by the owner on the site. The smoke test cannot roll back by itself: the fix still goes through a pull
   request, but the failure is visible on the commit at once.
 - The smoke test only reads, so it changes nothing in production; it costs a few requests per deploy.
 - The list of endpoints is kept by hand in `.github/workflows/api.yml`; forgetting a new section is a review finding.

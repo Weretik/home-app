@@ -5,7 +5,7 @@
 - **Project architecture source:** [web architecture](../../../architecture.md), [web rules](../../../rules.md), [design rules](../../../design.md)
 - **Domain:** expenses, settings page «Налаштування» of the «Бюджет» section
 - **Status:** implemented, audited
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-27
 - **Backend counterpart:** [api 006](../../../../../api/docs/specs/expenses/006-limit-amounts-by-month/README.md)
 - **Decision:** [web ADR 0018](../../../decisions/0018-limit-change-applies-from-a-month.md)

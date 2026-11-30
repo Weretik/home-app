@@ -39,7 +39,7 @@ a module of its own (chosen).
 ## Consequences
 
 - The wishlist can grow (reminders, sharing, reordering) without touching Expenses.
-- "Together" gifts (things for the home) are a recipient like the two people, so every list, filter and summary
+- "Together" gifts (things for the home) are a recipient like the family members, so every list, filter and summary
   handles three recipients without special cases.
 - Prices are wishes, not money movements; the summary's sums are estimates and never feed the budget.
 - Unpaged lists are a deliberate limit; if the list ever reaches thousands of rows, `listGifts` gets paging.

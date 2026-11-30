@@ -15,7 +15,7 @@ database server) live in [../../docs/decisions](../../../docs/decisions/README.m
 | 0006 | [Outbox delivered by a scheduled HTTP tick](0006-outbox-with-scheduled-tick.md) |
 | 0007 | [Idempotency-Key for creates that must not happen twice](0007-idempotency-key-for-creates.md) |
 | 0008 | [The OpenAPI document is generated from the code](0008-openapi-generated-from-code.md) |
-| 0009 | Authentication for the two users: decided in [0037](0037-google-sign-in-with-server-sessions.md) |
+| 0009 | Authentication for the a family: decided in [0037](0037-google-sign-in-with-server-sessions.md) |
 | 0010 | [Source-generated Mediator with a validation pipeline](0010-mediator-pipeline.md) |
 | 0011 | [Folder rules enforced by tests](0011-folder-rules-enforced-by-tests.md) |
 | 0012 | [Rate limits on anonymous writes and sign-in](0012-rate-limits-on-anonymous-writes.md) |

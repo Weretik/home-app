@@ -16,4 +16,4 @@ New file: `NNNN-short-name.md`, next number in order.
 | [0006](0006-mit-license.md) | The code is published under the MIT License | Accepted |
 | [0007](0007-conventional-branch-names.md) | Branch names follow Conventional Branch, checked in CI | Accepted |
 | [0008](0008-conventional-commit-pr-titles.md) | Commits and pull request titles follow Conventional Commits, checked in CI; no AI attribution | Accepted |
-| — | Authentication for two users | Open |
+| — | Authentication for a family | Open |

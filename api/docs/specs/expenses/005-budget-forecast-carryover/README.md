@@ -3,7 +3,7 @@
 - **Module:** Expenses
 - **Type:** feature
 - **Status:** accepted for implementation (requirements note of 2026-11-26); implementation in progress
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Requirements source:** `/mnt/project-files/home-app/specs/budget-forecast-carryover.md` (phase 4 note)
 - **Frontend counterpart:** [web 005](../../../../../web/docs/specs/expenses/005-budget-forecast-carryover/README.md)

@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want one shared shopping list on the site that understands «молоко, хлеб, яйца 10», sorts
+As either member, I want one shared shopping list on the site that understands «молоко, хлеб, яйца 10», sorts
 items by the store's departments and lets either of us tick items off in the shop, so that we stop using the Google
 Sheet and its Telegram bot.
 
@@ -32,7 +32,7 @@ Sheet and its Telegram bot.
 
 ## Actors and external systems
 
-- Masha, Vitaliy: use the list from phones at the same time (the web polls every 20 s).
+- Member A, member B: use the list from phones at the same time (the web polls every 20 s).
 - Google Sheet «🛒 Список покупок»: read once to seed the dictionary (and later by the operator for the import).
 
 ## Non-functional requirements
@@ -41,12 +41,12 @@ Sheet and its Telegram bot.
 | --- | --- | --- |
 | Volume | list ≤ ~100 rows, history ~3 000 rows a year, ~400 keywords | queries bounded: list in memory, history paged in SQL (≤100), frequent grouped in SQL |
 | Freshness | another person's change visible within 20 s | web polling; the API is stateless |
-| Concurrency | two people tick and edit at once without lost updates | status toggle sets a target value; edits use `xmin` + `If-Match` → 409 |
+| Concurrency | The family members tick and edit at once without lost updates | status toggle sets a target value; edits use `xmin` + `If-Match` → 409 |
 | Repeats | a flaky phone repeating an add does not duplicate items | `Idempotency-Key` on creates (ADR 0007) |
 | Security | open writes rate limited by `PublicWrite` (60/min per address) | every write endpoint opts in; tested on the OpenAPI document conventions |
-| Personal data | only the names «Vitaliy» / «Maria» as who added / bought | no new personal data list entries |
+| Personal data | only the names «member B» / «member A» as who added / bought | no new personal data list entries |
 
 ## Open questions
 
 None. History paging follows the Expenses list pattern (`page`, `pageSize`, `totalCount`) instead of a cursor: the
-brief asks to follow that pattern, and history of two people stays small.
+brief asks to follow that pattern, and history of the family members stays small.

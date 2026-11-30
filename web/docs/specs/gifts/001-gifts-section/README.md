@@ -7,11 +7,11 @@
   [web/docs/decisions](../../../decisions/README.md), root [AGENTS.md](../../../../../AGENTS.md)
 - **Domain:** gifts (backend module `Gifts`, schema `gifts`, built in parallel)
 - **Status:** draft
-- **Owner:** Vitaliy (product), web half of the Gifts feature
+- **Owner:** product owner, web half of the Gifts feature
 - **Created:** 2026-11-26
 - **Updated:** 2026-11-26
 
-Masha and Vitaliy keep a gift wishlist in the Google Sheet «🎁 Список подарков». This feature replaces it with a
+the family members keep a gift wishlist in the Google Sheet «🎁 Список подарков». This feature replaces it with a
 «Подарки» section: the active wishlist («Список») as a table in a coloured block per person with recipient, category and priority filters, an archive
 («Подаренные») where a gifted or dropped wish moves instead of being greyed out, and settings (the «нюансы» — ring
 size, clothes, shoes — and the categories). A gift has a recipient, name, category, priority, an optional price and
@@ -49,7 +49,7 @@ half and consumed here.
 - [Delivery readiness](checklist/delivery-readiness.md)
 - [Final code audit](code-audit/audit.md)
 
-## Deviations from the template (proportionate for a two-person home app)
+## Deviations from the template (proportionate for a family home app)
 
 - Tasks are written as sections of the phase files (`tasks/0N-*.md`) with every field of the TS/EN template,
   instead of one file per task; ids and evidence anchors stay stable.
@@ -59,7 +59,7 @@ half and consumed here.
 ## Change history
 
 - 2026-11-26 — after the first review: the wish cards became a table (computer) and a compact list (phone) like
-  Expenses, with a coloured block per person (Виталий primary, Маша secondary, Вместе info); whole prices without
+  Expenses, with a coloured block per person (учасник Б primary, учасник А secondary, Вместе info); whole prices without
   «,00»; audit pass 2 appended.
 - 2026-11-26 — implemented; file map synced with the code, audit AF-001…AF-006 recorded.
 - 2026-11-26 — first draft from the product brief; contract names assumed until the backend lands (EN-001).

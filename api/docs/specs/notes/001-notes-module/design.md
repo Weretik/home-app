@@ -51,7 +51,7 @@ classDiagram
 `Identity.Contracts` gets `ICurrentMember` with `SignedInMember? Get()` and the record
 `SignedInMember(string Email, string Name, HouseholdPerson? Person)`, `HouseholdPerson` = `Vitaliy`, `Maria`.
 `Identity.Api` implements it over `IHttpContextAccessor` and the session claims (scoped); the person comes from the
-allowlist order (`Identity:AllowedEmails:0` is Vitaliy, `:1` is Maria, the identity work's ADR 0038). `null` outside a
+allowlist order (`Identity:AllowedEmails:0` is member B, `:1` is member A, the identity work's ADR 0038). `null` outside a
 member's request (the scheduler key). `Notes.Application` references `Identity.Contracts` only and maps
 `HouseholdPerson` to its own `NotePerson`; no module reads claims itself.
 

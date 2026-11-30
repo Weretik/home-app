@@ -2,13 +2,13 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to give a task to myself, to the other one or to both of us, break it into steps, see what
+As either member, I want to give a task to myself, to the other one or to both of us, break it into steps, see what
 is overdue or due soon, mark it done and find it later in an archive, so that the household's to-dos live in one
 place that is easier than the Google Sheet.
 
 ## In scope
 
-- Tasks with a title, notes, an assignee (Маша, Виталий, Общее), who set it (optional), a status, a priority, an
+- Tasks with a title, notes, an assignee (учасник А, учасник Б, Общее), who set it (optional), a status, a priority, an
   optional due date and an optional category.
 - Steps (a checklist) inside a task: add, rename, tick, delete.
 - A status that can be changed at any time, including back from the archive.
@@ -21,14 +21,14 @@ place that is easier than the Google Sheet.
 
 ## Out of scope
 
-- Sign-in and per-person permissions: the site is open until Vitaliy starts sign-in
+- Sign-in and per-person permissions: the site is open until member B starts sign-in
   ([ADR 0015](../../../decisions/0015-expenses-open-until-identity.md) applies to this module too).
 - Notifications and the morning digest (the Telegram bot keeps doing that until it is retired).
 - Repeating tasks, reminders at a time of day, attachments, comments by several people, a board view.
 
 ## Actors
 
-- Masha, Vitaliy: use the site from a phone or a computer; either can change any task.
+- Member A, member B: use the site from a phone or a computer; either can change any task.
 - The old sheet: source of the import only.
 
 ## Business rules
@@ -57,15 +57,15 @@ place that is easier than the Google Sheet.
 
 | ID | Scenario |
 | --- | --- |
-| SC-001 | Vitaliy adds «Приклеить деревяшки» for Маша, priority Важно, due 30.11, category Дом: it appears in the active list for Маша and in «Общее» only when the assignee is Shared. |
-| SC-002 | Masha ticks it done: it leaves the active list, appears at the top of the archive with the completion time. |
+| SC-001 | The owner adds «Приклеить деревяшки» for учасник А, priority Важно, due 30.11, category Дом: it appears in the active list for учасник А and in «Общее» only when the assignee is Shared. |
+| SC-002 | Member A ticks it done: it leaves the active list, appears at the top of the archive with the completion time. |
 | SC-003 | She reopens it from the archive (status Ждёт): it is active again, completion time cleared. |
 | SC-004 | A task gets three steps, two are ticked: the list shows 2/3; deleting a step leaves 2/2. |
-| SC-005 | Two people edit the same task: the second save answers 409 and the form reloads. |
+| SC-005 | Family members edit the same task: the second save answers 409 and the form reloads. |
 | SC-006 | A category is renamed and its tasks show the new name; it is deleted and its tasks stay, without a category. |
-| SC-007 | The home summary shows for each of Маша, Виталий, Общее how many tasks are active, overdue and due today, and up to 8 tasks to look at first (overdue, then today, then urgent ones). |
+| SC-007 | The home summary shows for each of учасник А, учасник Б, Общее how many tasks are active, overdue and due today, and up to 8 tasks to look at first (overdue, then today, then urgent ones). |
 | SC-008 | The import script runs twice: the 13 sheet rows exist once; the four done ones are in the archive. |
-| SC-009 | Filters: `assignee` may repeat, so «Маша + Общее» is one request; a category filter and `withoutCategory` narrow it; search «балкон» finds «Разобрать балкон…». |
+| SC-009 | Filters: `assignee` may repeat, so «учасник А + Общее» is one request; a category filter and `withoutCategory` narrow it; search «балкон» finds «Разобрать балкон…». |
 
 ## Non-functional requirements
 

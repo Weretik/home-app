@@ -4,7 +4,7 @@
 - **Architecture source:** [architecture](../../../architecture/README.md), [rules](../../../rules.md), reference module
   [Todos](../../../modules/todos.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26 · **Updated:** 2026-11-27
 - **Related backend SDD:** [gifts/002 — a gift to buy becomes a to-do](../../gifts/002-gift-purchase-todo/README.md)
 - **Frontend SDD:** [web/docs/specs/notifications](../../../../../web/docs/specs/README.md)
@@ -22,7 +22,7 @@ Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`)
 - Implementation: in progress
 - Verification: see [tasks](tasks.md#delivery-readiness-filled-before-merge)
 - Blockers: the bot token (`Telegram__BotToken`) and the scheduler key (`OutboxTick__Key`, `SCHEDULER_KEY`) are set
-  by Vitaliy; without them the module answers "not configured" and sends nothing.
+  by the owner; without them the module answers "not configured" and sends nothing.
 
 ## Parts
 
@@ -33,5 +33,5 @@ Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`)
 
 ## Change history
 
-- 2026-11-26: first version (Vitaliy: «бот на сайт в телеграм, который будет давать сводку… каждое утро список дел…
+- 2026-11-26: first version (the owner: «бот на сайт в телеграм, который будет давать сводку… каждое утро список дел…
   каждый вечер после 17 что есть в списке покупок… напоминание за 2 недели купить подарок»).

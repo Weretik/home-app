@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want the budget to carry overspending into the next period, to keep one-off expenses out of
+As either member, I want the budget to carry overspending into the next period, to keep one-off expenses out of
 the limits, and to see the month's planned expenses and the expected result, so that the site replaces the «Бюджет»
 and «Сводка» tabs of the Google Sheet without losing how they worked.
 
@@ -25,7 +25,7 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
 
 ## Actors and external systems
 
-- Masha, Vitaliy: use the web app; anonymous until the Identity module.
+- Member A, member B: use the web app; anonymous until the Identity module.
 - No external system. No outbox message: every command changes only the `expenses` schema.
 
 ## Non-functional requirements
@@ -34,7 +34,7 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
 | --- | --- | --- |
 | Data volume | about 100 expenses and up to 30 plans a month; carry-over iterates at most a few dozen periods since 2026-11-01 | summary handler runs a fixed number of grouped SQL queries, none per period or per limit |
 | Latency | system default (the project has no quality targets file) | — |
-| Concurrency | two people may edit the same plan; edits and record use the row version | integration test: stale `If-Match` answers 409 |
+| Concurrency | The family members may edit the same plan; edits and record use the row version | integration test: stale `If-Match` answers 409 |
 | Repeats | a repeated plan create returns the first id; a repeated record cannot create a second expense | integration tests |
 | Security and access | open writes with the `PublicWrite` rate limit (60/min per client address); no personal data added | `429` listed in OpenAPI for every write |
 
@@ -42,7 +42,7 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
 
 - [NEEDS CLARIFICATION: Quarterly limits start at the quarter that holds `LimitsFrom` (2026-11-01 → Q4 2026 from
   2026-10-01), so October 2026 spending counts toward the first quarter's carry. The note also says "periods that
-  start before LimitsFrom are ignored". The SDD follows the explicit quarterly rule (R-CO-004); confirm with Vitaliy.]
+  start before LimitsFrom are ignored". The SDD follows the explicit quarterly rule (R-CO-004); confirm with the owner.]
 - [NEEDS CLARIFICATION: Does a plan's amount reduce `Left`/`PerDay` of a limit, or is `Planned` shown only next to
   it? The note adds only `LimitUsage.Planned`; the SDD keeps `Left` based on real spending.]
 - [NEEDS CLARIFICATION: Do plans of a month whose limit period is a quarter count for the whole quarter in
@@ -52,4 +52,4 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
   SC-FC-004, the [contract](../contracts/api-contract.md) and TS-010 require `If-Match` on `deletePlannedExpense`;
   [ADR 0028](../../../../decisions/0028-planned-expenses-for-the-forecast.md), the module page and the code delete
   without a version, like every other delete in the module (001 GAP-001, 003 GAP-010). Behavior is unchanged until
-  Vitaliy picks one rule for all deletes; then either the SDD or the code (and the web client) follows.]
+  the owner picks one rule for all deletes; then either the SDD or the code (and the web client) follows.]

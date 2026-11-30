@@ -5,7 +5,7 @@ Status: accepted, 2026-11-27
 ## Context
 
 The bottom bar on a phone held the five main sections only. «Про нас», «Телеграм», «Стан» and «Профіль» were
-reachable on a phone only through links on the home page or the profile page, so on the installed app (PWA) Vitaliy
+reachable on a phone only through links on the home page or the profile page, so on the installed app (PWA) member B
 could not find «Про нас» at all. [0017](0017-notes-section-person-tabs-me-first.md) kept the bar at five for that
 reason; this record replaces that part of it.
 

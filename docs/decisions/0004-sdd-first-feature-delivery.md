@@ -5,7 +5,7 @@
 ## Context
 
 Until the budget forecast work the features of this repository were documented only by the module page, ADRs and the
-architecture docs, and checked only by the automated architecture tests in CI. Vitaliy's fullstack-modular-template
+architecture docs, and checked only by the automated architecture tests in CI. The owner's fullstack-modular-template
 workflow is specification-first with an audit at the end, and he asked for it to be mandatory here as well. His
 templates and checklists live in the Weretik/obsidian repository: `Templates/backend-sdd`, `Templates/frontend-sdd`,
 `Architecture/Checklists` and the skills under `Skills/`.
@@ -22,7 +22,7 @@ Every feature, and above all a new one, is delivered in this order:
 3. **Architecture audit** of the change against the SDD, the repository rules and the obsidian checklists (skills
    `backend-code-audit`, `frontend-code-audit`): modules and layers, folders and files, component split and size,
    contract, data, idempotency and concurrency. Findings are fixed or recorded with a reason before review.
-4. **Merge** only after the audit, with green CI, on Vitaliy's explicit approval.
+4. **Merge** only after the audit, with green CI, on the owner's explicit approval.
 
 A small fix that restores documented behavior keeps the short path from AGENTS.md (fix, focused test, short note).
 

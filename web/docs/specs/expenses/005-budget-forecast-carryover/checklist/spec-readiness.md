@@ -14,6 +14,6 @@
 - [x] Every `TS-*` has one responsibility; the shared prerequisite is `EN-001`.
 - [x] Tasks have covers, dependencies, exact paths, test level, work, evidence and a done condition.
 - [x] `traceability.md` has no orphan scenarios or tasks.
-- [ ] Open product questions have an owner — `limitsFrom` field and plan-delete `If-Match` (owner Vitaliy).
+- [ ] Open product questions have an owner — `limitsFrom` field and plan-delete `If-Match` (owner member B).
 - [x] Every operation has a stable operationId and source; schemas are not copied.
 - [x] No `data-model.md` (no client model beyond the contract).

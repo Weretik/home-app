@@ -9,7 +9,7 @@
 **A family service that replaced a set of Google Sheets and Apps Script Telegram bots with one app:** the household
 budget with limits and a savings jar, a shared shopping list, to-dos, a gift wishlist, notes about each other and a
 family Telegram bot. It is an installable app that works offline, signs in with Google, runs in production on Azure for
-two people and costs $0 in hosting.
+a family and costs $0 in hosting.
 
 It is also a pet project for architecture practice and AI features: every change is measured against the
 [quality targets](api/docs/architecture/quality-targets.md), reviewed before and after

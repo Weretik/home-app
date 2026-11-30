@@ -3,7 +3,7 @@
 - **Service:** `api/`, `BuildingBlocks.Api` and the host
 - **Architecture source:** [architecture](../../../architecture/README.md), [quality targets](../../../architecture/quality-targets.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Decision:** [ADR 0044](../../../decisions/0044-telemetry-in-application-insights.md)
 - **Review finding:** F1 of the [2026-11-27 review](../../../../../docs/reviews/2026-11-27-architecture-before.md)
 
@@ -27,7 +27,7 @@ SDD template (Weretik/obsidian `Templates/backend-sdd`), condensed: no contract,
   (package `Azure.Monitor.OpenTelemetry.AspNetCore`) and sets the ASP.NET Core trace filter to
   `QuietPaths.ShouldTrace`. `PlatformRegistration` in the host calls it once.
 - Rate limit: no new endpoint. Idempotency: nothing is written. Errors: unchanged.
-- Data volume: two people and 192 scheduler calls a day, a few MB a day; under the 5 GB free allowance a month.
+- Data volume: the family members and 192 scheduler calls a day, a few MB a day; under the 5 GB free allowance a month.
 
 ## Tests
 

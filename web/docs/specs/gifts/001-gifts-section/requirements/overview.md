@@ -2,14 +2,14 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to keep the gift wishes of both of us (and our shared ones) on the site, with the
+As either member, I want to keep the gift wishes of both of us (and our shared ones) on the site, with the
 variants, prices and occasions, so that either of us can see on a phone what to buy for whom and by when, move a
 wish out of the list once it is gifted, and check the other person's sizes («нюансы») without asking.
 
 ## In scope
 
 - The «Подарки» section at `/gifts` replacing the «Раздел скоро появится» placeholder.
-- «Список»: the wishes still wanted, as a table (a compact list on a phone) in a coloured block per person (Маша, Виталий, Вместе), filterable by person and category,
+- «Список»: the wishes still wanted, as a table (a compact list on a phone) in a coloured block per person (учасник А, учасник Б, Вместе), filterable by person and category,
   each with priority, price or «цена не указана», link, variants, occasion with date, notes.
 - Add, edit and delete a gift, including adding and removing its variants.
 - Quick «Подарено» (moves the wish to «Подаренные» with today's date) and «Не актуально» (moves it too, marked).
@@ -31,7 +31,7 @@ wish out of the list once it is gifted, and check the other person's sizes («н
 
 ## Actors and external systems
 
-- Masha, Vitaliy: read and write everything from a phone or a computer.
+- Member A, member B: read and write everything from a phone or a computer.
 - Gifts API (`/api/gifts/*`): the source of truth; computes the order of the lists and the home summary.
 - The other person editing at the same time: may change or delete the wish that is open.
 

@@ -66,7 +66,7 @@ Portal: App Service `vitaliy-home-api` → Settings → Environment variables:
 | `Telegram__BotToken` | the token from @BotFather | for the Telegram bot; empty means the bot is off and the webhook answers `404` |
 | `WebPush__PublicKey`, `WebPush__PrivateKey` | the VAPID key pair ([below](#push-notifications)) | for push notifications; without them push is off and the «Сповіщення» page says so |
 | `Identity__Google__ClientId` | the Google OAuth client id ([below](#sign-in-with-google)) | always; without it nobody can sign in and the site stays closed |
-| `Identity__AllowedEmails__0`, `Identity__AllowedEmails__1` | Vitaliy's (`__0`) and Masha's (`__1`) Google e-mails | always; only these may sign in, and the index says who is who (pages start on that person, API ADR 0038). Removing one locks that person out at once |
+| `Identity__AllowedEmails__0`, `Identity__AllowedEmails__1` | The owner's (`__0`) and member A's (`__1`) Google e-mails | always; only these may sign in, and the index says who is who (pages start on that person, API ADR 0038). Removing one locks that person out at once |
 | `APPLICATIONINSIGHTS_CONNECTION_STRING` | written by Azure when Application Insights is attached ([below](#telemetry-and-alerts)) | for telemetry; empty means the API sends none |
 
 Or with one command:
@@ -152,7 +152,7 @@ Only the e-mails in `Identity__AllowedEmails__*` may use the site
    origins: `https://ambitious-beach-0b1d13b10.6.azurestaticapps.net` and `http://localhost:5173`. No redirect URIs:
    the web app uses the Google button, not a redirect.
 3. App Service variables: `Identity__Google__ClientId` = the client id, `Identity__AllowedEmails__0` and `__1` = the
-   two e-mails (`__0` Vitaliy, `__1` Masha). GitHub repository variable `VITE_GOOGLE_CLIENT_ID` = the same client id
+   two e-mails (`__0` member B, `__1` member A). GitHub repository variable `VITE_GOOGLE_CLIENT_ID` = the same client id
    (Settings → Secrets and variables → Actions → **Variables**; a secret of the same name works too). It is baked into
    the web build, so a change needs a new web deploy (re-run the latest «Web» workflow).
 4. Set them before merging the sign-in change. The API deploy fails its sign-in smoke step while the API client id is
@@ -173,7 +173,7 @@ Once ([ADR 0033](../api/docs/decisions/0033-notifications-module-and-telegram-we
 3. Put the token into the App Service as `Telegram__BotToken` and restart it.
 4. The next scheduler tick registers the webhook itself (`setWebhook` with the secret derived from the token). To do it
    at once, run the `Scheduler` workflow by hand (Actions → Scheduler → Run workflow).
-5. On the site, «Уведомления»: open the bot link, press Start in each private chat and choose «Я Виталий» / «Я Маша»;
+5. On the site, «Уведомления»: open the bot link, press Start in each private chat and choose «Я учасник Б» / «Я учасник А»;
    add the bot to the family group (it becomes the group chat). «Проверить» sends a test message.
 
 A new token changes the webhook secret; the next tick sets the webhook again.
@@ -210,7 +210,7 @@ Once ([API ADR 0044](../api/docs/decisions/0044-telemetry-in-application-insight
    the environment variables and restarts the app. Leave the agent-based "auto-instrumentation" collection level
    **off** (the API brings its own OpenTelemetry; both together would double the data).
 2. **Daily cap.** The Application Insights resource → Configure → Usage and estimated costs → **Daily cap** →
-   `0.1` GB, with the e-mail on reaching it. Two people send a few MB a day; the cap only guards against a bug that
+   `0.1` GB, with the e-mail on reaching it. Family members send a few MB a day; the cap only guards against a bug that
    floods logs.
 3. **Uptime.** In cron-job.org add a job `home health`: `GET <API url>/health`, every 15 minutes, no headers;
    notifications on *the job fails* (notify after 2 failures, so a restart during a deploy does not alarm) and on
@@ -248,7 +248,7 @@ Write the result into [quality-targets.md](../api/docs/architecture/quality-targ
   but 200 ([ADR 0005](decisions/0005-post-deploy-smoke-reads-every-section.md)). A new section adds its endpoint there.
 - The web deploy checks that the site serves the new build with the Google client id, and the real service worker
   (`/service-worker.js`, `Cache-Control: no-cache`) and manifest (web ADR 0021), not the SPA fallback page.
-- 60 CPU minutes per day. Plenty for two people, including the scheduler's 96 short calls a day (it also keeps the
+- 60 CPU minutes per day. Plenty for a family, including the scheduler's 96 short calls a day (it also keeps the
   app warm).
 - No deployment slots: a deployment goes straight to production; roll back by re-running the workflow on an older
   commit.

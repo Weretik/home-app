@@ -6,14 +6,14 @@ Status: accepted, 2026-11-27.
 
 The 2026-11-27 architecture review ([before](../../../docs/reviews/2026-11-27-architecture-before.md), finding F1)
 found no telemetry and no alerts: the speed targets PERF1 (API P95 ≤ 0.4 s) and PERF2 (first request after sleep
-≤ 3 s) cannot be measured, and an outage is noticed by Masha or Vitaliy. The cost target COST1 is 0 ₴ on top of the
+≤ 3 s) cannot be measured, and an outage is noticed by the family. The cost target COST1 is 0 ₴ on top of the
 database.
 
 ## Options
 
 | Option | Cost | Effort | Gives |
 | --- | --- | --- | --- |
-| A. Application Insights through the Azure Monitor OpenTelemetry distro, with a daily cap | 0 ₴ under 5 GB a month (two people send a few MB) | one package, a few lines, portal setup | requests with durations (P95), dependencies (database, Telegram, Google, push), exceptions, logs, free smart detection of failure and slowness anomalies |
+| A. Application Insights through the Azure Monitor OpenTelemetry distro, with a daily cap | 0 ₴ under 5 GB a month (the family members send a few MB) | one package, a few lines, portal setup | requests with durations (P95), dependencies (database, Telegram, Google, push), exceptions, logs, free smart detection of failure and slowness anomalies |
 | B. App Service built-in metrics and log stream only | 0 ₴ | none | request count and average time, no percentiles per endpoint, no dependencies, no exceptions with context |
 | C. Another vendor (Grafana Cloud, Honeycomb, Sentry) | free tiers | similar to A, plus one more outside account | similar, data outside Azure |
 | Do nothing | 0 ₴ | none | the targets stay unmeasured |

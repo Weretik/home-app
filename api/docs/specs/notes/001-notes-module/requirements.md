@@ -2,13 +2,13 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to write down what my partner (or I) likes, dislikes or simply needs the other one to
+As either member, I want to write down what my partner (or I) likes, dislikes or simply needs the other one to
 know, sorted by categories and with a description and a place or brand, so that we understand each other better and
 can look it up before a purchase, a gift or a dinner.
 
 ## In scope
 
-- Notes about one person (Vitaliy or Masha): a kind (likes, dislikes, a fact), a title, an optional description, an
+- Notes about one person (either member): a kind (likes, dislikes, a fact), a title, an optional description, an
   optional place or brand («Агромол», «Rozetka»), an optional category, an «important» mark.
 - Who wrote a note and who changed it last, taken from the signed-in member, never from the request.
 - Lists filtered by person, kind, category and words, for the «about me», «about my partner» and «everyone» views.
@@ -16,13 +16,13 @@ can look it up before a purchase, a gift or a dinner.
 
 ## Out of scope
 
-- Private notes visible to one person only: everything is shared between the two, as Vitaliy asked.
+- Private notes visible to one person only: everything is shared between the two, as the owner asked.
 - Photos and links, a home page summary, Telegram messages, links to gifts or the shopping list (later, if asked).
 - An import: there is no sheet with this data.
 
 ## Actors
 
-- Masha, Vitaliy: signed in with Google ([Identity](../../identity/001-google-sign-in/README.md)); either may change
+- Member A, member B: signed in with Google ([Identity](../../identity/001-google-sign-in/README.md)); either may change
   any note, about themselves or about the other.
 
 ## Business rules
@@ -48,10 +48,10 @@ can look it up before a purchase, a gift or a dinner.
 
 | ID | Scenario |
 | --- | --- |
-| SC-001 | Vitaliy adds about Маша: Не любить «Молоко», place «АТБ», category Їжа; and Любить «Молоко», place «Агромол». Both appear in the list about Маша, in Їжа, the «Любить» one first; the author is Vitaliy. |
-| SC-002 | Masha adds about herself: Любить «Півонії», important, category Квіти. Filtering `about=Maria&kind=Likes` shows it; `about=Vitaliy` does not. |
-| SC-003 | Masha edits Vitaliy's note «Томатний сік» (Не любить): the note keeps Vitaliy as the author and gets Masha as the last editor. |
-| SC-004 | Two people edit the same note: the second save answers `409`; a delete with a stale version answers `409` too. |
+| SC-001 | The owner adds about учасник А: Не любить «Молоко», place «АТБ», category Їжа; and Любить «Молоко», place «Агромол». Both appear in the list about учасник А, in Їжа, the «Любить» one first; the author is member B. |
+| SC-002 | Member A adds about herself: Любить «Півонії», important, category Квіти. Filtering `about=Maria&kind=Likes` shows it; `about=Vitaliy` does not. |
+| SC-003 | Member A edits the owner's note «Томатний сік» (Не любить): the note keeps member B as the author and gets member A as the last editor. |
+| SC-004 | Family members edit the same note: the second save answers `409`; a delete with a stale version answers `409` too. |
 | SC-005 | A category is renamed: its notes show the new name; it is deleted: its notes stay, without a category, at the end of the list. |
 | SC-006 | Search «агромол» finds the note by its place; «окрошка літо» finds a note whose title is «Окрошка» and description mentions «літо». |
 | SC-007 | Without a session every read and write answers `401`; the scheduler key reads the list but cannot create a note. |
@@ -62,4 +62,4 @@ can look it up before a purchase, a gift or a dinner.
 | --- | --- | --- |
 | Volume | hundreds of notes | one query, at most 1000 rows |
 | Phone first | every list and dialog works at 360 px | frontend SDD |
-| Privacy | notes are personal family data, visible only to the two members | Identity fallback policy, integration test |
+| Privacy | notes are personal family data, visible only to the members | Identity fallback policy, integration test |

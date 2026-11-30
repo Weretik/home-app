@@ -2,7 +2,7 @@
 
 ## Behaviour
 
-- A person adds a gift idea for Маша, Виталий or both («Вместе»), with as much as they know: a name and a category
+- A person adds a gift idea for учасник А, учасник Б or both («Вместе»), with as much as they know: a name and a category
   always, a price, a link, variants, an occasion and notes when they have them.
 - The idea stays in the active list until it is gifted (or bought: the sheet's «Куплено») or dropped; then it moves to
   the archive. It can be moved back.
@@ -66,7 +66,7 @@ the start with fixed ids. A category can be added (at the end), renamed, and del
 
 A detail has a recipient, a label (trimmed, 1–100, e.g. «Кольцо») and a value (trimmed, 1–200, e.g. «18,5–19,0»).
 New details go to the end of their recipient's list. Details are edited and deleted only in settings; the summary
-shows all of them, by recipient (Маша, Виталий, Вместе) and position.
+shows all of them, by recipient (учасник А, учасник Б, Вместе) and position.
 
 ### R-012 — The summary is computed on every read
 
@@ -86,7 +86,7 @@ Reads and writes need no sign-in (as Expenses, ADR 0015). Every write counts aga
 **Covers:** R-001, R-002, R-003, R-004, R-005, R-006, R-009
 
 Given the category «Украшения» exists
-When Vitaliy adds «Кольцо с камнем» for Маша, priority `High`, without a price, with two variants (one with a title
+When member B adds «Кольцо с камнем» for учасник А, priority `High`, without a price, with two variants (one with a title
 and a price, one with only a link) and the occasion «День рождения» on 2040-03-14
 Then the gift is created as `Wanted` with no price
 And the active list shows it with both variants in the order sent.
@@ -115,16 +115,16 @@ And the same key K with another name is refused with 409 `gifts.idempotency_key_
 **Covers:** R-004, R-006, R-008
 
 Given a `Gifted` gift with three variants and version V
-When Masha saves it with version V, a new name and one variant
+When member A saves it with version V, a new name and one variant
 Then the gift has the new name, exactly one variant, and is still `Gifted` with the same day.
 
 ### SC-004 — A stale edit is refused
 
 **Covers:** R-008
 
-Given a gift edited by Vitaliy after Masha opened it
-When Masha saves with the version she started from
-Then the answer is 409 `gifts.changed_meanwhile` and the gift keeps Vitaliy's values
+Given a gift edited by the owner after member A opened it
+When member A saves with the version she started from
+Then the answer is 409 `gifts.changed_meanwhile` and the gift keeps the owner's values
 And an edit without a version is 400.
 
 ### SC-005 — Mark gifted, drop, and return
@@ -171,8 +171,8 @@ And deleting a category a gift uses answers 409 `gifts.category_in_use`.
 
 **Covers:** R-008, R-011
 
-Given no details for Маша
-When «Кольцо» = «18,5–19,0» and «Обувь» = «38» are added for Маша
+Given no details for учасник А
+When «Кольцо» = «18,5–19,0» and «Обувь» = «38» are added for учасник А
 Then the details list shows them in that order
 When «Обувь» is edited with its version to «38,5»
 Then the list shows the new value; a stale version answers 409; a delete removes it.
@@ -181,10 +181,10 @@ Then the list shows the new value; a stale version answers 409; a delete removes
 
 **Covers:** R-012
 
-Given for Маша two wanted gifts (one `High` for 1 000, one without a price), one gifted for 500 and one dropped, and a
+Given for учасник А two wanted gifts (one `High` for 1 000, one without a price), one gifted for 500 and one dropped, and a
 wanted gift for both with an occasion tomorrow
 When the summary is read
-Then Маша has 2 wanted, sum 1 000, 1 without a price, 1 `High`, 1 gifted, gifted sum 500, and the `High` gift in her
+Then учасник А has 2 wanted, sum 1 000, 1 without a price, 1 `High`, 1 gifted, gifted sum 500, and the `High` gift in her
 top list
 And the total adds up all recipients
 And the gift for both is among the upcoming occasions

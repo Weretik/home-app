@@ -4,7 +4,7 @@
 
 ### R-001 — What a gift is
 
-A gift (a wish) is for one recipient: Маша, Виталий or Вместе. It has a name (1–200 characters after trimming), one
+A gift (a wish) is for one recipient: учасник А, учасник Б or Вместе. It has a name (1–200 characters after trimming), one
 category, a priority («🔥 Очень хочу», «⭐ Хочу», «💭 Когда-нибудь»; «⭐ Хочу» for a new wish), and optionally: a price
 (above zero, at most 10 000 000, up to two decimals), a link (an absolute http/https address up to 2000 characters),
 an occasion (up to 100 characters) with a date (years 2000–2100), and notes (up to 2000 characters).
@@ -35,7 +35,7 @@ newest wish first. The page keeps the server's order.
 
 The lists can be narrowed to one recipient and to one category. The open tab and the filters are part of the link,
 so a link, a reload or «Назад» opens the same view. A filter value that does not exist is ignored. Without a recipient
-filter both tabs show the gifts in a block per person (Маша, Виталий, Вместе), each with the person's colour and
+filter both tabs show the gifts in a block per person (учасник А, учасник Б, Вместе), each with the person's colour and
 circle, the count and the sum of the known prices, so it is clear at a glance whose wish is whose. With a recipient
 filter the rows are flat. On a computer the gifts are a table, on a phone a compact list (the Expenses pattern); each
 row ends with «⋮».
@@ -62,7 +62,7 @@ always has one of them.
 
 ### R-011 — The home Gifts summary
 
-The home page's «Подарки» summary shows, for Маша, Виталий, Вместе and in total: the number of wanted wishes, the sum
+The home page's «Подарки» summary shows, for учасник А, учасник Б, Вместе and in total: the number of wanted wishes, the sum
 of their known prices, how many of them have no price, how many are 🔥, how many were gifted and their sum. It also
 shows, per person, up to five 🔥 wishes (name, price or «цена не указана», link); up to five nearest occasions from
 today; and every «нюанс», by person. It changes nothing.
@@ -78,10 +78,10 @@ the form keeps what was typed.
 
 **Covers:** R-001, R-003, R-005, R-006
 
-Given wanted wishes for Маша, Виталий and Вместе
+Given wanted wishes for учасник А, учасник Б and Вместе
 When the person opens «Подарки»
-Then the «Список» tab is selected and the wishes show in three blocks «Маша», «Виталий», «Вместе», each headed by the
-person's coloured circle, name, count and sum («2 подарка · ≈ 3 200 ₴»), with Виталий in `primary`, Маша in
+Then the «Список» tab is selected and the wishes show in three blocks «учасник А», «учасник Б», «Вместе», each headed by the
+person's coloured circle, name, count and sum («2 подарка · ≈ 3 200 ₴»), with учасник Б in `primary`, учасник А in
 `secondary` and Вместе in `info`
 And within a block the order is the server's (🔥 first, nearest occasion first)
 And each wish is one row (a table row on a computer, a phone row whose first line is the name alone at full width, with everything else under it) with its name, category, priority, the
@@ -93,8 +93,8 @@ the number of variants when it has any
 **Covers:** R-006
 
 Given the «Список» tab with wishes for every person
-When the person picks «Маша» in the recipient filter
-Then only Masha's wishes show as flat rows, without block headers, and the «Маша» button is tinted in her colour
+When the person picks «учасник А» in the recipient filter
+Then only member A's wishes show as flat rows, without block headers, and the «учасник А» button is tinted in her colour
 And the link now opens the same filter after a reload
 And picking «Все» shows the blocks again
 
@@ -137,13 +137,13 @@ And when the load fails, the page says «Не удалось загрузить�
 
 **Covers:** R-001, R-002, R-007
 
-Given the «Список» tab with the recipient filter «Маша»
+Given the «Список» tab with the recipient filter «учасник А»
 When the person taps «Добавить подарок»
-Then a dialog «Новый подарок» opens (full screen on a phone) with «Для кого» preset to «Маша» and priority «⭐ Хочу»
+Then a dialog «Новый подарок» opens (full screen on a phone) with «Для кого» preset to «учасник А» and priority «⭐ Хочу»
 When the person types a name, picks a category, adds two variants with links (one with a title and a price) and taps
 «Сохранить»
 Then «Сохранить» reads «Сохраняю…» and both buttons are disabled until the answer
-And the dialog closes and the new wish shows in Masha's list with «2 варианта»
+And the dialog closes and the new wish shows in member A's list with «2 варианта»
 
 ### SC-008 — A repeated add creates one gift
 
@@ -248,7 +248,7 @@ And tapping again folds it
 
 **Covers:** R-006
 
-Given «Список» filtered to «Маша»
+Given «Список» filtered to «учасник А»
 When the person switches to «Подаренные»
 Then the recipient, category and priority filters stay
 And the gear «Настройки» at the end of the tabs opens the settings, tinted while open, without filters
@@ -259,8 +259,8 @@ And the gear «Настройки» at the end of the tabs opens the settings, t
 
 Given the settings page
 Then the «Нюансы» card shows the «нюансы» grouped by person, each as «label — value»
-When the person adds «Кольцо — 18,5–19,0» for Маша
-Then it shows under «Маша»
+When the person adds «Кольцо — 18,5–19,0» for учасник А
+Then it shows under «учасник А»
 And «⋮» → «Изменить» changes it (with its version), «⋮» → «Удалить» asks and deletes it
 And an empty card says «Нюансов пока нет» with what to add (ring size, clothes, shoes)
 
@@ -280,7 +280,7 @@ And a name that already exists is refused under the name field
 
 Given wishes and «нюансы»
 When the person opens Главная and picks «Подарки» in the switcher (or opens `/?s=gifts`)
-Then four figure cards show Маша, Виталий, Вместе and «Всего»: the number of wishes, «≈ sum» of known prices with
+Then four figure cards show учасник А, учасник Б, Вместе and «Всего»: the number of wishes, «≈ sum» of known prices with
 «N без цены», the 🔥 count, and «подарено N на sum»
 And «🔥 Очень хочу» lists up to five per person with price or «цена не указана» and a link button when there is a link
 And «Ближайшие поводы» lists up to five upcoming occasions with date, wish and person
@@ -307,20 +307,20 @@ Then the person reads «Слишком много изменений подря�
 
 ## Examples
 
-| Input / state                                             | Expected observable result                                    |
-| --------------------------------------------------------- | ------------------------------------------------------------- |
-| price `null`                                              | «цена не указана»; not in «≈ sum»; counted in «N без цены»    |
-| price typed «1 234,5»                                     | sent as `1234.5`; shown «1 234,50 ₴»                          |
-| price typed «0» or «-5» or «12,345»                       | «Цена больше нуля, до двух знаков после запятой»              |
-| link «shop.ua/item»                                       | «Ссылка должна начинаться с http:// или https://»             |
-| variant with title empty, link `https://rozetka.com.ua/x` | shown as «rozetka.com.ua»                                     |
-| 20 variants in the form                                   | «Добавить вариант» disabled, caption «Не больше 20 вариантов» |
-| occasion «День рождения», date 2027-03-12                 | chip «День рождения · 12 марта 2027»                          |
-| occasion date set, occasion empty                         | chip «12 марта 2027»                                          |
-| status Gifted, giftedOn 2026-11-26                        | «Подарено 26 ноября 2026»                                     |
-| status Dropped                                            | chip «Не актуально»                                           |
-| `/gifts?recipient=Maria&category=<id>`                    | Masha's wishes of that category, flat rows, no block headers  |
-| `/gifts?recipient=Bob`                                    | every wish, in a block per person                             |
+| Input / state                                             | Expected observable result                                      |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| price `null`                                              | «цена не указана»; not in «≈ sum»; counted in «N без цены»      |
+| price typed «1 234,5»                                     | sent as `1234.5`; shown «1 234,50 ₴»                            |
+| price typed «0» or «-5» or «12,345»                       | «Цена больше нуля, до двух знаков после запятой»                |
+| link «shop.ua/item»                                       | «Ссылка должна начинаться с http:// или https://»               |
+| variant with title empty, link `https://rozetka.com.ua/x` | shown as «rozetka.com.ua»                                       |
+| 20 variants in the form                                   | «Добавить вариант» disabled, caption «Не больше 20 вариантов»   |
+| occasion «День рождения», date 2027-03-12                 | chip «День рождения · 12 марта 2027»                            |
+| occasion date set, occasion empty                         | chip «12 марта 2027»                                            |
+| status Gifted, giftedOn 2026-11-26                        | «Подарено 26 ноября 2026»                                       |
+| status Dropped                                            | chip «Не актуально»                                             |
+| `/gifts?recipient=Maria&category=<id>`                    | Member A's wishes of that category, flat rows, no block headers |
+| `/gifts?recipient=Bob`                                    | every wish, in a block per person                               |
 
 ## Deferred scenarios
 

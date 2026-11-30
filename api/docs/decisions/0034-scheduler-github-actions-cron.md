@@ -15,7 +15,7 @@ continuously). Options:
   resource to deploy and watch.
 - An external cron service (cron-job.org and the like): free, but one more account outside GitHub and Azure.
 
-Vitaliy chose GitHub Actions (2026-11-26).
+The owner chose GitHub Actions (2026-11-26).
 
 ## Decision
 

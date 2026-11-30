@@ -18,4 +18,4 @@
 - [x] A FluentValidation validator for every command and query with input; architecture docs updated for the new module.
 - [x] Full audit against the project's rules done ([code audit](../code-audit/audit.md)); confirmed findings fixed, the
   rest recorded with owner and decision.
-- [x] Open items have an owner: AF-001 (quality targets, Vitaliy), the import run (coordinator).
+- [x] Open items have an owner: AF-001 (quality targets, the owner), the import run (coordinator).

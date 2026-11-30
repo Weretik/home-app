@@ -142,12 +142,12 @@ Changes against the first plan:
   Категория, Приоритет («Список»), Цена, Повод or Итог, the quick status button and «⋮». Phone: name and price, the category, small chips (priority or
   outcome, occasion), «N вариантов» → a `Collapse`; every action in «⋮».
 - Person colours (design.md «Person colours», an explicit exception to «info is status only», like signed amounts):
-  Виталий `primary`, Маша `secondary`, Вместе `info`, in `gifts/display/recipient-tones.ts`; the home summary keeps its
+  учасник Б `primary`, учасник А `secondary`, Вместе `info`, in `gifts/display/recipient-tones.ts`; the home summary keeps its
   own copy (`home/gifts-summary/persons/person-colors.ts`) because features never import each other. Without a person
-  filter both tabs group by person: a header with the person's circle (`<tone>.main`, «В»/«М»/two people), the name,
+  filter both tabs group by person: a header with the person's circle (`<tone>.main`, «В»/«М»/the family members), the name,
   «N подарков · ≈ сумма», on a 0.08 tint, and a 4px line in the colour along the group. The «Для кого» filter buttons
   carry the same circle and a 0.12 tint when picked. No «Для кого» column: blocks or the filter already say who.
-- Priority chip: neutral outlined, «🔥 Очень хочу» bolder (crimson now means Маша); the emoji carries the meaning.
+- Priority chip: neutral outlined, «🔥 Очень хочу» bolder (crimson now means учасник А); the emoji carries the meaning.
   «Не актуально» is a default outlined chip.
 - Price: «1 625 ₴» when whole, real kopecks kept («1 234,50 ₴»), tabular, right-aligned; group sums round.
 - Phone (360–400px): filters wrap (recipient toggle scrolls sideways like the home switcher), the dialog is full

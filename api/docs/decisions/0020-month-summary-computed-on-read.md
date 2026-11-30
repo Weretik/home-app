@@ -27,6 +27,6 @@ month (and of the quarter for quarterly limits), all of which can be added, edit
 
 - The summary can never disagree with the entries: an edit of an old expense shows at once.
 - Each request runs a handful of grouped queries over at most a quarter of rows (the jar balance sums the whole jar
-  table, see [0018](0018-savings-jar-as-signed-movements.md)); for two people that stays small for years. If it ever
+  table, see [0018](0018-savings-jar-as-signed-movements.md)); for a family that stays small for years. If it ever
   does not, monthly totals can be added behind the same endpoint.
 - The answer depends on the day it is asked; a test of the handler sets the day through a fake `TimeProvider`.

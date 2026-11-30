@@ -4,7 +4,7 @@
 
 ## Context
 
-Vitaliy already pays for hosting (adm.tools) whose plan includes PostgreSQL with several databases and no free-tier
+member B already pays for hosting (adm.tools) whose plan includes PostgreSQL with several databases and no free-tier
 limits; another personal project already uses it from Google Cloud Run. That is more convenient than a new free
 database (Neon, Supabase, Azure).
 

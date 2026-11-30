@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want every reminder and summary the family bot sends in Telegram to also pop up as a
+As either member, I want every reminder and summary the family bot sends in Telegram to also pop up as a
 notification on my phone and computer where I turned it on, so that the site itself can remind me even without
 Telegram, while Telegram keeps working.
 
@@ -20,11 +20,11 @@ Telegram, while Telegram keeps working.
 - Firebase Cloud Messaging accounts or SDKs (the browsers' own push services are used through the standard protocol).
 - Interactive push actions (ticking a task from the notification); a tap opens the right page instead.
 - Push for the bot's interactive answers (`/today`, buttons): they stay Telegram-only.
-- Turning Telegram off (later, when Vitaliy decides).
+- Turning Telegram off (later, when the owner decides).
 
 ## Actors
 
-- Masha, Vitaliy: site users with one or more devices (phone PWA, computer browser).
+- Member A, member B: site users with one or more devices (phone PWA, computer browser).
 - Browser push services (Google FCM endpoint, Mozilla autopush, Apple Web Push): accept encrypted messages.
 - Scheduler: the same GitHub Actions cron ([ADR 0034](../../../decisions/0034-scheduler-github-actions-cron.md)).
 
@@ -48,9 +48,9 @@ Telegram, while Telegram keeps working.
 
 | ID | Scenario |
 | --- | --- |
-| SC-101 | Vitaliy turns push on on his phone: the subscription is saved for `Vitaliy`; the device appears in his list; Masha does not see it. |
+| SC-101 | The owner turns push on on his phone: the subscription is saved for `Vitaliy`; the device appears in his list; member A does not see it. |
 | SC-102 | The phone saves the same subscription again on the next start: still one device, `last_seen` moved. |
-| SC-103 | 08:00 Kyiv with Vitaliy's chat linked and his phone subscribed: one Telegram delivery and one push delivery of his morning to-dos; the 08:15 tick plans nothing new. |
+| SC-103 | 08:00 Kyiv with the owner's chat linked and his phone subscribed: one Telegram delivery and one push delivery of his morning to-dos; the 08:15 tick plans nothing new. |
 | SC-104 | No Telegram token but push configured: the tick still plans push deliveries. No push keys: the tick plans Telegram only (SDD 001 unchanged). |
 | SC-105 | A subscription the push service answers `410` for is deleted, and the delivery counts as sent. |
 | SC-106 | «Надіслати тест» sends a push to every device of the person and reports the count. |

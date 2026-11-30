@@ -8,7 +8,7 @@ Every entity used a bare `Guid` as its id, and every reference to another record
 category, an item's department) was a `Guid` too. The compiler could not tell a note id from a category id, so a
 swapped argument compiled and failed only at run time, as a «not found» or, worse, a write to the wrong row. Finding
 F7 of the [2026-11-27 architecture review](../../../docs/reviews/2026-11-27-architecture-before.md) noted that the
-DDD rule of typed ids, used in Vitaliy's other backends, was not adopted here. Vitaliy decided on 2026-11-28 to adopt
+DDD rule of typed ids, used in the owner's other backends, was not adopted here. The owner decided on 2026-11-28 to adopt
 it in every module at once.
 
 ## Decision
@@ -31,7 +31,7 @@ it in every module at once.
 
 - **Keep `Guid`** (no work): the review finding stays, and the compiler keeps accepting swapped ids. Rejected.
 - **A source generator (Vogen, StronglyTypedId)**: less code per id, but one more package and generated code to
-  learn; 25 small hand-written types are easy to read. Rejected for now, the same choice as Vitaliy's other backends.
+  learn; 25 small hand-written types are easy to read. Rejected for now, the same choice as the owner's other backends.
 - **Typed ids for roots only**: children (`TaskStep`, `GiftVariant`, `DepartmentKeyword`) would keep `Guid`, and the
   "no bare Guid in the Domain" rule would need exceptions. Rejected: one rule without exceptions is simpler to check.
 

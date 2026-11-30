@@ -16,7 +16,7 @@
   Удалить (asks first). Saving sends the version in `If-Match`; a conflict reloads the list.
 - **R-7 Cart.** «Убрать купленные» moves the whole cart to history.
 - **R-8 Frequent.** ⭐ Частые chips (from the API) add the item with its department in one tap.
-- **R-9 «Я».** The device remembers Виталий or Маша (default Виталий); storage failures fall back to the default.
+- **R-9 «Я».** The device remembers учасник Б or учасник А (default учасник Б); storage failures fall back to the default.
 - **R-10 History.** Bought items grouped by day (newest first) with who and when; «Вернуть в список» adds the item
   again; delete asks first; 50 rows a page with «Показать ещё».
 - **R-11 Departments.** Listed in store order with keyword and needed counts; add, rename, icon, delete (not the
@@ -52,7 +52,7 @@
   «выучено».
 - **SC-13** Given list settings, When I enter 100 hours, Then «От 1 до 72» is shown and nothing is sent; a valid
   value is sent with `If-Match`.
-- **SC-14** Given «Я: Маша» chosen, When I reload, Then «Маша» stays chosen and is the author of new items.
+- **SC-14** Given «Я: учасник А» chosen, When I reload, Then «учасник А» stays chosen and is the author of new items.
 - **SC-15** Given the home page with `?s=shopping`, When the summary loads, Then the KPI cards, departments, next
   items and «Открыть список» → `/shopping` are shown.
 - **SC-16** Given a load failure, When a page loads, Then the reason and «Повторить» are shown; with data already

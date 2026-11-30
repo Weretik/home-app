@@ -28,7 +28,7 @@ Only the rows that changed since the baseline.
 | cron-job.org, GitHub Actions cron | `SCHEDULER_KEY` runs the ticks **and reads every section** | runs the ticks only: `SchedulerKey.Refusal` guards the two tick endpoints, and no authentication scheme accepts the key |
 | GitHub Actions deploy | `DATABASE_CONNECTION_STRING` and `SCHEDULER_KEY` | `DATABASE_CONNECTION_STRING` and `DEPLOY_CHECK_KEY` (read-only, `GET`/`HEAD`, `DeployCheckKeyAuthenticationHandler`); held only in GitHub, never given to cron-job.org; full-rights connection string accepted as a risk (F3) |
 | Azure Application Insights | none | request timings and failures, no request bodies; daily cap 0.1 GB |
-| Masha's and Vitaliy's devices | a session lives while it is used | a session ends at most 90 days after sign-in (`Session.MaxAge`), and one action signs out every device |
+| The family members' devices | a session lives while it is used | a session ends at most 90 days after sign-in (`Session.MaxAge`), and one action signs out every device |
 
 ## Internal structure
 
@@ -84,8 +84,8 @@ New since the baseline:
 
 | Step | Why | Who |
 | --- | --- | --- |
-| Read P95 and the first request after sleep in Application Insights and write them into the quality targets | PERF1 and PERF2 are the only targets without a value | Vitaliy (portal), then a docs change |
-| Check an offline expense on a phone, and the shopping list in airplane mode | OFF1 and OFF2 are met in code and tests, not yet by hand | Vitaliy |
+| Read P95 and the first request after sleep in Application Insights and write them into the quality targets | PERF1 and PERF2 are the only targets without a value | The owner (portal), then a docs change |
+| Check an offline expense on a phone, and the shopping list in airplane mode | OFF1 and OFF2 are met in code and tests, not yet by hand | The owner |
 | Content Security Policy for the web app | the rest of F5 | later |
 | A random Telegram webhook secret | F6 | later |
 | Take the Dependabot pull requests one by one, minor versions first | N1 | when convenient |

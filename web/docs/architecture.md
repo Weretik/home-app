@@ -75,7 +75,7 @@ folders, the file rules and the import boundaries in CI ([rules and their checks
 | `/todos`             | Задачи: active tasks in due groups, «Кому» / category / search filters, quick add, done with undo                     | `todos/task-list`        |
 | `/todos/archive`     | Архив: done and cancelled tasks, «Вернуть», «Показать ещё»                                                            | `todos/archive`          |
 | `/todos/settings`    | Настройки (the gear next to the tabs): categories with emoji and active count                                         | `todos/settings`         |
-| `/notes`             | Про нас: tabs «Про мене» / «Про Машу» / «Усі», kind, category and search filters, quick add, cards                    | `notes/note-list`        |
+| `/notes`             | Про нас: tabs «Про мене» / «Про учасник А» / «Усі», kind, category and search filters, quick add, cards               | `notes/note-list`        |
 | `/notes/settings`    | Налаштування (the gear next to the tabs): note categories with emoji and note count                                   | `notes/settings`         |
 | `/status`            | Состояние: API and database status                                                                                    | `status`                 |
 | `/notifications`     | Телеграм: the bot, linked chats with «Тест» / «Отвязать», the schedule, the last deliveries                           | `notifications/page`     |
@@ -139,7 +139,7 @@ home/
   the month helpers and the month picker are copies of the `expenses` ones.
 - «Покупки» shows the list at a glance: three figure cards, the departments with needed items, up to eight next items
   (urgent first), the five most bought, and «Открыть список». An empty list says «Список пуст 🎉».
-- «Дела» (`?s=todos`): a card per Маша, Виталий, Общее with the active count, «просрочено N» in red and «сегодня N»;
+- «Дела» (`?s=todos`): a card per учасник А, учасник Б, Общее with the active count, «просрочено N» in red and «сегодня N»;
   «Сделано за неделю»; «На сегодня», up to eight overdue, today's and urgent tasks from the summary's `focus`, each
   ticked done in place (struck through while saving), with «Все на сегодня» (`/todos?when=today`); the card is left out
   when there are none. Its query key is `['todos', 'summary']`, so every Todos write refreshes it.
@@ -240,7 +240,7 @@ expenses/
 ## Shopping (`src/features/shopping`)
 
 The shared shopping list of the old «🛒 Список покупок» sheet and its bot, as tabs Список and История plus the
-«Настройки» gear ([ADR 0006](decisions/0006-section-pages-as-tabs-with-state-in-the-url.md)); live for two people
+«Настройки» gear ([ADR 0006](decisions/0006-section-pages-as-tabs-with-state-in-the-url.md)); live for a family
 ([ADR 0012](decisions/0012-live-shared-list-with-optimistic-ticks-and-polling.md)). Specifications:
 [docs/specs/shopping/001-shopping-list](specs/shopping/001-shopping-list/README.md),
 [002-name-suggestions](specs/shopping/002-name-suggestions/README.md),
@@ -272,7 +272,7 @@ shopping/
   prefix (list, frequent, history, departments, the home summary), as [ADR 0009](decisions/0009-writes-refresh-their-backend-module.md) asks.
 - Needed items are grouped by department in its sort order, urgent first, then oldest added; the cart is newest
   bought first. Moving an item to another department in the dialog teaches the dictionary on the server.
-- «Я» (Віталій / Маша) starts on the signed-in person, a tap switches it for the tab (web ADR 0016); it is the author of adds and ticks.
+- «Я» (учасник Б / учасник А) starts on the signed-in person, a tap switches it for the tab (web ADR 0016); it is the author of adds and ticks.
 - The quick add suggests names from everything ever added (`GET /api/shopping/items/suggestions`, key
   `['shopping', 'suggestions', query]`) for the text after the last `,` `;` or new line, 200 ms after typing pauses;
   a choice replaces only that segment and adds nothing, Enter without a highlighted option adds the text.
@@ -385,7 +385,7 @@ todos/
   summary's `['todos', 'summary']`. Every write invalidates `['todos']`.
 - Day headings (FR-001, `data/day-groups.ts`): «Просрочено», «Сегодня», «Завтра», one per later due day («Пн, 30
   ноября»), «Без срока»; the archive by the Kyiv day of completion («Сегодня», «Вчера», …). Today is the Kyiv date. Lists load 50 tasks a page with «Показать ещё».
-- Filters: «Маша» and «Виталий» send `assignee` twice (the person and `Shared`), «Общее» only `Shared`; the category is
+- Filters: «учасник А» and «учасник Б» send `assignee` twice (the person and `Shared`), «Общее» only `Shared`; the category is
   an id or `none` (`withoutCategory=true`); the search reaches the URL 300 ms after typing stops. The date filter
   (`url-state/date-filter.ts`, `?when=&from=&to=`) is «Срок» on the active list (`dueFrom` / `dueTo` /
   `withoutDueDate`) and «Когда сделано» in the archive (`completedFrom` / `completedTo`). Switching tabs keeps «Кому»,
@@ -404,7 +404,7 @@ todos/
 
 ## Notes (`src/features/notes`)
 
-«Про нас»: what Masha and Vitaliy like, dislike and should know about each other
+«Про нас»: what the family members like, dislike and should know about each other
 ([ADR 0017](decisions/0017-notes-section-person-tabs-me-first.md), [SDD](specs/notes/001-notes-section/README.md)). It
 is in the side menu under the main five (`moreSections` in `app/shell/navigation/sections.ts`) and, on a phone, in the
 bottom bar's «Ще» sheet ([ADR 0019](decisions/0019-phone-more-sheet-in-the-bottom-bar.md)) and on the home page.
@@ -456,13 +456,13 @@ notifications/
   chats/  ChatsCard (Виталий, Маша, Семейная группа; «Тест», «Отвязать» with UnlinkDialog and a snackbar), ChatRow
 ```
 
-Chats are linked in Telegram (`/start`, «Я Виталий / Я Маша», the bot added to the group); the page never asks for a
+Chats are linked in Telegram (`/start`, «Я учасник Б / Я учасник А», the bot added to the group); the page never asks for a
 chat id. Todos marks a task made from a gift with 🎁 and links it back with `task-row/GiftSourceLink`
 (`/gifts?gift=<id>`).
 
 ## Sign-in (`src/features/identity`)
 
-Only Masha and Vitaliy use the site ([ADR 0015](decisions/0015-sign-in-gate-with-google-button-and-bearer-token.md),
+Only the family members use the site ([ADR 0015](decisions/0015-sign-in-gate-with-google-button-and-bearer-token.md),
 [SDD](specs/identity/001-sign-in/README.md)).
 
 ```

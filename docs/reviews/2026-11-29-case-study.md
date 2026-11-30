@@ -1,6 +1,6 @@
 # Case study: reviewing a family site
 
-home-app is a private site for two people, Masha and Vitaliy. It replaced their Google Sheets and Telegram bots for
+home-app is a private family site. It replaced their Google Sheets and Telegram bots for
 expenses, the shopping list, to-dos, gifts and notes. It is small, but it holds the family's finances and personal
 notes, and it is built like a real product. This page shows two reviews of it, on 27 and 29 November 2026: what was
 found, what was fixed and how things stand now.
@@ -13,7 +13,7 @@ found, what was fixed and how things stand now.
   client is generated from the API's OpenAPI document.
 - **Hosting:** Azure App Service and Static Web Apps on free plans. A free external scheduler calls the API every 15
   minutes for the Telegram bot, Web Push and the outbox.
-- **Users:** two people, under one request a second. One developer.
+- **Users:** the family members, under one request a second. One developer.
 
 ## How I reviewed it
 
@@ -49,7 +49,7 @@ and one is partly met because of a risk the owner accepted.
 | --- | --- | --- |
 | No telemetry and no alerts. Speed could not be measured, and an outage would be noticed by the users first | OpenTelemetry to Application Insights with a daily cap, and a free uptime check on `/health` every 15 minutes (ADR) | ✅ Fixed |
 | The scheduler's key, held by an outside service, could also read every section | Two keys: the scheduler's key only runs jobs. A separate read-only key for the check after each deploy stays in CI (ADR) | ✅ Fixed |
-| The database key with full rights is kept in CI for migrations | The owner accepted the risk: two people, only he can merge. It reopens if a third person gets access | Accepted, with a trigger to revisit |
+| The database key with full rights is kept in CI for migrations | The owner accepted the risk: a family site, and only he can merge. It reopens if a third person gets access | Accepted, with a trigger to revisit |
 | An expense recorded without internet was lost | The expense form uses the same offline queue as the shopping list, with an idempotency key, so a repeat does not create a second expense | ✅ Fixed |
 | A stolen session token in regular use never expired | A session ends 90 days after sign-in at the latest, and one action signs out every device (ADR) | ✅ Fixed. A Content Security Policy is planned |
 | The Telegram webhook secret was derived from the bot token | A separate random secret | Planned, low risk |

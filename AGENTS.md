@@ -5,30 +5,30 @@ rules and commands; read only the sources the current task needs. This file appl
 
 ## Product
 
-A private site for two people (Masha and Vitaliy) that replaces Google Sheets and Telegram bots: expenses, shopping
-list, to-dos (Masha / Vitaliy / Shared), gift wishlist. Today: the platform (health and status) and the Expenses module (expenses, incomes and the «Копилка» savings jar,
+A private family site that replaces Google Sheets and Telegram bots: expenses, shopping
+list, to-dos (member A / member B / Shared), gift wishlist. Today: the platform (health and status) and the Expenses module (expenses, incomes and the «Копилка» savings jar,
 imported from the old Google Sheet and now added, edited and deleted on the site, plus spending limits with the sheet's
 carry-over of overspend, expenses marked outside the limits, planned expenses for a month forecast, the savings goal
 and a computed month summary that replace the sheet's «Бюджет» and «Сводка» tabs, see
 [api/docs/modules/expenses.md](api/docs/modules/expenses.md)), the Shopping module (the shared list with quick add
 from text, automatic departments, a self-emptying cart, history, frequent items and editable departments and
 keywords, replacing the «🛒 Список покупок» sheet and its bot, see
-[api/docs/modules/shopping.md](api/docs/modules/shopping.md)), the Gifts module (the gift wishlist for Masha,
-Vitaliy or both, with variants, an archive of what was given, gift categories, the personal details «нюансы» and a
-summary for the home page, see [api/docs/modules/gifts.md](api/docs/modules/gifts.md)) and the Todos module (tasks for Masha, Vitaliy or both
+[api/docs/modules/shopping.md](api/docs/modules/shopping.md)), the Gifts module (the gift wishlist for member A,
+member B or both, with variants, an archive of what was given, gift categories, the personal details «нюансы» and a
+summary for the home page, see [api/docs/modules/gifts.md](api/docs/modules/gifts.md)) and the Todos module (tasks for either member or both
 with steps, statuses, priorities, editable categories, an archive and a home page summary, replacing the «✅ Список
 дел» sheet, see [api/docs/modules/todos.md](api/docs/modules/todos.md)); gifts with a giver and a buy-by date become
 to-dos and close themselves when the to-do is done; and the Notifications module, the family Telegram bot (morning
 to-dos, gift reminders, the evening shopping list, weekly and monthly expenses summaries, run by the cron-job.org scheduler with a GitHub Actions cron as backup ([ADR 0043](api/docs/decisions/0043-external-cron-and-scheduler-heartbeat.md)),
 also sent as Web Push to the devices where push is on,
-see [api/docs/modules/notifications.md](api/docs/modules/notifications.md)); the Notes module (what Masha and Vitaliy
+see [api/docs/modules/notifications.md](api/docs/modules/notifications.md)); the Notes module (what the family members
 like, dislike and should know about each other, by category, with who wrote each note taken from the session, see
-[api/docs/modules/notes.md](api/docs/modules/notes.md)); the Identity module: Google sign-in for Masha and Vitaliy only (an e-mail allowlist), server sessions, and every
+[api/docs/modules/notes.md](api/docs/modules/notes.md)); the Identity module: Google sign-in for the family members only (an e-mail allowlist), server sessions, and every
 endpoint closed by default ([ADR 0037](api/docs/decisions/0037-google-sign-in-with-server-sessions.md), see
 [api/docs/modules/identity.md](api/docs/modules/identity.md)). Not indexed, no SEO. UI text is Ukrainian ([web ADR 0014](web/docs/decisions/0014-ukrainian-interface.md)); everything else (docs, comments, commits)
 is English.
 
-home-app is also Vitaliy's pet project for architecture practice and AI features (an MCP server first): improvements
+home-app is also the owner's pet project for architecture practice and AI features (an MCP server first): improvements
 follow an architecture review against the quality targets, one pull request per finding.
 
 ## Project context

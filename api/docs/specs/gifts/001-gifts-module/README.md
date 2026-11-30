@@ -3,10 +3,10 @@
 - **Module:** `Gifts` (new; see [ADR 0021](../../../decisions/0021-gifts-module-model.md))
 - **Type:** feature
 - **Status:** implemented, audited (see [code audit](code-audit/audit.md))
-- **Owner:** Vitaliy (product), backend agent (delivery)
+- **Owner:** product owner, backend agent (delivery)
 - **Created:** 2026-11-26
 
-Masha and Vitaliy keep their gift ideas in the Google Sheet «🎁 Список подарков»: who it is for, what, category,
+the family members keep their gift ideas in the Google Sheet «🎁 Список подарков»: who it is for, what, category,
 priority, price, a link, other variants in the notes, an occasion, and a «Куплено» mark that greys the row out. This
 feature moves the list to the site as a new `Gifts` module with its own schema `gifts`: gifts with any number of
 variants (each with its own link), an active list and an archive («Подаренные») that a gifted or dropped item moves
