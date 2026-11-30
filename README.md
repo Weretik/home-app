@@ -12,8 +12,8 @@ family Telegram bot. It is an installable app that works offline, signs in with 
 a family and costs $0 in hosting.
 
 It is also a pet project for architecture practice and AI features: every change is measured against the
-[quality targets](api/docs/architecture/quality-targets.md), reviewed before and after
-([architecture reviews](docs/reviews/2026-11-27-architecture-before.md)), and an MCP server is the next AI feature.
+[quality targets](docs/architecture/quality-targets.md), reviewed before and after
+([architecture analysis](docs/architecture-review/README.md)), and an MCP server is the next AI feature.
 
 It is also a full-size example of how I build business systems: a .NET 10 modular monolith with a React front end,
 a specification before every feature, architecture rules checked by tests in CI, and a typed contract between the
@@ -81,30 +81,30 @@ flowchart LR
   only through their `Contracts`; there are no foreign keys across schemas.
 - **Closed by default.** Google ID tokens are verified on the server, only the two family e-mails may sign in, and
   every endpoint requires a session unless it says otherwise
-  ([ADR 0037](api/docs/decisions/0037-google-sign-in-with-server-sessions.md)). Sessions are stored as token hashes and
+  ([ADR 0037](docs/decisions/backend/0037-google-sign-in-with-server-sessions.md)). Sessions are stored as token hashes and
   can be revoked per device.
 - **Offline first on the phone.** An installable PWA: the query cache lives in IndexedDB, so every page opens with
   its last data without a network, and shopping ticks and quick adds queue until it returns
-  ([web ADR 0022](web/docs/decisions/0022-offline-cache-and-queued-writes.md)).
+  ([web ADR 0022](docs/decisions/web/0022-offline-cache-and-queued-writes.md)).
 - **Web Push without third parties.** RFC 8291 encryption and VAPID signing with `System.Security.Cryptography` only,
-  no Firebase and no extra package ([ADR 0042](api/docs/decisions/0042-web-push-next-to-telegram.md)).
+  no Firebase and no extra package ([ADR 0042](docs/decisions/backend/0042-web-push-next-to-telegram.md)).
 - **Reliable side effects.** Telegram and push messages and cross-module events go through a transactional outbox; creates
   take an `Idempotency-Key`, edits use optimistic concurrency, so a repeated tap or retry never doubles a record.
-- **Contract first.** `api/docs/contracts/openapi.json` is generated from the code on every build; CI fails if it
+- **Contract first.** `docs/contracts/openapi.json` is generated from the code on every build; CI fails if it
   drifts, and the web app's typed client is generated from it.
 - **Every rule has a test.** Module boundaries, layer dependencies, folder sizes, endpoint metadata and naming are
   checked by architecture tests on the backend and structure checks on the frontend
-  ([ADR 0029](api/docs/decisions/0029-every-rule-checked-by-a-test.md)). This is what keeps AI-assisted changes
+  ([ADR 0029](docs/decisions/backend/0029-every-rule-checked-by-a-test.md)). This is what keeps AI-assisted changes
   honest: an agent follows [AGENTS.md](AGENTS.md), and CI proves the result.
 - **Specification before code.** Each feature starts as a backend and a frontend SDD, and every lasting decision is
   an ADR: 43 for the API, 22 for the web app, 6 for the repository.
 - **Architecture audits with fixes.** Every finished feature gets an architecture audit of modules, layers, contract,
   data and idempotency; each finding is either fixed with evidence (code, test) or recorded with an owner. Example:
-  [the Expenses audit](api/docs/audits/2026-11-26-expenses-budget-forecast.md) split an oversized handler into pure,
+  [the Expenses audit](docs/audits/2026-11-26-expenses-budget-forecast.md) split an oversized handler into pure,
   unit-tested calculations and added integration tests for the concurrent-edit race.
 
-More: [C4 diagrams](api/docs/architecture/c4.md), [backend architecture](api/docs/architecture/README.md),
-[web architecture](web/docs/architecture.md).
+More: [C4 diagrams](docs/architecture/c4.md), [backend architecture](docs/architecture/backend.md),
+[web architecture](docs/architecture/web.md).
 
 ## Delivery and hosting
 
@@ -115,7 +115,7 @@ More: [C4 diagrams](api/docs/architecture/c4.md), [backend architecture](api/doc
 - **$0 hosting.** API on App Service F1, web on Static Web Apps Free. App Service F1 has no always-on background jobs,
   so an external cron (cron-job.org, with GitHub Actions as a backup) is the app's clock for the outbox and the bot.
   The API records a heartbeat of every tick, and the site and the deploy warn when the clock goes silent
-  ([ADR 0043](api/docs/decisions/0043-external-cron-and-scheduler-heartbeat.md)).
+  ([ADR 0043](docs/decisions/backend/0043-external-cron-and-scheduler-heartbeat.md)).
 - **Tests:** 492 unit and 93 architecture tests on the backend plus integration tests against a real PostgreSQL;
   608 tests on the frontend.
 
@@ -134,7 +134,7 @@ More: [C4 diagrams](api/docs/architecture/c4.md), [backend architecture](api/doc
 - [ ] **MCP server**: manage the home from Claude (add an expense, read the month summary, update the shopping list).
 - [ ] **Telegram bot webhooks**: more commands to add and change records right from the chat.
 - [x] **Google sign-in** for the family, everything closed by default
-  ([ADR 0037](api/docs/decisions/0037-google-sign-in-with-server-sessions.md)).
+  ([ADR 0037](docs/decisions/backend/0037-google-sign-in-with-server-sessions.md)).
 
 ## Repository map
 
@@ -143,21 +143,21 @@ Built on [fullstack-modular-template](https://github.com/Weretik/fullstack-modul
 ```
 api/    .NET 10 modular monolith: BuildingBlocks, Host.Api, Modules/<Name>/ (five projects each), tests
 web/    React single-page app: app/, platform/, features/, a client generated from the API's OpenAPI document
-docs/   Repository-wide decisions and deployment
+docs/   All documentation: architecture, rules, decisions, modules, specs, the API contract, deployment
 ```
 
-`api/` and `web/` know nothing about each other except one file: the OpenAPI document `api/docs/contracts/openapi.json`.
-Each half has its own README, rules, decisions and workflow.
+`api/` and `web/` know nothing about each other except one file: the OpenAPI document `docs/contracts/openapi.json`.
+Each half has its own README and workflow; their docs sit side by side in [docs/](docs/README.md).
 
 | | API | Web |
 | --- | --- | --- |
 | Start here | [api/README.md](api/README.md) | [web/README.md](web/README.md) |
-| Architecture | [Modules, layers, rules](api/docs/architecture/README.md), [C4](api/docs/architecture/c4.md) | [Folders and data flow](web/docs/architecture.md) |
-| Rules | [api/docs/rules.md](api/docs/rules.md) | [web/docs/rules.md](web/docs/rules.md) |
-| Decisions | [api/docs/decisions](api/docs/decisions/README.md) | [web/docs/decisions](web/docs/decisions/README.md) |
-| Specifications | [api/docs/specs](api/docs/specs/README.md) | [web/docs/specs](web/docs/specs/README.md) |
+| Architecture | [Modules, layers, rules](docs/architecture/backend.md), [C4](docs/architecture/c4.md) | [Folders and data flow](docs/architecture/web.md) |
+| Rules | [docs/rules/backend.md](docs/rules/backend.md) | [docs/rules/web.md](docs/rules/web.md) |
+| Decisions | [docs/decisions/backend](docs/decisions/backend/README.md) | [docs/decisions/web](docs/decisions/web/README.md) |
+| Specifications | [docs/specs/backend](docs/specs/backend/README.md) | [docs/specs/web](docs/specs/web/README.md) |
 
-Repository-wide: [decisions](docs/decisions/README.md) (structure, hosting, database) and [deployment](docs/deploy.md).
+Repository-wide: [decisions](docs/decisions/repository/README.md) (structure, hosting, database) and [deployment](docs/deploy.md).
 Rules for AI agents: [AGENTS.md](AGENTS.md).
 
 ## Quick start

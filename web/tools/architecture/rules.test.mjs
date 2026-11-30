@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Each architecture rule catches a breach and passes a clean tree, so the rules table in docs/rules.md is backed by a
+// Each architecture rule catches a breach and passes a clean tree, so the rules table in docs/rules/web.md is backed by a
 // working check, not only by a script that happens to print nothing.
 import { posix } from 'node:path';
 import {

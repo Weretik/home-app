@@ -1,4 +1,4 @@
-// Folder rules (docs/rules.md, "Structure"). Each rule takes the tree and returns problem lines.
+// Folder rules (docs/rules/web.md, "Structure"). Each rule takes the tree and returns problem lines.
 import { isGenerated, isProductionFile } from './source-tree.mjs';
 
 export const MAX_FILES = 6;
@@ -17,7 +17,7 @@ export const DUMP_NAMES = new Set([
   'lib',
   'stuff',
 ]);
-/** What src/ itself may hold: the entry and the four areas (docs/architecture.md, "Folders"). */
+/** What src/ itself may hold: the entry and the four areas (docs/architecture/web.md, "Folders"). */
 export const SRC_ROOT = new Set([
   'main.tsx',
   'vite-env.d.ts',

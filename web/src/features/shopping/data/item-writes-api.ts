@@ -118,7 +118,7 @@ export function useClearCart() {
 }
 
 /**
- * The Idempotency-Key of an add (docs/rules.md, "Writes"): the same key while the same data is retried, a new one
+ * The Idempotency-Key of an add (docs/rules/web.md, "Writes"): the same key while the same data is retried, a new one
  * when the data changes or after a success (`renew`).
  */
 export function useIdempotencyKey() {

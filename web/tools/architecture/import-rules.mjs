@@ -1,4 +1,4 @@
-// Import rules (docs/rules.md, "Structure" and "API"; AGENTS.md, "Boundaries"). Each rule takes the tree and returns
+// Import rules (docs/rules/web.md, "Structure" and "API"; AGENTS.md, "Boundaries"). Each rule takes the tree and returns
 // problem lines. Only relative imports are between our own files; packages are checked by ESLint.
 import { isTest } from './source-tree.mjs';
 

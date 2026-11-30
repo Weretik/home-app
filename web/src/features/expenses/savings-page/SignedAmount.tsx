@@ -2,7 +2,7 @@ import Typography, { type TypographyProps } from '@mui/material/Typography';
 import { formatSignedAmount } from '../data/formatting';
 
 /**
- * A signed amount of the jar (docs/design.md, "Signed amounts"): plus in `primary` blue, minus in `error` red, and
+ * A signed amount of the jar (docs/rules/design.md, "Signed amounts"): plus in `primary` blue, minus in `error` red, and
  * the sign is always written, so the colour is never the only hint.
  */
 export function SignedAmount({

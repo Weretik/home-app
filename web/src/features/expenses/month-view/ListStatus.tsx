@@ -40,7 +40,7 @@ const emptyTexts = {
   },
 } as const;
 
-/** Loading, error and empty states of a month list (docs/design.md: designed, not blank); the list otherwise. */
+/** Loading, error and empty states of a month list (docs/rules/design.md: designed, not blank); the list otherwise. */
 export function ListStatus({
   isPending,
   error,

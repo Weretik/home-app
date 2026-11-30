@@ -17,7 +17,7 @@ public sealed class IdentityProtectionApiTests(ApiFactory api)
     /// <summary>The documented reads that stay anonymous.</summary>
     private static readonly string[] AnonymousReads = ["/api/system/status"];
 
-    private static readonly string ContractPath = Path.Combine(FindApiRoot(), "docs", "contracts", "openapi.json");
+    private static readonly string ContractPath = Path.Combine(FindApiRoot(), "..", "docs", "contracts", "openapi.json");
 
     /// <summary>Every documented read of family data; <c>/api/identity/me</c> is a member's own and is checked apart.</summary>
     public static TheoryData<string> SectionReads() =>

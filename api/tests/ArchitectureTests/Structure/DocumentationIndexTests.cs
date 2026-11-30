@@ -3,32 +3,39 @@ using System.Text.RegularExpressions;
 namespace ArchitectureTests.Structure;
 
 /// <summary>
-/// The records that explain the code stay findable: every ADR has a status and is in the decisions index, every
-/// feature specification (SDD) is in the specs index, and every module has its module page.
+/// The records that explain the code stay findable: every ADR has a status and is in its decisions index, every
+/// feature specification (SDD) is in its specs index, and every module has its module page. All documentation lives
+/// in the repository's root <c>docs/</c> folder, one level above the backend.
 /// </summary>
 public sealed partial class DocumentationIndexTests
 {
-    private static string Docs(string path) => Path.Combine(Repository.Root, "docs", path);
+    private static string Docs(string path) => Path.GetFullPath(Path.Combine(Repository.Root, "..", "docs", path));
 
-    [Fact]
-    public void Every_Decision_HasAStatus_AndIsInTheIndex()
+    public static TheoryData<string> DecisionFolders => new("decisions/repository", "decisions/backend", "decisions/web");
+
+    public static TheoryData<string> SpecFolders => new("specs/backend", "specs/web");
+
+    [Theory]
+    [MemberData(nameof(DecisionFolders))]
+    public void Every_Decision_HasAStatus_AndIsInTheIndex(string folder)
     {
-        var index = File.ReadAllText(Docs("decisions/README.md"));
+        var index = File.ReadAllText(Docs($"{folder}/README.md"));
 
         var violations =
-            from file in Directory.EnumerateFiles(Docs("decisions"), "*.md")
+            from file in Directory.EnumerateFiles(Docs(folder), "*.md")
             let name = Path.GetFileName(file)
             where DecisionFile().IsMatch(name)
-            where !index.Contains($"({name})", StringComparison.Ordinal) || !File.ReadAllText(file).Contains("Status: ", StringComparison.Ordinal)
+            where !index.Contains($"({name})", StringComparison.Ordinal) || !File.ReadAllText(file).Contains("Status:", StringComparison.Ordinal)
             select name;
 
         Assert.Empty(violations);
     }
 
-    [Fact]
-    public void Every_Specification_IsInTheIndex()
+    [Theory]
+    [MemberData(nameof(SpecFolders))]
+    public void Every_Specification_IsInTheIndex(string folder)
     {
-        var specs = Docs("specs");
+        var specs = Docs(folder);
         if (!Directory.Exists(specs))
             return;
         var index = File.ReadAllText(Path.Combine(specs, "README.md"));

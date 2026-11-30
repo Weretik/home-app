@@ -87,7 +87,7 @@ export function useDeleteTask() {
 }
 
 /**
- * The Idempotency-Key of one opened form or one quick-add text (docs/rules.md, "Writes"): the same key while the same
+ * The Idempotency-Key of one opened form or one quick-add text (docs/rules/web.md, "Writes"): the same key while the same
  * data is retried, a new one when the data changes, and a new one after a success (`renew`), so adding the same title
  * twice on purpose makes two tasks.
  */

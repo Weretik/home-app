@@ -20,7 +20,7 @@ interface ConfirmDeleteDialogProps {
   onClose: () => void;
 }
 
-/** Asks before something is deleted for good, with a red «Видалити» (docs/design.md, «Editing entries»). */
+/** Asks before something is deleted for good, with a red «Видалити» (docs/rules/design.md, «Editing entries»). */
 export function ConfirmDeleteDialog({
   title,
   summary,
