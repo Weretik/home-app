@@ -307,20 +307,20 @@ Then the person reads «Слишком много изменений подря�
 
 ## Examples
 
-| Input / state                                             | Expected observable result                                    |
-| --------------------------------------------------------- | ------------------------------------------------------------- |
-| price `null`                                              | «цена не указана»; not in «≈ sum»; counted in «N без цены»    |
-| price typed «1 234,5»                                     | sent as `1234.5`; shown «1 234,50 ₴»                          |
-| price typed «0» or «-5» or «12,345»                       | «Цена больше нуля, до двух знаков после запятой»              |
-| link «shop.ua/item»                                       | «Ссылка должна начинаться с http:// или https://»             |
-| variant with title empty, link `https://rozetka.com.ua/x` | shown as «rozetka.com.ua»                                     |
-| 20 variants in the form                                   | «Добавить вариант» disabled, caption «Не больше 20 вариантов» |
-| occasion «День рождения», date 2027-03-12                 | chip «День рождения · 12 марта 2027»                          |
-| occasion date set, occasion empty                         | chip «12 марта 2027»                                          |
-| status Gifted, giftedOn 2026-11-26                        | «Подарено 26 ноября 2026»                                     |
-| status Dropped                                            | chip «Не актуально»                                           |
-| `/gifts?recipient=Maria&category=<id>`                    | Member A's wishes of that category, flat rows, no block headers  |
-| `/gifts?recipient=Bob`                                    | every wish, in a block per person                             |
+| Input / state                                             | Expected observable result                                      |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| price `null`                                              | «цена не указана»; not in «≈ sum»; counted in «N без цены»      |
+| price typed «1 234,5»                                     | sent as `1234.5`; shown «1 234,50 ₴»                            |
+| price typed «0» or «-5» or «12,345»                       | «Цена больше нуля, до двух знаков после запятой»                |
+| link «shop.ua/item»                                       | «Ссылка должна начинаться с http:// или https://»               |
+| variant with title empty, link `https://rozetka.com.ua/x` | shown as «rozetka.com.ua»                                       |
+| 20 variants in the form                                   | «Добавить вариант» disabled, caption «Не больше 20 вариантов»   |
+| occasion «День рождения», date 2027-03-12                 | chip «День рождения · 12 марта 2027»                            |
+| occasion date set, occasion empty                         | chip «12 марта 2027»                                            |
+| status Gifted, giftedOn 2026-11-26                        | «Подарено 26 ноября 2026»                                       |
+| status Dropped                                            | chip «Не актуально»                                             |
+| `/gifts?recipient=Maria&category=<id>`                    | Member A's wishes of that category, flat rows, no block headers |
+| `/gifts?recipient=Bob`                                    | every wish, in a block per person                               |
 
 ## Deferred scenarios
 

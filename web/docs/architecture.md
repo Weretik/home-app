@@ -75,7 +75,7 @@ folders, the file rules and the import boundaries in CI ([rules and their checks
 | `/todos`             | Задачи: active tasks in due groups, «Кому» / category / search filters, quick add, done with undo                     | `todos/task-list`        |
 | `/todos/archive`     | Архив: done and cancelled tasks, «Вернуть», «Показать ещё»                                                            | `todos/archive`          |
 | `/todos/settings`    | Настройки (the gear next to the tabs): categories with emoji and active count                                         | `todos/settings`         |
-| `/notes`             | Про нас: tabs «Про мене» / «Про учасник А» / «Усі», kind, category and search filters, quick add, cards                    | `notes/note-list`        |
+| `/notes`             | Про нас: tabs «Про мене» / «Про учасник А» / «Усі», kind, category and search filters, quick add, cards               | `notes/note-list`        |
 | `/notes/settings`    | Налаштування (the gear next to the tabs): note categories with emoji and note count                                   | `notes/settings`         |
 | `/status`            | Состояние: API and database status                                                                                    | `status`                 |
 | `/notifications`     | Телеграм: the bot, linked chats with «Тест» / «Отвязать», the schedule, the last deliveries                           | `notifications/page`     |
