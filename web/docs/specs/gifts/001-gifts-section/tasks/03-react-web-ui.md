@@ -79,7 +79,7 @@ Both component tests and the page tests pass; no literal colours (person colours
 
 ### Work
 
-- [ ] Tests first: a block per person with its header and count; «Маша» filter writes `?recipient=Maria`, hides the blocks, sends no
+- [ ] Tests first: a block per person with its header and count; «учасник А» filter writes `?recipient=Maria`, hides the blocks, sends no
       request; category filter; unknown params ignored; empty and empty-filtered states with «Сбросить фильтры»;
       loading label and error with «Повторить» refetching.
 - [ ] Components and the controller hook.

@@ -5,7 +5,7 @@
 - **Project architecture source:** [web architecture](../../../architecture.md), [web rules](../../../rules.md), [design rules](../../../design.md)
 - **Domain:** expenses (section «Бюджет»), home summary
 - **Status:** accepted for implementation (requirements note of 2026-11-26)
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Updated:** 2026-11-26
 - **Backend counterpart:** [api 005](../../../../../api/docs/specs/expenses/005-budget-forecast-carryover/README.md)

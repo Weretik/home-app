@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to record every expense and income on the site and see them by month or period, so that
+As either member, I want to record every expense and income on the site and see them by month or period, so that
 the Google Sheet and its Telegram bot are no longer needed.
 
 ## In scope (implemented)
@@ -23,8 +23,8 @@ the Google Sheet and its Telegram bot are no longer needed.
 
 ## Actors and external systems
 
-- Masha, Vitaliy through the web app (anonymous, rate limited).
-- Operator (Vitaliy) calling the import with `X-Import-Key` from a local machine; Google Sheets API is read by the
+- Member A, member B through the web app (anonymous, rate limited).
+- Operator (the owner) calling the import with `X-Import-Key` from a local machine; Google Sheets API is read by the
   operator, not by the API.
 
 ## Non-functional requirements
@@ -41,7 +41,7 @@ the Google Sheet and its Telegram bot are no longer needed.
 - [GAP-001] Deletes of expenses and incomes take no version (`If-Match`), unlike edits; a delete can remove a row that
   someone else just changed. ADR 0017 speaks of "edits" only, so this matches the ADR, but the new SDD 005 requires
   `If-Match` on plan deletes — decide one rule for the module.
-  **Open, product question (2026-11-26 audit):** behavior unchanged until Vitaliy decides one rule for deletes.
+  **Open, product question (2026-11-26 audit):** behavior unchanged until the owner decides one rule for deletes.
 - [GAP-002] `api/docs/rules.md` says "domain tests and handler tests in `UnitTests`". There are no handler unit tests;
   handlers are covered only by integration tests (which need Docker).
   **Resolved 2026-11-26 ([audit 2026-11-26](../../../../audits/2026-11-26-expenses-budget-forecast.md)):** the rule now says what goes where — domain rules, validators and handler

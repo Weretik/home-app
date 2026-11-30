@@ -5,7 +5,7 @@
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md),
   [design rules](../../../design.md), feature [001](../001-shopping-list/README.md) (R-1 quick add, R-8 frequent)
 - **Status:** implemented, audited
-- **Owner:** Vitaliy · **Created:** 2026-11-26 · **Updated:** 2026-11-26
+- **Owner:** product owner · **Created:** 2026-11-26 · **Updated:** 2026-11-26
 - **Backend SDD:** [api/docs/specs/shopping/002-name-suggestions](../../../../../api/docs/specs/shopping/002-name-suggestions/README.md)
   (rules R-201…R-209, scenarios SC-201…SC-207, contract `listShoppingNameSuggestions`)
 

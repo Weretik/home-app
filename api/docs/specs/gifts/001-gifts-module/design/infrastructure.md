@@ -47,9 +47,9 @@ Database rules applied:
 | --- | --- |
 | New library, database, external service, broker | ➖ none; existing EF Core, Npgsql, Mediator, FluentValidation |
 | Money, stock, limits, promo codes | ➖ prices are wishes, not money movements; no shared resource |
-| Permission per endpoint, owner check | ➖ open until the Identity module (ADR 0015); both people own all data |
+| Permission per endpoint, owner check | ➖ open until the Identity module (ADR 0015); every member owns all data |
 | User id from the token | ➖ no tokens yet; nothing taken from the request that a server should compute: status day defaults on the server, sort orders are computed |
-| New personal data | details hold body sizes of the two people; kept until deleted in settings; never logged (the logging behavior logs the message type, not its fields) |
+| New personal data | details hold body sizes of the family members; kept until deleted in settings; never logged (the logging behavior logs the message type, not its fields) |
 | Rate limit per endpoint | reads: global defaults (no policy, as every read of the project); every write: `PublicWrite` (60/min per address), reason: anonymous writes (ADR 0012) |
 | Structured log line | the Mediator `LoggingBehavior` logs every command with its type and outcome; no extra business log line needed for a family wishlist |
 | Action journal | ➖ none in the project |

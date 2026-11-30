@@ -1,6 +1,6 @@
 # Shopping module
 
-The shared shopping list of Masha and Vitaliy. It replaces the Google Sheet «🛒 Список покупок» and its Telegram bot
+The shared shopping list of the family members. It replaces the Google Sheet «🛒 Список покупок» and its Telegram bot
 («молоко, хлеб, яйца 10» in a chat) and keeps everything the bot did: quick add from text with automatic
 departments, ticking items off in the shop, a cart that empties itself, history and «⭐ Частые». On top it has notes,
 «Срочно», editable departments and keywords, a history page and a summary for the home page. The module was added in

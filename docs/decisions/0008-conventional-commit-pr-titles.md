@@ -7,7 +7,7 @@
 The first commits used Conventional Commits (`fix(catalog): …`), but the rule was never written down. Pull requests
 are squash-merged, so the pull request title becomes the commit on `main`, and titles drifted to free style
 (`CI: check branch names …`, `Budget: each month keeps …`). Agent sessions also added their own signatures to commits
-and pull requests (`Co-Authored-By: Claude …`, session links, "Generated with Claude Code"). Vitaliy set one commit
+and pull requests (`Co-Authored-By: Claude …`, session links, "Generated with Claude Code"). The owner set one commit
 standard for all his projects, alongside the branch naming of [ADR 0007](0007-conventional-branch-names.md).
 
 ## Decision

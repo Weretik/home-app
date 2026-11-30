@@ -9,7 +9,7 @@
 
 The project has no quality targets file (no `quality-targets.md` anywhere in the repository). No P95/P99, peak,
 availability, RPO/RTO or monthly cost targets exist to check against, so no speed or scaling verdict is given.
-Expected load of this feature, from the brief: two users, list of tens of items, history growing by a few hundred
+Expected load of this feature, from the brief: a family, list of tens of items, history growing by a few hundred
 rows a month, keyword dictionary of about 400 rows. See AF-001.
 
 ## Commands and results
@@ -56,7 +56,7 @@ rows a month, keyword dictionary of about 400 rows. See AF-001.
   < 5 req/s; availability as App Service free/basic tier gives, no SLA; RPO 24 h and RTO 1 day from the managed
   database backups; monthly cost: the current hosting bill, no new paid service from this feature. Current values
   must be measured, not invented.
-- **Owner:** Vitaliy. Systemic, outside this feature.
+- **Owner:** product owner. Systemic, outside this feature.
 
 ### AF-002 — no migration bundle for Shopping
 
@@ -105,7 +105,7 @@ rows a month, keyword dictionary of about 400 rows. See AF-001.
 ### AF-009 — history paging (accepted deviation)
 
 - The brief asks for `before`/`limit`; the endpoint follows the Expenses pattern (`page`, `pageSize`, total) so the
-  web client reuses its pager. Recorded in [the contract](../contracts/api-contract.md). Two users and a few hundred
+  web client reuses its pager. Recorded in [the contract](../contracts/api-contract.md). A family and a few hundred
   rows a month make offset paging cheap.
 
 ### AF-010 — shared `Person` schema (accepted)

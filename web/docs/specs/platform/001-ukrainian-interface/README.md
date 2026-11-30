@@ -4,12 +4,12 @@
 - **App:** `web/`, every feature (`src/features/*`) and the shell (`src/app`)
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md), [design rules](../../../design.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [api/docs/specs/platform/001-ukrainian-texts](../../../../../api/docs/specs/platform/001-ukrainian-texts/README.md)
   (problem messages, bot messages and the schedule titles the page shows)
 - **Decision:** [ADR 0014](../../../decisions/0014-ukrainian-interface.md) · **Words:** [glossary](glossary.md)
 
-Vitaliy, 2026-11-27: the whole interface in Ukrainian. The site's own words change from Russian to Ukrainian; what the
+the owner, 2026-11-27: the whole interface in Ukrainian. The site's own words change from Russian to Ukrainian; what the
 family typed (categories, departments, item names, notes, gift titles) stays as it is. One language, no switcher.
 Written from the frontend SDD template (Weretik/obsidian `Templates/frontend-sdd`), React variant, condensed.
 
@@ -33,7 +33,7 @@ Written from the frontend SDD template (Weretik/obsidian `Templates/frontend-sdd
 ## Design
 
 - Strings stay where they are (in the components and the `labels.ts` modules), replaced in place. No i18n library and
-  no string catalogue: one language, two users ([ADR 0014](../../../decisions/0014-ukrainian-interface.md)).
+  no string catalogue: one language, a family ([ADR 0014](../../../decisions/0014-ukrainian-interface.md)).
 - `src/platform/locale.ts` exports `locale = 'uk-UA'`; every feature imports it from `src/platform` (allowed import
   direction), never from another feature.
 - Tests query the Ukrainian names; their expectations change with the texts.

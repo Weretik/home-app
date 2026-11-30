@@ -6,7 +6,7 @@ Status: accepted, 2026-11-27. Supersedes [0015](0015-expenses-open-until-identit
 
 The site served the family's expenses, savings, gifts, to-dos and shopping list without sign-in
 ([0015](0015-expenses-open-until-identity.md)); anyone who found the API address could read and change them. On
-2026-11-27 Vitaliy asked for sign-in. Constraints: two users only (Masha and Vitaliy), both with Google accounts;
+2026-11-27 the owner asked for sign-in. Constraints: a family only (the family members), both with Google accounts;
 everything must stay free; the web app (Azure Static Web Apps) and the API (App Service) are on different sites, so a
 cookie set by the API is a third-party cookie that Safari and Chrome block; the Telegram webhook, the scheduler cron
 and the deploy checks call the API without a person.
@@ -51,7 +51,7 @@ Options considered:
 
 - The family's data is no longer readable or writable without a Google account on the allowlist; the rate limits of
   [0012](0012-rate-limits-on-anonymous-writes.md) stay as a second line.
-- Every protected request costs one indexed lookup of the session; acceptable for two users.
+- Every protected request costs one indexed lookup of the session; acceptable for a family.
 - The scheduler key now also grants reading every section. It was already the key that triggers the bot and the
   outbox; it lives only in the App Service and the GitHub secret `SCHEDULER_KEY`. Rotating it rotates both.
 - The web app keeps the token in `localStorage` ([web ADR 0015](../../../web/docs/decisions/0015-sign-in-gate-with-google-button-and-bearer-token.md)):

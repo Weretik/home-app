@@ -56,7 +56,7 @@ quarter for a quarterly limit). Planned amounts do not change `spent`, `left`, `
 **Covers:** R-FC-001, R-FC-002, R-FC-003
 
 Given no plans for December 2026
-When plans «Подарки маме» 3 000 (Подарки, Shared) and «Абонемент» 2 000 (Здоровье, Maria) are created, each with a
+When plans «Подарки маме» 3 000 (Подарки, Shared) and «Абонемент» 2 000 (Здоровье, member A) are created, each with a
 new `Idempotency-Key`
 Then each answer is 201 with an id
 And `GET /api/expenses/planned?year=2026&month=12` returns «Абонемент» then «Подарки маме», each with `version`,

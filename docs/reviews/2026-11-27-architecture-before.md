@@ -8,9 +8,9 @@ comparison.
 
 ## Context
 
-A private site for two people (Masha and Vitaliy): expenses and incomes, shopping list, to-dos, gifts, notes about
+A private family site: expenses and incomes, shopping list, to-dos, gifts, notes about
 each other, a Telegram bot and Web Push. The most valuable data is the family finances and the notes. One developer
-maintains it. Order of importance: security → offline use → cost → ease of change → speed. The site is also Vitaliy's
+maintains it. Order of importance: security → offline use → cost → ease of change → speed. The site is also the owner's
 pet project for architecture practice and AI features (an MCP server comes next).
 
 Quality targets with their thresholds: [quality-targets.md](../../api/docs/architecture/quality-targets.md).
@@ -19,7 +19,7 @@ Quality targets with their thresholds: [quality-targets.md](../../api/docs/archi
 
 | Outside party | What flows | Protection | Who holds the key | What the key can do |
 | --- | --- | --- | --- | --- |
-| Masha's and Vitaliy's browsers and phones | all family data, offline copy in IndexedDB | Google sign-in, e-mail allowlist, session token | the device (`localStorage`) | everything the member can do, for as long as the session is used |
+| Member A's and the owner's browsers and phones | all family data, offline copy in IndexedDB | Google sign-in, e-mail allowlist, session token | the device (`localStorage`) | everything the member can do, for as long as the session is used |
 | Google | ID token at sign-in | token signature, audience | Google | sign-in only |
 | cron-job.org (main scheduler), GitHub Actions cron (backup) | tick calls every 15 minutes | `X-Scheduler-Key` header | cron-job.org, GitHub secret `SCHEDULER_KEY` | run the ticks **and read every section** (F2) |
 | GitHub Actions deploy | migrations, post-deploy smoke | `DATABASE_CONNECTION_STRING`, `SCHEDULER_KEY` | GitHub `production` environment | **read and change all data** (F3) |
@@ -71,18 +71,18 @@ Severity: Critical (data or money already at risk), High (will hurt), Medium, Lo
 
 ## Decisions
 
-Priority = (impact + likelihood) × (6 − cost), each scored 1–5; dependencies first. Vitaliy chose the order on
+Priority = (impact + likelihood) × (6 − cost), each scored 1–5; dependencies first. The owner chose the order on
 2026-11-27. Each item is its own pull request.
 
 | Order | Finding | Impact | Likelihood | Cost | Priority | Decision | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | F1 telemetry and alerts: Application Insights with a daily cap (free up to 5 GB a month), a free uptime job on `/health` every 15 minutes ([ADR 0044](../../api/docs/decisions/0044-telemetry-in-application-insights.md)) | 3 | 5 | 2 | 32 | now | fixed in #51; smart detection e-mails skipped by Vitaliy, the uptime job covers outages |
+| 1 | F1 telemetry and alerts: Application Insights with a daily cap (free up to 5 GB a month), a free uptime job on `/health` every 15 minutes ([ADR 0044](../../api/docs/decisions/0044-telemetry-in-application-insights.md)) | 3 | 5 | 2 | 32 | now | fixed in #51; smart detection e-mails skipped by the owner, the uptime job covers outages |
 | 2 | F2 two keys: the scheduler key runs the ticks only; a separate read key for the post-deploy smoke stays in GitHub ([ADR 0045](../../api/docs/decisions/0045-separate-deploy-check-key.md)) | 4 | 2 | 1 | 30 | now | fixed in #52 |
-| 3 | F3 required approval for the `production` environment and a database role for migrations only | 5 | 1 | 1 | 30 | risk accepted 2026-11-28 by Vitaliy: one approval click per deploy and a second database role are not worth it for a two-person site; only he can merge to `main` | accepted, revisit when a third person gets write access to the repository or the hosting, or when the database holds data that cannot be re-entered |
+| 3 | F3 required approval for the `production` environment and a database role for migrations only | 5 | 1 | 1 | 30 | risk accepted 2026-11-28 by the owner: one approval click per deploy and a second database role are not worth it for a family site; only he can merge to `main` | accepted, revisit when a third person gets write access to the repository or the hosting, or when the database holds data that cannot be re-entered |
 | 4 | F4 offline queue for expenses, reusing `platform/offline/queue` ([web SDD expenses/007](../../web/docs/specs/expenses/007-offline-expense-add/README.md)) | 3 | 4 | 2 | 28 | now | fixed in #54 |
 | 5 | F5 a session ends 90 days after sign-in at the latest; "sign out everywhere"; CSP later ([ADR 0046](../../api/docs/decisions/0046-session-max-age-and-sign-out-everywhere.md)) | 4 | 2 | 2 | 24 | now (CSP later) | fixed in #55 (CSP still open) |
 | — | F6 a separate random webhook secret | 3 | 1 | 1 | 20 | later | open |
-| 6 | F7 typed ids: every entity gets its own `readonly record struct` id, no bare `Guid` in the Domain, tested ([ADR 0047](../../api/docs/decisions/0047-typed-ids-for-every-entity.md)) | 2 | 3 | 2 | 20 | now, chosen by Vitaliy on 2026-11-28 | fixed: ids in #56, value objects as `readonly record struct` and checked aggregate roots in #58 ([ADR 0048](../../api/docs/decisions/0048-value-objects-and-checked-aggregate-roots.md)) |
+| 6 | F7 typed ids: every entity gets its own `readonly record struct` id, no bare `Guid` in the Domain, tested ([ADR 0047](../../api/docs/decisions/0047-typed-ids-for-every-entity.md)) | 2 | 3 | 2 | 20 | now, chosen by the owner on 2026-11-28 | fixed: ids in #56, value objects as `readonly record struct` and checked aggregate roots in #58 ([ADR 0048](../../api/docs/decisions/0048-value-objects-and-checked-aggregate-roots.md)) |
 | — | F8 refresh the module map and AGENTS.md | 1 | 5 | 1 | — | now | fixed in #48 |
 
 ## Strengths

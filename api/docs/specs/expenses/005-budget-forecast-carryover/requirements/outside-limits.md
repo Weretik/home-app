@@ -36,7 +36,7 @@ The create fingerprint includes the flag: the same `Idempotency-Key` with the fl
 **Covers:** R-OL-001
 
 Given no expenses in November 2026
-When an expense of 1 000 in «Личные Виталий» is created with `outsideLimits: true`
+When an expense of 1 000 in «Личные учасник Б» is created with `outsideLimits: true`
 Then the answer is 201 with the new id
 And the November list returns that row with `outsideLimits: true`
 
@@ -54,15 +54,15 @@ Then the answer is 204 and the list shows `outsideLimits: true`
 
 **Covers:** R-OL-002, R-OL-003
 
-Given the limit «Личные Виталий» of 7 000 a month, `LimitsFrom` 2026-11-01, monthly limit 50 000
-And in November 2026 expenses in «Личные Виталий»: 6 000 normal and 1 000 outside limits
+Given the limit «Личные учасник Б» of 7 000 a month, `LimitsFrom` 2026-11-01, monthly limit 50 000
+And in November 2026 expenses in «Личные учасник Б»: 6 000 normal and 1 000 outside limits
 When the November summary is read
 Then `expenses` includes 7 000 for these rows and the category's top entry is 7 000
-And the limit «Личные Виталий» has `spent` 6 000, `left` 1 000, `carriesOut` 0
+And the limit «Личные учасник Б» has `spent` 6 000, `left` 1 000, `carriesOut` 0
 And the limit-counted total against `monthlyLimit` includes 6 000, not 7 000
 And `outsideLimitsCount` is 1 and `outsideLimitsAmount` is 1 000
 
-| November «Личные Виталий» | limit spent | month expenses | outsideLimitsCount / Amount |
+| November «Личные учасник Б» | limit spent | month expenses | outsideLimitsCount / Amount |
 | --- | --- | --- | --- |
 | 6 000 normal + 1 000 outside | 6 000 | 7 000 | 1 / 1 000 |
 | 8 000 outside only | 0 | 8 000 | 1 / 8 000 |
@@ -72,9 +72,9 @@ And `outsideLimitsCount` is 1 and `outsideLimitsAmount` is 1 000
 
 **Covers:** R-OL-002
 
-Given the limit «Личные Виталий» 7 000 a month and November spending of 7 000 normal plus 5 000 outside limits
+Given the limit «Личные учасник Б» 7 000 a month and November spending of 7 000 normal plus 5 000 outside limits
 When the December summary is read
-Then «Личные Виталий» has `carriedIn` 0
+Then «Личные учасник Б» has `carriedIn` 0
 
 ### SC-OL-005 — Same key, other flag
 

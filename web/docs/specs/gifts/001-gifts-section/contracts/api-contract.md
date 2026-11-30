@@ -33,7 +33,7 @@ Schema names as reported by the backend agent on 2026-11-26 (renamed to avoid cl
 confirm against the generated file in EN-001**), used through `Schema<'…'>`: `GiftItem`, `GiftVariantItem`,
 `GiftRequest`, `GiftVariantRequest`, `GiftStatusRequest` (`status`, `giftedOn?`), `GiftCategoryItem`,
 `GiftDetailItem`, `GiftsSummary` (`recipients[{ recipient, counts: GiftCounts, topWanted: SummaryGift[] }]` always in
-the order Maria, Vitaliy, Together; `total: GiftCounts`; `upcoming: UpcomingOccasion[]`; `details: GiftDetailItem[]`),
+the order member A, member B, Together; `total: GiftCounts`; `upcoming: UpcomingOccasion[]`; `details: GiftDetailItem[]`),
 `GiftCounts`, `SummaryGift`, `UpcomingOccasion`, and `CreatedGiftsEntry` (`{ id }`, the create answer). Variant ids
 are regenerated on every gift update; a `giftedOn` sent with a non-Gifted status is ignored; a repeated `Gifted`
 keeps the existing day. Extra codes: `gifts.link_invalid`, `gifts.price_invalid`, `gifts.variant_invalid`,

@@ -4,8 +4,8 @@ Status: accepted, 2026-11-26
 
 ## Context
 
-The bot must know which chat is Vitaliy's, which is Masha's and which is the family group. The old bots kept a
-`USERS` JSON with Telegram ids in Apps Script properties, which had to be found (`/id`) and typed by hand; Masha's id
+The bot must know which chat is the owner's, which is member A's and which is the family group. The old bots kept a
+`USERS` JSON with Telegram ids in Apps Script properties, which had to be found (`/id`) and typed by hand; member A's id
 was never filled in. The site has no sign-in yet ([0015](0015-expenses-open-until-identity.md)).
 
 ## Decision

@@ -1,7 +1,7 @@
 # Notes module
 
-What Masha and Vitaliy like, dislike and should know about each other: «Маша любить півонії», «не любить молоко з
-АТБ, але любить з Агромолу», «Віталій не любить томатний сік». Either of them adds, edits and deletes notes about
+What the family members like, dislike and should know about each other: «учасник А любить півонії», «не любить молоко з
+АТБ, але любить з Агромолу», «учасник Б не любить томатний сік». Either of them adds, edits and deletes notes about
 themselves or about the other; everything is shared between the two. The module was added in
 [ADR 0039](../decisions/0039-notes-module-model.md) from the specification
 [specs/notes/001-notes-module](../specs/notes/001-notes-module/README.md); who wrote a note comes from the Identity
@@ -44,7 +44,7 @@ classDiagram
   `NoteKind` `Likes` (Любить) · `Dislikes` (Не любить) · `Fact` (Факт).
 - `CreatedBy` and `UpdatedBy` are set by the server from the signed-in member (`Identity.Contracts.ICurrentMember`,
   mapped to `NotePerson` in `Features/Notes/NoteAuthors`); a new note has its author as the last editor too. Both are
-  `null` for an allowlisted member who is neither Vitaliy nor Maria.
+  `null` for an allowlisted member who is neither member B nor member A.
 
 ## Rules
 
@@ -138,7 +138,7 @@ quoted or not; a missing header is a `400`.
   `tests/UnitTests/Identity/CurrentMemberTests` for `ICurrentMember`.
 - Architecture: the module is found by folder like every module; `ModuleBoundaryTests.Only_TheIdentityModule_ReadsClaims`
   keeps claims and `HttpContext.User` out of every module but Identity (ADR 0040).
-- Integration (`tests/IntegrationTests/Api/Notes`): the author from the session (Vitaliy and Masha), the last editor,
+- Integration (`tests/IntegrationTests/Api/Notes`): the author from the session (the family members), the last editor,
   `409` on a stale edit or delete, repeats with the same key, list order, filters, the word search, categories (seed,
   unique names, rename, delete keeps notes), the rate limit on every write, `401` without a session, the deploy check key
   reads but cannot write, and the indexes the migration creates. `IdentityProtectionApiTests` covers both reads too,

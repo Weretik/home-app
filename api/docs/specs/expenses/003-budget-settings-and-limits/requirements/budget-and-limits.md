@@ -31,8 +31,8 @@ limit keeps all expenses.
 
 ### R-BG-006 — Seed
 
-The `Budget` migration inserts the seven limits of the sheet (Еда и быт 15 000 / month; Личные Виталий 7 000; Личные
-Маша 13 000; Кафе, доставка, развлечения 3 000; Уход и косметика 3 000 / quarter; Зоотовары 2 500 / quarter; Другое
+The `Budget` migration inserts the seven limits of the sheet (Еда и быт 15 000 / month; Личные учасник Б 7 000; Личные
+учасник А 13 000; Кафе, доставка, развлечения 3 000; Уход и косметика 3 000 / quarter; Зоотовары 2 500 / quarter; Другое
 15 000 / month over ten categories) and settings 50 000 / 100 000.
 
 ## Acceptance scenarios

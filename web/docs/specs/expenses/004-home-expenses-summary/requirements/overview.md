@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want the first page to tell me how the month is going, so that I don't need the sheet's «Сводка».
+As either member, I want the first page to tell me how the month is going, so that I don't need the sheet's «Сводка».
 
 ## In scope (implemented)
 

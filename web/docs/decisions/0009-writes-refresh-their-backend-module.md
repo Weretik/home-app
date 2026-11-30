@@ -28,7 +28,7 @@ generic add/change/delete writer with a create and a delete that always failed (
 
 - The home summary, the budget and the lists never show figures older than the last write in this browser.
 - A write refetches the other queries of the module that are on screen (for example the category list next to the
-  expenses): one or two small extra requests per write, accepted for a two-person app.
+  expenses): one or two small extra requests per write, accepted for a family app.
 - A new feature that shows a module's data only has to start its keys with the module's prefix; a new module adds one
   entry to `moduleKeys` in `query-client.ts`.
 - Another browser still sees a change only after its own `staleTime` or a reload; live updates would need a push

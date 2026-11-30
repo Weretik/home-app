@@ -57,14 +57,14 @@ existing test `The_MonthSummary_AddsUp_LikeTheSheet` stays green.
 
 ## Acceptance scenarios
 
-All scenarios: `LimitsFrom` 2026-11-01, limit «Личные Виталий» monthly 7 000 (category «Личные Виталий»), limit
+All scenarios: `LimitsFrom` 2026-11-01, limit «Личные учасник Б» monthly 7 000 (category «Личные учасник Б»), limit
 «Уход и косметика» quarterly 3 000, no outside-limits expenses unless stated.
 
 ### SC-CO-001 — Overspend carries into the next month
 
 **Covers:** R-CO-001, R-CO-003
 
-Given November 2026 spending in «Личные Виталий» of 8 000
+Given November 2026 spending in «Личные учасник Б» of 8 000
 When the November summary is read
 Then the limit has `carriedIn` 0, `spent` 8 000, `left` −1 000, `percent` 114, `carriesOut` 1 000
 When the December summary is read with December spending 5 000
@@ -98,7 +98,7 @@ Then the limit has `carriedIn` 0 (not −2 000)
 
 **Covers:** R-CO-003, R-CO-008
 
-Given October 2026 spending in «Личные Виталий» of 20 000 and November spending 7 000
+Given October 2026 spending in «Личные учасник Б» of 20 000 and November spending 7 000
 When the October summary is read
 Then the limit has `carriedIn` 0 and `carriesOut` 0
 When the November summary is read
@@ -156,7 +156,7 @@ Then the answer is 400 with a field error for `limitsFrom` and nothing changes
 
 Given today is 2026-12-21 in Kyiv (11 days left including today), December carriedIn 1 000 and spent 5 000
 When the December summary is read
-Then «Личные Виталий» has `left` 1 000 and `perDay` 90.91
+Then «Личные учасник Б» has `left` 1 000 and `perDay` 90.91
 
 ## Deferred scenarios
 

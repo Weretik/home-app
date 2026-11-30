@@ -1,6 +1,6 @@
 # Gifts module
 
-The household's gift wishlist: ideas for Маша, Виталий or both («Вместе»), with variants, occasions and priorities,
+The household's gift wishlist: ideas for учасник А, учасник Б or both («Вместе»), with variants, occasions and priorities,
 an archive of what was given, the gift categories and the personal details («нюансы») such as ring or shoe size. It
 replaces the Google Sheet «🎁 Список подарков». The module was added in
 [ADR 0021](../decisions/0021-gifts-module-model.md); its data comes over once by a hand-run SQL script
@@ -165,7 +165,7 @@ answer `429`.
 | `createGiftCategory` | `POST /api/gifts/categories` | Body `{ name }`, header `Idempotency-Key`. `201`. |
 | `renameGiftCategory` | `PUT /api/gifts/categories/{id}` | Body `{ name }`. `204`. |
 | `deleteGiftCategory` | `DELETE /api/gifts/categories/{id}` | `409` while used. `204`. |
-| `listGiftDetails` | `GET /api/gifts/details` | By recipient (Maria, Vitaliy, Together), then position; each with `version`. |
+| `listGiftDetails` | `GET /api/gifts/details` | By recipient (member A, member B, Together), then position; each with `version`. |
 | `createGiftDetail` | `POST /api/gifts/details` | Body `{ recipient, label, value }`, header `Idempotency-Key`. `201`. |
 | `updateGiftDetail` | `PUT /api/gifts/details/{id}` | Same body, header `If-Match`. `204`. |
 | `deleteGiftDetail` | `DELETE /api/gifts/details/{id}` | `204`. |

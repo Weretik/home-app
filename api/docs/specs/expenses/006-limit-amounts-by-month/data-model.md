@@ -28,7 +28,7 @@ The deploy runs the migration bundle before the new code (ADR 0016), so `LimitAm
 - The new code reads `[]` as one step of 0 from 2000-01-01 ("no limit" by every rule) instead of failing; such a row
   can only come from the previous release inserting a limit between the migration and the new code going live, and
   the follow-up migration repairs it. Chosen over a trigger that syncs both columns: no database code to maintain,
-  and the window is minutes for two users.
+  and the window is minutes for a family.
 - Rollback: the previous build alone works on the expanded schema (it sees each limit's amount as of the migration,
   not later changes); `Down` additionally writes back the amount in force in the current month (the last step that
   starts on or before `date_trunc('month', now())`, else the first step) and drops the new columns.

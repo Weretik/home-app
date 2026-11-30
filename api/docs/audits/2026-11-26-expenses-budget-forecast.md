@@ -13,7 +13,7 @@
 ## Step 0 — quality targets
 
 There was no quality targets file (AF-001). [quality-targets.md](../architecture/quality-targets.md) now proposes:
-read P95/P99 300/800 ms, write 400/1 000 ms (warm), peak under 1 request/s for 2 people, about 1 200 expenses a
+read P95/P99 300/800 ms, write 400/1 000 ms (warm), peak under 1 request/s for a family, about 1 200 expenses a
 year, best-effort availability, RPO 24 h / RTO 1 day, 0 extra cost a month. **All proposed, to confirm; no current
 value is measured.** No speed or scaling verdict is given: at the stated volumes the summary's grouped reads (one row
 per category and month since `LimitsFrom`) are not a risk.
@@ -24,7 +24,7 @@ Severity: Critical, High, Medium, Low. Status: fixed (with evidence), open (owne
 
 | ID | Sev. | Finding | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| AF-001 | High | No quality targets file; no numbers to measure against. | `docs/architecture/` had none; SDD 005 overview "the project has no quality targets file" | fixed: proposed targets, to confirm by Vitaliy |
+| AF-001 | High | No quality targets file; no numbers to measure against. | `docs/architecture/` had none; SDD 005 overview "the project has no quality targets file" | fixed: proposed targets, to confirm by the owner |
 | AF-002 | High | SDD 005 contradicts the code on plan delete: R-FC-003/SC-FC-004, the contract and TS-010 require `If-Match` on `deletePlannedExpense`; the code, ADR 0028 and the module page delete without a version (like every delete of the module, 001 GAP-001, 003 GAP-010). | `DeletePlannedExpenseCommand.cs` (only `Id`), `DeletePlannedExpenseEndpoint.cs`, `contracts/api-contract.md:32` | open — product question 1; recorded in SDD 005 open questions |
 | AF-003 | Medium | `GetMonthSummaryHandler` (208 lines) mixed reading with per-limit usage, carry and forecast arithmetic; the arithmetic had no unit test (quarter usage, `daysLeft`, `perDay`, SDD 004 GAP-015; SC-CO-009 needed a fixed clock). | handler before the change | fixed: `GetMonthSummary/SummaryFigures.cs` (pure) + `CategoryMonthAmount.cs`; handler 142 lines; `UnitTests/Expenses/Summary/SummaryFiguresTests.cs` (7 tests), `MonthSummaryValidatorTests` |
 | AF-004 | Medium | The version race path (`DbUpdateConcurrencyException` → 409 between read and save) was never exercised (001 GAP-004), neither for entries nor for «record». | no test | fixed: `IntegrationTests/TestHost/RacingExpensesDb.cs` lets a second request in before the save; `ExpensesRaceApiTests` (edit race, record race) |
@@ -42,7 +42,7 @@ Severity: Critical, High, Medium, Low. Status: fixed (with evidence), open (owne
 | AF-016 | Low | The Kyiv time zone fallback to UTC is silent (004 GAP-013). | `GetMonthSummaryHandler.Today` | open — log a warning once; low impact (Linux App Service has tzdata) |
 | AF-017 | Low | `listSavingsMonths` is not paged (002 GAP-006); bounded by one row per month. | `ListSavingsMonthsHandler` | open, accepted: name it as an exception in the module page |
 | AF-018 | Low | `categoryIds` of a limit has no foreign key (003 GAP-011); no category delete exists. | `SpendingLimitConfiguration` | open — a future category delete must clean limits, with a test |
-| AF-019 | Low | No record of personal data and retention, no action journal (checklist §5, §8). Data: amounts, comments, two first names. | — | open — one line in ADR 0015 or the module page; journal not needed for two users |
+| AF-019 | Low | No record of personal data and retention, no action journal (checklist §5, §8). Data: amounts, comments, first names. | — | open — one line in ADR 0015 or the module page; journal not needed for a family |
 
 ## Checklist new-feature (T1) and T2/T3/T10, items not covered by the table
 

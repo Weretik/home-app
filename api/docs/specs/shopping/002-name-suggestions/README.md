@@ -5,10 +5,10 @@
 - **Architecture source:** [architecture](../../../architecture/README.md), [rules](../../../rules.md), module page
   [Shopping](../../../modules/shopping.md), feature [001](../001-shopping-list/README.md)
 - **Status:** implemented, audited
-- **Owner:** Vitaliy · **Created:** 2026-11-26 · **Updated:** 2026-11-26
+- **Owner:** product owner · **Created:** 2026-11-26 · **Updated:** 2026-11-26
 - **Frontend SDD:** [web/docs/specs/shopping/002-name-suggestions](../../../../../web/docs/specs/shopping/002-name-suggestions/README.md)
 
-While Masha or Vitaliy types in the «Покупки» quick-add field, the site suggests names from everything ever added to
+While either member types in the «Покупки» quick-add field, the site suggests names from everything ever added to
 the list. The history is already there: bought rows stay in `shopping.shopping_items`. This feature adds one query
 that reads it; nothing is stored or changed.
 
@@ -45,4 +45,4 @@ Paths under `api/`.
 
 ## Change history
 
-- 2026-11-26: first version (Vitaliy: suggest names from everything ever added while typing in «Покупки»).
+- 2026-11-26: first version (the owner: suggest names from everything ever added while typing in «Покупки»).

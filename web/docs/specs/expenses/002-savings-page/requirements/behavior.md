@@ -15,7 +15,7 @@ amount positive with «Взяли из копилки».
 
 ### R-W2-003 — New movement defaults
 
-Direction «Положили в копилку», person Виталий, date today in the current month or the 1st of the open month.
+Direction «Положили в копилку», person учасник Б, date today in the current month or the 1st of the open month.
 
 ### R-W2-004 — Writes
 

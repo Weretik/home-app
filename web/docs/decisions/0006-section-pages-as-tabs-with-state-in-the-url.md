@@ -5,7 +5,7 @@ Status: accepted, 2026-11-26
 ## Context
 
 The Expenses section replaces a Google Sheet with many sheets (Расходы, Доходы, Обзор, Лимиты, План, Платежи, По
-месяцам, Копилка, Категории). Every sheet shows one month, and the two people send each other links to «that month,
+месяцам, Копилка, Категории). Every sheet shows one month, and the family members send each other links to «that month,
 only groceries». The bottom bar holds at most five sections, so the sheets cannot become sections of their own.
 
 ## Decision

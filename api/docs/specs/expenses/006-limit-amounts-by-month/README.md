@@ -3,9 +3,9 @@
 - **Module:** Expenses
 - **Type:** change (of [003](../003-budget-settings-and-limits/README.md) and [005](../005-budget-forecast-carryover/README.md))
 - **Status:** implemented, audited ([audit 2026-11-27](../../../audits/2026-11-27-expenses-limit-amounts-by-month.md), findings remediated)
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-27
-- **Requirements source:** Vitaliy, 2026-11-27: «делай что бы каждый месяц фиксировал свой лимит» (lowering a limit
+- **Requirements source:** the owner, 2026-11-27: «делай что бы каждый месяц фиксировал свой лимит» (lowering a limit
   must not rewrite past months)
 - **Frontend counterpart:** [web 006](../../../../../web/docs/specs/expenses/006-limit-amounts-by-month/README.md)
 - **Decision:** [ADR 0041](../../../decisions/0041-limit-amounts-kept-by-month.md)

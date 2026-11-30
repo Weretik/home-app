@@ -6,7 +6,7 @@ Kind: change · Status: implemented, audited ([audit](audit.md)) · Backend coun
 
 The site is used mostly as an installed app (PWA) on Android phones, 360–412px wide. Every page must be fully usable
 there with one thumb: every page reachable from the menu, nothing cut off or squeezed, tap targets of at least 44px,
-forms that fit with the keyboard open. Vitaliy asked for a deep review of every page and the fixes (2026-11-27).
+forms that fit with the keyboard open. The owner asked for a deep review of every page and the fixes (2026-11-27).
 
 ## Requirements
 

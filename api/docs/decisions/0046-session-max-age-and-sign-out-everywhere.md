@@ -25,7 +25,7 @@ on that very device, which they no longer have. This is finding F5 of the
 - **Keep the sliding session only** (no work): a stolen token in use never ends. Rejected.
 - **A shorter sliding lifetime** (7 days): the family would sign in again after every week off. Rejected.
 - **Refresh tokens with rotation:** detects a copied token, but needs a second token, storage and races in the web
-  app. Too much for two people. Revisit if the API gets outside clients (the MCP server uses its own OAuth flow).
+  app. Too much for a family. Revisit if the API gets outside clients (the MCP server uses its own OAuth flow).
 
 ## Consequences
 

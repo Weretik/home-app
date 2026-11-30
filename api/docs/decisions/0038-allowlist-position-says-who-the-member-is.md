@@ -5,17 +5,17 @@ Status: accepted, 2026-11-27.
 ## Context
 
 After sign-in ([0037](0037-google-sign-in-with-server-sessions.md)) the web app knew the member's e-mail, name and
-picture, but not whether they were Vitaliy or Masha. The sections still asked by hand: Shopping «Я», the to-do filter
-«Кому» and the gift filter «Для кого». Vitaliy asked that every page start on whoever signed in
-(spec [identity/002](../specs/identity/002-who-is-signed-in/README.md)). The modules already name the two people
+picture, but not whether they were either member. The sections still asked by hand: Shopping «Я», the to-do filter
+«Кому» and the gift filter «Для кого». The owner asked that every page start on whoever signed in
+(spec [identity/002](../specs/identity/002-who-is-signed-in/README.md)). The modules already name the family members
 `Vitaliy` and `Maria` (Shopping `Person`, Todos `Assignee`, Gifts `Recipient`, Notifications `Audience`).
 
 Options:
 
-1. A setting per person (`Identity:Members:Vitaliy = <e-mail>`): explicit, but Vitaliy would have to rename the App
+1. A setting per person (`Identity:Members:Vitaliy = <e-mail>`): explicit, but the owner would have to rename the App
    Service variables he set an hour earlier.
-2. A choice stored in the database the first time each member signs in: one more screen and table for two people.
-3. The position on the existing allowlist: `Identity:AllowedEmails:0` is Vitaliy, `:1` is Maria. That is already how
+2. A choice stored in the database the first time each member signs in: one more screen and table for a family.
+3. The position on the existing allowlist: `Identity:AllowedEmails:0` is member B, `:1` is member A. That is already how
    the deployment guide told him to fill it in.
 
 ## Decision

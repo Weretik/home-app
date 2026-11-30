@@ -4,7 +4,7 @@
 - **Architecture source:** [architecture](../../../architecture/README.md), [rules](../../../rules.md),
   [identity 001](../001-google-sign-in/README.md)
 - **Status:** implemented, audited
-- **Owner:** Vitaliy · **Created:** 2026-11-28
+- **Owner:** product owner · **Created:** 2026-11-28
 - **Decision:** [ADR 0046](../../../decisions/0046-session-max-age-and-sign-out-everywhere.md)
 - **Frontend SDD:** [web/docs/specs/identity/003-sign-out-everywhere](../../../../../web/docs/specs/identity/003-sign-out-everywhere/README.md)
 - **Why:** finding F5 of the [2026-11-27 architecture review](../../../../../docs/reviews/2026-11-27-architecture-before.md), quality target SEC2.
@@ -60,8 +60,8 @@ Out:
   - a session that slid before the limit ends at the limit and is stale 30 days later.
 - Unit `SignInValidatorTests`: the token rules of the new command.
 - Integration `IdentityApiTests.Sign_Out_Everywhere_EndsEverySessionOfTheMember_AndNoOtherMembers`:
-  - both of Masha's devices get `401`;
-  - Vitaliy's session stays;
+  - both of member A's devices get `401`;
+  - the owner's session stays;
   - a repeat gets `401`.
 
 ## Audit

@@ -96,7 +96,7 @@ stepsDone, stepsTotal, version`. Steps come in their order. A list is small enou
 web needs no second request to open a task.
 
 `TodoSummary`: `today` (Kyiv date), `assignees: AssigneeCounts[] { assignee, active, overdue, dueToday }` (always the
-three, in the order Maria, Vitaliy, Shared), `doneLast7Days`, `focus: TodoTaskItem[]` (at most 8: overdue by due
+three, in the order member A, member B, Shared), `doneLast7Days`, `focus: TodoTaskItem[]` (at most 8: overdue by due
 date, then due today, then active `Urgent` without a date or later, by R-012).
 
 Category creation takes no `Idempotency-Key`: a repeat hits the unique name and answers `409`, which the web treats
@@ -119,7 +119,7 @@ as done after a retry. Recorded in the module ADR.
 Unlike Expenses ([ADR 0014](../../../decisions/0014-one-time-sheet-import.md)) there is no import endpoint: the sheet is
 13 rows, so the import is a plain idempotent SQL script `todos-import.sql` the owner runs in DBeaver
 (`INSERT … ON CONFLICT (import_key) DO NOTHING`), kept with the other import scripts in the project files and
-described on the module page. Mapping: Чьё Маша/Виталий/Общее → `Maria`/`Vitaliy`/`Shared`; Статус empty or Ждёт →
+described on the module page. Mapping: Чьё учасник А/учасник Б/Общее → `Maria`/`Vitaliy`/`Shared`; Статус empty or Ждёт →
 `Todo`, Сделано → `Done`, Не актуально → `Cancelled`; Приоритет «1 🔥…» → `Urgent`, «2 ⭐…» → `High`,
 «3 💭…» → `Low`, empty → `Normal`; Добавил(а) → `author`; Добавлено / Выполнено (Kyiv time) → `created_at_utc` /
-`completed_at_utc`; ID → `import_key`; a «Виталию:» / «Маше:» prefix left in a title by the old bot is dropped.
+`completed_at_utc`; ID → `import_key`; a «учасник Б:» / «Маше:» prefix left in a title by the old bot is dropped.

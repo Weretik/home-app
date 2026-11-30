@@ -103,8 +103,8 @@ keywords, normalised and de-duplicated, are there after the first migration.
 **Covers:** R-001, R-002
 
 Given an empty list
-When Vitaliy adds «молоко, хлеб, яйца 10, сыр 300 г»
-Then four items are needed: Молоко (Молочное и яйца), Хлеб (Хлеб), Яйца ×10 (Молочное и яйца), Сыр ×300 г (Сыр и колбаса), added by Vitaliy
+When member B adds «молоко, хлеб, яйца 10, сыр 300 г»
+Then four items are needed: Молоко (Молочное и яйца), Хлеб (Хлеб), Яйца ×10 (Молочное и яйца), Сыр ×300 г (Сыр и колбаса), added by the owner
 
 | Input | Name | Quantity |
 | --- | --- | --- |
@@ -128,19 +128,19 @@ Then four items are needed: Молоко (Молочное и яйца), Хле�
 **Covers:** R-003
 
 Given «Молоко» is needed with quantity 1
-When Masha adds «молоко 2»
+When member A adds «молоко 2»
 Then there is still one «Молоко», quantity 2, reported as updated
 Given «Хлеб» is in the cart
-When Masha adds «хлеб»
-Then «Хлеб» is needed again, added by Maria, reported as restored
+When member A adds «хлеб»
+Then «Хлеб» is needed again, added by member A, reported as restored
 
 ### SC-004 — Tick and untick
 
 **Covers:** R-004, R-005
 
 Given «Хлеб» is needed
-When Vitaliy marks it bought twice
-Then it is in the cart, bought by Vitaliy at the first time
+When member B marks it bought twice
+Then it is in the cart, bought by the owner at the first time
 When he marks it needed
 Then it is needed and has no buyer
 

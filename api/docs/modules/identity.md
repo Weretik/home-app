@@ -1,6 +1,6 @@
 # Identity module
 
-Sign-in for the family. Masha and Vitaliy sign in with their Google accounts; the API keeps a session per device and
+Sign-in for the family. The family members sign in with their Google accounts; the API keeps a session per device and
 requires one for every endpoint of every module, except the few listed below. The module was added in
 [ADR 0037](../decisions/0037-google-sign-in-with-server-sessions.md) from the specification
 [specs/identity/001-google-sign-in](../specs/identity/001-google-sign-in/README.md); it ends the open period of
@@ -14,7 +14,7 @@ Code: [`src/Modules/Identity`](../../src/Modules/Identity). Schema: `identity`.
 | Concept | Meaning |
 | --- | --- |
 | `Session` | One signed-in device: the SHA-256 of its bearer token, the member's e-mail, name and picture, created, last seen, expires (30 days after the last use, slid at most once an hour, never past 90 days after the sign-in, [ADR 0046](../decisions/0046-session-max-age-and-sign-out-everywhere.md)), revoked. |
-| `FamilyAllowlist` | The e-mails that may sign in (`Identity:AllowedEmails`), compared trimmed and lower-case. Entry 0 is Vitaliy, entry 1 is Masha (`PersonOf`, [ADR 0038](../decisions/0038-allowlist-position-says-who-the-member-is.md)). |
+| `FamilyAllowlist` | The e-mails that may sign in (`Identity:AllowedEmails`), compared trimmed and lower-case. Entry 0 is member B, entry 1 is member A (`PersonOf`, [ADR 0038](../decisions/0038-allowlist-position-says-who-the-member-is.md)). |
 | `FamilyPerson` | Who a member is in the home: `Vitaliy` or `Maria`, as `person` on `GET /me` and on the sign-in response (null for a later entry). |
 | `MemberProfile` / `FamilyMember` | Who a session belongs to; `FamilyMember` is the form the API returns. |
 
@@ -75,7 +75,7 @@ Every other operation of the API answers `401` with a problem body without a ses
 | Setting | Where | Meaning |
 | --- | --- | --- |
 | `Identity:Google:ClientId` | App Service `Identity__Google__ClientId` | the Google OAuth client id (Web application); not a secret. Empty: sign-in answers `409` and the site stays closed. |
-| `Identity:AllowedEmails` | App Service `Identity__AllowedEmails__0`, `__1` | the family's Google e-mails: `__0` Vitaliy, `__1` Masha |
+| `Identity:AllowedEmails` | App Service `Identity__AllowedEmails__0`, `__1` | the family's Google e-mails: `__0` member B, `__1` member A |
 | `DeployCheck:Key` | App Service `DeployCheck__Key` = GitHub secret `DEPLOY_CHECK_KEY` | the read-only deploy checks; never given to an outside service. Empty: the header authenticates nobody. |
 
 Setup steps: [deployment](../../../docs/deploy.md#sign-in-with-google).

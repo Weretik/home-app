@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to set how much we may spend on groups of categories per month or quarter, the limit on
+As either member, I want to set how much we may spend on groups of categories per month or quarter, the limit on
 the whole month and the jar's goal, so that the summary can show where we stand.
 
 ## In scope (implemented)

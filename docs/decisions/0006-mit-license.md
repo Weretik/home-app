@@ -5,7 +5,7 @@
 ## Context
 
 The repository is public (the free GitHub Actions scheduler of the Telegram bot relies on that), but it had no
-license, so by default nobody could legally reuse any of it. Vitaliy wants others to be able to take the code, as
+license, so by default nobody could legally reuse any of it. The owner wants others to be able to take the code, as
 is usual for a pet project, provided they credit him.
 
 ## Decision

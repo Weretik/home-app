@@ -4,12 +4,12 @@
 - **App:** `web/`, feature `src/features/identity`, session store `src/platform/session.ts`
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md), [design rules](../../../design.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [api/docs/specs/identity/001-google-sign-in](../../../../../api/docs/specs/identity/001-google-sign-in/README.md)
   (rules R-001…R-012, contract `signIn`, `signOut`, `getCurrentMember`)
 - **Decision:** [web ADR 0015](../../../decisions/0015-sign-in-gate-with-google-button-and-bearer-token.md)
 
-Only Masha and Vitaliy may use the site. Before anything else the app shows a sign-in screen with the «Sign in with
+Only the family members may use the site. Before anything else the app shows a sign-in screen with the «Sign in with
 Google» button; after it, the site works as before, and every API call carries the session token. The session lasts
 30 days after the last visit, so in practice each device signs in once. The header gets the member's avatar with
 «Вийти». Interface text is Ukrainian, like the rest of the site ([web ADR 0014](../../../decisions/README.md)).
@@ -18,7 +18,7 @@ Written from the frontend SDD template (Weretik/obsidian `Templates/frontend-sdd
 ## State
 
 - Specification: accepted · Implementation: done (2026-11-27) · Verification: [audit.md](audit.md) · Blockers: the Google
-  OAuth client id (`VITE_GOOGLE_CLIENT_ID` repository variable) set by Vitaliy before the merge.
+  OAuth client id (`VITE_GOOGLE_CLIENT_ID` repository variable) set by the owner before the merge.
 
 ## Requirements and behaviour
 
@@ -26,7 +26,7 @@ Written from the frontend SDD template (Weretik/obsidian `Templates/frontend-sdd
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FR-001 | Without a stored session token every route shows the sign-in screen instead of the app: the brand, «Вхід до сімейного сайту», the Google button (`theme` follows the colour scheme, Ukrainian `locale`), and «Вхід лише для родини». The URL stays, so after sign-in the same page opens.                                                                             |
 | FR-002 | The Google button gives an ID token; the app sends `POST /api/identity/sign-in` `{ credential }`. On `200` it stores `token` (localStorage `home.session`) and shows the app. While the request runs the button area shows a progress indicator.                                                                                                                      |
-| FR-003 | Errors on the screen, by problem code: `identity.not_a_member` → «Ця пошта не має доступу. Увійдіть акаунтом Віталія або Маші.»; `identity.google_token_invalid` → «Google не підтвердив вхід. Спробуйте ще раз.»; `identity.not_configured` → «Вхід ще не налаштовано на сервері.»; `429` → the problem message; any other → «Не вдалося увійти. Спробуйте ще раз.». |
+| FR-003 | Errors on the screen, by problem code: `identity.not_a_member` → «Ця пошта не має доступу. Увійдіть акаунтом учасник Б або учасник А.»; `identity.google_token_invalid` → «Google не підтвердив вхід. Спробуйте ще раз.»; `identity.not_configured` → «Вхід ще не налаштовано на сервері.»; `429` → the problem message; any other → «Не вдалося увійти. Спробуйте ще раз.». |
 | FR-004 | Without `VITE_GOOGLE_CLIENT_ID` at build time the screen shows «Вхід ще не налаштовано» instead of the button. When Google's script cannot load: «Не вдалося завантажити вхід Google. Перевірте з'єднання.» with «Спробувати знову».                                                                                                                                  |
 | FR-005 | Every API request carries `Authorization: Bearer <token>`. A `401` from any request while a token is stored removes the token, clears the query cache, and shows the sign-in screen with «Сесія закінчилась, увійдіть знову».                                                                                                                                         |
 | FR-006 | The header shows the member's avatar (Google picture, else the first letter) as a button; its menu shows the name and e-mail and «Вийти». «Вийти» sends `POST /api/identity/sign-out` (best effort), removes the token, clears the query cache and shows the sign-in screen without a message.                                                                        |

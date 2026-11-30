@@ -1,6 +1,6 @@
 # Expenses module
 
-The household's money: what Masha and Vitaliy spend, receive and put aside, by category and person. It replaces the
+The household's money: what the family members spend, receive and put aside, by category and person. It replaces the
 Google Sheet «Учёт расходов» (and its Telegram bot), whose history starts on 1 October 2026. The module was added in
 [ADR 0013](../decisions/0013-expenses-module-model.md); its data came over from the sheet once, as
 [ADR 0014](../decisions/0014-one-time-sheet-import.md) describes. Since then the entries are added and edited on the
@@ -129,7 +129,7 @@ Rules (in `Expenses.Domain`, tested in `tests/UnitTests/Expenses`):
   optional in the request and `false` when left out. A delete removes the row for good.
 - Bank card numbers (`*6414`) are not modelled; they stay in the comment as they were in the sheet. Accounts and
   balances per card can come later as their own concept.
-- Personal spending categories («Личные Виталий», «Личные Маша») are ordinary categories, as in the sheet. `Payer`
+- Personal spending categories («Личные учасник Б», «Личные учасник А») are ordinary categories, as in the sheet. `Payer`
   says whose money it was, the category says what it was for.
 
 Budget rules (`Domain/Budget/`):
@@ -275,8 +275,8 @@ column without reporting a model change on every build; the values are also in `
 | Limit | Period | Amount | Categories |
 | --- | --- | --- | --- |
 | Еда и быт | month | 15 000 | Продукты, Быт |
-| Личные Виталий | month | 7 000 | Личные Виталий |
-| Личные Маша | month | 13 000 | Личные Маша |
+| Личные учасник Б | month | 7 000 | Личные учасник Б |
+| Личные учасник А | month | 13 000 | Личные учасник А |
 | Кафе, доставка, развлечения | month | 3 000 | Кафе, доставка, развлечения |
 | Уход и косметика | quarter | 3 000 | Уходовые средства и косметика |
 | Зоотовары | quarter | 2 500 | Зоотовары |
@@ -334,7 +334,7 @@ How it reads the sheet:
 - The header must match, so a moved column cannot load amounts as dates. In the «Копилка» header a hyphen may stand
   for the typographic minus.
 - Dates `dd.MM.yyyy`; amounts `2,424.00` (comma for thousands, point for kopecks; any other format is rejected);
-  savings amounts may start with `-`, `−` or `+`; «Виталий» / «Мария» (or «Маша») / «Общее»; «Карта» /
+  savings amounts may start with `-`, `−` or `+`; «учасник Б» / «учасник А» (or «учасник А») / «Общее»; «Карта» /
   «Наличные»; categories by name, case-insensitive.
 - Empty rows are skipped. Any unreadable cell, unknown category or broken rule stops the whole import, and the
   answer lists every problem with its sheet row number (`400`, code `expenses.import_invalid_rows`).

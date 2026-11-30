@@ -19,7 +19,7 @@ urgent flag, editable departments and keywords, a history page and a home summar
   `ShoppingSettings.CartKeepHours` (`CartWindow`, one rule used both in memory and as a LINQ expression in SQL). No
   timer, background job or scheduled tick moves rows; «Убрать купленные» is one conditional `UPDATE` setting
   `ClearedAtUtc`.
-- Setting a status is a target value (no version), so two people ticking the same item cannot undo each other. Edits
+- Setting a status is a target value (no version), so the family members ticking the same item cannot undo each other. Edits
   and deletes carry the `xmin` version ([0017](0017-row-version-via-xmin-for-edits.md)); creates carry an
   `Idempotency-Key` ([0007](0007-idempotency-key-for-creates.md)) whose stored outcome is JSON, because one add can
   create, revive and update several items.
@@ -37,7 +37,7 @@ urgent flag, editable departments and keywords, a history page and a home summar
 - History and the list are one table: history grows by a few thousand rows a year; the `(status, bought_at_utc)` index
   keeps the cart, history and frequent queries cheap.
 - Two simultaneous adds of the same new name can create two rows (no unique index on the name, since history repeats
-  names); for two people this is visible at once and deleted by hand.
+  names); for a family this is visible at once and deleted by hand.
 - The deploy builds one more migration bundle (`ShoppingDbContext`) in `.github/workflows/api.yml`. The module
   needs no database extension: the keyword search is a plain escaped `LIKE` over about 400 rows, without the
   `pg_trgm` index the rules ask for, because the production server refused `CREATE EXTENSION pg_trgm`. Revisit if

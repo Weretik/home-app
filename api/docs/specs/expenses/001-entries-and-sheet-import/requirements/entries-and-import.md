@@ -60,7 +60,7 @@ A delete removes the row for good: 204, or 404 for an unknown id. No version is 
 - The endpoint is off (404) unless `Expenses:Import:Key` is set; the `X-Import-Key` header must match it (constant
   time), else 401.
 - Headers must match the sheet's; dates `dd.MM.yyyy`; amounts `2,424.00`; savings amounts may be signed; names
-  «Виталий», «Мария»/«Маша», «Общее»; «Карта»/«Наличные»; categories by name, case-insensitive.
+  «учасник Б», «учасник А»/«учасник А», «Общее»; «Карта»/«Наличные»; categories by name, case-insensitive.
 - All or nothing: any unreadable cell, unknown category or broken rule answers 400 `expenses.import_invalid_rows`
   listing every problem with its sheet row number, and nothing is stored.
 - Every row gets an import key (hash of its values plus its occurrence among identical rows); rows whose key is stored

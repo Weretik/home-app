@@ -4,7 +4,7 @@ Status: accepted, 2026-11-26
 
 ## Context
 
-Masha and Vitaliy edit the same expenses, incomes and savings movements, often from two phones. Without a guard the
+the family members edit the same expenses, incomes and savings movements, often from two phones. Without a guard the
 later save silently overwrites the earlier one. The rules ask for a named race guard on shared state.
 
 ## Decision

@@ -17,7 +17,7 @@
 - [ ] Test first: `formatPrice(null)` → «цена не указана», `formatPrice(1234.5)` → «1 234,50 ₴»; `formatDay('2027-03-12')`
       → «12 марта 2027» (calendar day, no time-zone shift); `variantLabel({ title: null, link: 'https://www.rozetka.com.ua/x' })`
       → «rozetka.com.ua»; `variantsCount(1|2|5)` → «1 вариант», «2 варианта», «5 вариантов».
-- [ ] `labels.ts`: `recipientLabels` (Маша, Виталий, Вместе), `recipientOrder`, `priorityLabels` (🔥 Очень хочу,
+- [ ] `labels.ts`: `recipientLabels` (учасник А, учасник Б, Вместе), `recipientOrder`, `priorityLabels` (🔥 Очень хочу,
       ⭐ Хочу, 💭 Когда-нибудь), `statusLabels` (Ждёт, Подарено, Не актуально).
 - [ ] Implement `formatting.ts`.
 - [ ] Responsibility check (module ≤200 lines).
@@ -48,7 +48,7 @@
 ### Work
 
 - [ ] Test first: `parseFilters` ignores `recipient=Bob` and a category id not in the given categories;
-      `applyFilters` keeps server order; `groupByRecipient` returns Maria, Vitaliy, Together, leaves out empty groups,
+      `applyFilters` keeps server order; `groupByRecipient` returns member A, member B, Together, leaves out empty groups,
       counts items.
 - [ ] `gift-filters.ts`: `parseFilters(params, categories?)`, `applyFilters`, `groupByRecipient`.
 - [ ] `use-gift-filters.ts`: read/write `recipient`, `category` with `replace: true`, `clear()` removing both.

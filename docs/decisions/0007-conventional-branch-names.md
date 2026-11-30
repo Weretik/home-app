@@ -5,7 +5,7 @@
 ## Context
 
 Branches were named by whoever opened them: agent sessions used generated names such as `claude/project-thread-…`
-with random suffixes, which say nothing about the change and differ between the repositories of one feature. Vitaliy
+with random suffixes, which say nothing about the change and differ between the repositories of one feature. Member B
 set one naming standard for all his projects.
 
 ## Decision

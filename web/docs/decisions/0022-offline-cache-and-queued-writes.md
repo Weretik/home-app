@@ -8,7 +8,7 @@ refreshes its module), 0011 and 0012 (optimistic ticks), 0015 (the cache is clea
 ## Context
 
 The shopping list is used in shops, the to-dos on the go. With no network the app showed empty pages and every tick
-failed. Masha and Vitaliy agreed on the conflict rule: the last write wins, and a record deleted meanwhile stays
+failed. The family members agreed on the conflict rule: the last write wins, and a record deleted meanwhile stays
 deleted.
 
 ## Decision

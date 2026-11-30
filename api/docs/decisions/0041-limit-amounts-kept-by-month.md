@@ -9,7 +9,7 @@ Specification: [SDD 006 — limit amounts by month](../specs/expenses/006-limit-
 [0027](0027-limit-carry-over-like-the-sheet.md) carried overspend like the old sheet and used the current amount of
 a limit for past periods too. The family lowers limits from time to time, and with one amount per limit every such
 change rewrote the past: months that were already closed suddenly showed more overspend and pushed a bigger carry into
-the current month. Vitaliy asked that every month keeps its own limit.
+the current month. The owner asked that every month keeps its own limit.
 
 ## Decision
 

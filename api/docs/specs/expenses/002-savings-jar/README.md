@@ -3,7 +3,7 @@
 - **Module:** Expenses
 - **Type:** feature — **retroactive, describes implemented behavior**
 - **Status:** implemented (jar in PR #8 `12ba66c`, goal in PR #9 `b6fb5d7`); SDD written 2026-11-26 from the code at `8378e4a`
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-26
 - **Frontend counterpart:** [web 002](../../../../../web/docs/specs/expenses/002-savings-page/README.md)
 - **Related:** [001 entries](../001-entries-and-sheet-import/README.md) (shared entry rules, idempotency, versions),

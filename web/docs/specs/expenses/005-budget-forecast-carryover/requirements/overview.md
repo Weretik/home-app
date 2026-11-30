@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to plan the month's expenses, mark one-off expenses as outside the limits, and see on the
+As either member, I want to plan the month's expenses, mark one-off expenses as outside the limits, and see on the
 home page how overspending carries over and what the month is expected to end with, so that the site works like the
 «Бюджет» and «Сводка» tabs of the sheet.
 
@@ -29,7 +29,7 @@ home page how overspending carries over and what the month is expected to end wi
 
 ## Participants and external systems
 
-- Masha, Vitaliy on phones first, also on a computer.
+- Member A, member B on phones first, also on a computer.
 - The Expenses API (contract `api/docs/contracts/openapi.json`).
 
 ## Constraints
@@ -48,6 +48,6 @@ home page how overspending carries over and what the month is expected to end wi
 ## Open product questions
 
 - [NEEDS CLARIFICATION: should «Настройки» get a field for `limitsFrom` («Считать лимиты с»)? The note adds it to the
-  API request only. Owner: Vitaliy. Not blocking: the API keeps the stored value when the field is left out.]
+  API request only. Owner: the owner. Not blocking: the API keeps the stored value when the field is left out.]
 - [NEEDS CLARIFICATION: the note says «If-Match on PUT/DELETE» for plans. The current web and backend send no version
-  on plan delete (like every other delete in the module). Decide and align both halves. Owner: Vitaliy.]
+  on plan delete (like every other delete in the module). Decide and align both halves. Owner: the owner.]

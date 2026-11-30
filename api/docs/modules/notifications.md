@@ -1,6 +1,6 @@
 # Notifications module
 
-The family Telegram bot of the site: a personal morning to-do digest for Masha and Vitaliy, a common to-do message,
+The family Telegram bot of the site: a personal morning to-do digest for the family members, a common to-do message,
 a reminder to buy a gift two weeks before its date, the evening shopping list, and the weekly and monthly expenses
 summaries. It replaces the reminders of the old Apps Script bots. The module was added in
 [ADR 0033](../decisions/0033-notifications-module-and-telegram-webhook.md) from the specification
@@ -9,7 +9,7 @@ summaries. It replaces the reminders of the old Apps Script bots. The module was
 [ADR 0043](../decisions/0043-external-cron-and-scheduler-heartbeat.md) (cron-job.org first, a heartbeat on the status), chats are linked as
 [ADR 0036](../decisions/0036-telegram-chats-linked-from-telegram.md) describes. Since
 [ADR 0042](../decisions/0042-web-push-next-to-telegram.md) ([specs/notifications/002-web-push](../specs/notifications/002-web-push/README.md))
-every digest is also sent as standard Web Push to the devices where Masha or Vitaliy turned push on; Telegram stays.
+every digest is also sent as standard Web Push to the devices where either member turned push on; Telegram stays.
 
 Code: [`src/Modules/Notifications`](../../src/Modules/Notifications). Schema: `notifications`.
 
@@ -28,11 +28,11 @@ Code: [`src/Modules/Notifications`](../../src/Modules/Notifications). Schema: `n
 | Message | When | To |
 | --- | --- | --- |
 | Personal to-dos: overdue and today's, then shared ones, with «✅» buttons | every day 08:00–11:59 | each linked person |
-| Common to-dos: every open task in full; in a private chat only the person's and the shared ones | every day 08:00–11:59 | family group, or both people |
+| Common to-dos: every open task in full; in a private chat only the person's and the shared ones | every day 08:00–11:59 | family group, or every member |
 | Gift reminder with the link to the gift | 0–14 days before the gift's buy-by date, 08:00–11:59, once per date | the giver (both for «Разом»), else the group |
-| Shopping list by department (only when not empty) | every day 18:00–21:59 | family group, or both people |
-| Expenses of the week (Monday–Sunday) and the month so far | Sunday 20:00–23:59 | family group, or both people |
-| Full month summary | last day of the month 20:00–23:59, catch-up on the 1st until 11:59 | family group, or both people |
+| Shopping list by department (only when not empty) | every day 18:00–21:59 | family group, or every member |
+| Expenses of the week (Monday–Sunday) and the month so far | Sunday 20:00–23:59 | family group, or every member |
+| Full month summary | last day of the month 20:00–23:59, catch-up on the 1st until 11:59 | family group, or every member |
 
 A message with nothing to say (no tasks for today, an empty list) is not sent. A window that no tick hit is skipped. Every keyed tick first records its time (`scheduler_heartbeats`); the status
 reports `schedulerSilent` when no tick came for over an hour, and the «Телеграм» page shows it in red.
@@ -69,7 +69,7 @@ sequenceDiagram
 - Push: `PushTexts` turns a planned message into `{ title, body, url, tag }` (plain text, links dropped); the
   `IWebPush` port is implemented in `Infrastructure/Push` with RFC 8291 encryption (`aes128gcm`) and an RFC 8292
   VAPID token, using only `System.Security.Cryptography`. A device the push service answers `404`/`410` for is deleted.
-- Commands: `/start` (link; a private chat chooses «Я Віталій» / «Я Маша»; a group becomes `Family`), `/today`,
+- Commands: `/start` (link; a private chat chooses «Я учасник Б» / «Я учасник А»; a group becomes `Family`), `/today`,
   `/help`. Removing the bot from a group unlinks it.
 
 ## HTTP API

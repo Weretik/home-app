@@ -5,7 +5,7 @@
 - **Project architecture source:** [web architecture](../../../architecture.md), [web rules](../../../rules.md), [design rules](../../../design.md)
 - **Domain:** expenses, page «Витрати» of the «Бюджет» section
 - **Status:** implemented, audited
-- **Owner:** Vitaliy
+- **Owner:** product owner
 - **Created:** 2026-11-28
 - **Backend counterpart:** none. `POST /api/expenses` already takes an `Idempotency-Key`.
 - **Decision:** [web ADR 0022](../../../decisions/0022-offline-cache-and-queued-writes.md), amended: adding an expense

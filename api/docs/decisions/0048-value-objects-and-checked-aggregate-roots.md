@@ -15,7 +15,7 @@ checklist rules were still open:
   test checked it. The gap was real: `SchedulerHeartbeat` was stored with an `int` key, was not an `Entity<TId>` and
   had no mark, so the typed-id tests did not see it. `AmountStep` was also returned over HTTP as a Domain type.
 
-Vitaliy decided on 2026-11-28 to finish F7.
+The owner decided on 2026-11-28 to finish F7.
 
 ## Decision
 

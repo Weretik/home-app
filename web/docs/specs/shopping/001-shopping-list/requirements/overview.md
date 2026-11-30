@@ -2,7 +2,7 @@
 
 ## Goal
 
-Two people (Masha and Vitaliy) keep one shopping list on their phones, at the same time, in the shop. It must be
+Family members (the family members) keep one shopping list on their phones, at the same time, in the shop. It must be
 faster than the sheet and the bot: type «молоко, хлеб, яйца 10», tap a checkbox, see what the other person added.
 
 ## Users and surfaces

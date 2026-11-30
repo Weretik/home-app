@@ -2,7 +2,7 @@
 
 ## Goal
 
-As Masha or Vitaliy, I want to keep our gift ideas on the site — for whom, what, how much it matters, where to buy it
+As either member, I want to keep our gift ideas on the site — for whom, what, how much it matters, where to buy it
 and in which variants, for which occasion — and see what was already given, so that we always know what to give each
 other and our home, and never lose an idea in a spreadsheet.
 
@@ -12,7 +12,7 @@ Then it leaves the active list, appears under «Подаренные» with the 
 
 ## In scope
 
-- Gifts: add, edit, delete; recipient (Маша, Виталий, Вместе), name, category, priority, optional price, optional
+- Gifts: add, edit, delete; recipient (учасник А, учасник Б, Вместе), name, category, priority, optional price, optional
   link, any number of variants (each a link with an optional title and price), an occasion with an optional date,
   notes.
 - The active list (wanted) and the archive (gifted or no longer wanted) as two reads of one list; the quick status
@@ -33,7 +33,7 @@ Then it leaves the active list, appears under «Подаренные» with the 
 
 ## Actors and external systems
 
-- Masha and Vitaliy: read and edit everything, on phones, sometimes at the same time.
+- The family members: read and edit everything, on phones, sometimes at the same time.
 - Operator (coordinator): runs the one-time import SQL against the database after the `Initial` migration.
 - The web app: the only client, through the generated OpenAPI contract.
 
@@ -43,10 +43,10 @@ Then it leaves the active list, appears under «Подаренные» with the 
 | --- | --- | --- |
 | Data volume | ~100 gifts today (91 from the sheet), at most a few hundred; ≤ 20 variants per gift; tens of details; ~10 categories | variant limit in the domain test; lists are unpaged by design |
 | Latency | system default; there is no quality targets file in the repository (see audit AF-001). Each read is one or two indexed SQL queries over a few hundred rows | integration tests; query shape reviewed in the audit |
-| Concurrency | two people editing the same gift: the later save with an old version is refused, not lost | `xmin` row version, integration test |
+| Concurrency | The family members editing the same gift: the later save with an old version is refused, not lost | `xmin` row version, integration test |
 | Repeats | a create repeated by a flaky phone connection makes one row | `Idempotency-Key`, integration test |
 | Access | open, writes rate limited (`PublicWrite`, 60 a minute per address) | endpoint metadata, OpenAPI `429` responses |
-| Personal data | details hold body sizes of the two people (ring, shoes, clothes); no names beyond the two fixed recipients; nothing is logged beyond the request path | code review; no logging of bodies |
+| Personal data | details hold body sizes of the family members (ring, shoes, clothes); no names beyond the fixed recipients; nothing is logged beyond the request path | code review; no logging of bodies |
 
 ## Assumptions decided without asking
 

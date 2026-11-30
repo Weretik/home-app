@@ -110,9 +110,9 @@ Then the checkbox is ticked
 
 **Covers:** R-W5-006
 
-Given a summary where «Личные Виталий» has `carriedIn` 1 000, `carriesOut` 0, `planned` 0 and «ИТОГО» has `carriesOut` 2 000
+Given a summary where «Личные учасник Б» has `carriedIn` 1 000, `carriesOut` 0, `planned` 0 and «ИТОГО» has `carriesOut` 2 000
 When the home page shows the month
-Then «Личные Виталий» shows «перенос 1 000» and no «→ след. мес.», and «ИТОГО» shows «→ след. мес. 2 000»
+Then «Личные учасник Б» shows «перенос 1 000» and no «→ след. мес.», and «ИТОГО» shows «→ след. мес. 2 000»
 Given a limit with all three at 0
 Then it shows none of these notes
 

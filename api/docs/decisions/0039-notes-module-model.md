@@ -4,8 +4,8 @@ Status: accepted, 2026-11-27
 
 ## Context
 
-Vitaliy asked for a place where he and Masha keep what each of them likes, dislikes or should know about the other
-(«Маша любит такие-то цветы, не любит молоко из АТБ, но любит из Агромола»), editable by either of them about either
+The owner asked for a place where he and member A keep what each of them likes, dislikes or should know about the other
+(«учасник А любит такие-то цветы, не любит молоко из АТБ, но любит из Агромола»), editable by either of them about either
 of them, and asked explicitly for its own backend module with its own schema and its own section of the site, not a
 part of the profile. The specification is [specs/notes/001-notes-module](../specs/notes/001-notes-module/README.md).
 

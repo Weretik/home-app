@@ -4,7 +4,7 @@
 - **App:** `web/`, feature `src/features/notifications`
 - **Architecture source:** [architecture](../../../architecture.md), [rules](../../../rules.md), [design rules](../../../design.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [api notifications/002 — Web Push](../../../../../api/docs/specs/notifications/002-web-push/README.md)
   (`getPushStatus`, `savePushSubscription`, `deletePushSubscription`, `sendPushTest`)
 - **Related:** [platform/003 — PWA](../../platform/003-pwa-offline/README.md) (service worker that shows the pushes),

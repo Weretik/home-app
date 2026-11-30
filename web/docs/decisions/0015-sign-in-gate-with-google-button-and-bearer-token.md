@@ -6,7 +6,7 @@ Status: accepted, 2026-11-27
 
 The API now requires a signed-in family member for everything ([API ADR 0037](../../../api/docs/decisions/0037-google-sign-in-with-server-sessions.md)).
 The web app (Azure Static Web Apps) and the API (App Service) are on different sites, so a cookie set by the API would
-be a third-party cookie that Safari and Chrome block. Masha and Vitaliy mostly use phones and should sign in once per
+be a third-party cookie that Safari and Chrome block. The family members mostly use phones and should sign in once per
 device, not every hour.
 
 ## Decision

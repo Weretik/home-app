@@ -59,7 +59,7 @@ added to the file. No speed verdict is given beyond that.
 | AF-005 | Low | accepted | `HandleTelegramUpdateHandler.cs` | Interactive replies are sent at once, not through the outbox; a Telegram failure loses the reply. | Best effort on purpose (ADR 0033): the person asks again; the webhook always answers 200 so Telegram does not redeliver. |
 | AF-006 | Low | open | `notifications.deliveries` | No retention: about 5 rows a day, under 2 000 a year. Stores chat ids and keys, no message text. | Revisit if it passes 10 000 rows; a delete older than a year is a one-line job on the tick. |
 | AF-007 | Low | accepted | `Notifications.Domain/Schedule/DigestSchedule.cs` | Russian display titles of the schedule live in Domain next to the windows. | Kept together on purpose: one place for the times and how they read on the site; plain strings, no framework dependency. |
-| AF-008 | Low | open | integration tests | Ordering of the personal morning and the common message is not guaranteed (both go through one outbox tick). | Acceptable for two people; noted in the module page. Not covered by a test. |
+| AF-008 | Low | open | integration tests | Ordering of the personal morning and the common message is not guaranteed (both go through one outbox tick). | Acceptable for a family; noted in the module page. Not covered by a test. |
 
 ## Architecture records
 

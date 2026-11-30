@@ -1,16 +1,16 @@
-# 002 — Who is signed in (Vitaliy or Masha)
+# 002 — Who is signed in (either member)
 
 - **Module:** `Identity` (`api/src/Modules/Identity`), no schema change
 - **Architecture source:** [architecture](../../../architecture/README.md), [rules](../../../rules.md),
   [identity 001](../001-google-sign-in/README.md)
 - **Status:** accepted for delivery
-- **Owner:** Vitaliy · **Created:** 2026-11-27 · **Updated:** 2026-11-27
+- **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Decision:** [ADR 0038](../../../decisions/0038-allowlist-position-says-who-the-member-is.md)
 - **Frontend SDD:** [web/docs/specs/identity/002-signed-in-person-and-profile](../../../../../web/docs/specs/identity/002-signed-in-person-and-profile/README.md)
 
-Vitaliy (2026-11-27): «на каждой странице автоматом выбирай пользователя который вошел» (Shopping «Я», the to-do and
+the owner (2026-11-27): «на каждой странице автоматом выбирай пользователя который вошел» (Shopping «Я», the to-do and
 gift filters), and a profile page that shows the signed-in member. The web app needs to know whether the member is
-Vitaliy or Masha. Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`), condensed to one
+either member. Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`), condensed to one
 page.
 
 ## State
@@ -27,7 +27,7 @@ module in its own thread), changes to the other modules.
 
 | ID    | Rule                                                                                                                                                                                   |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R-001 | The allowlist entry `Identity:AllowedEmails:0` is Vitaliy (`Vitaliy`), entry `:1` is Masha (`Maria`). An empty or missing entry keeps its index. Any later entry signs in with `person` null. |
+| R-001 | The allowlist entry `Identity:AllowedEmails:0` is member B (`Vitaliy`), entry `:1` is member A (`Maria`). An empty or missing entry keeps its index. Any later entry signs in with `person` null. |
 | R-002 | `person` is computed from the settings on every request, never stored: changing the settings changes it at once, with no migration and no new sign-in.                                |
 | R-003 | Everything else of identity 001 is unchanged: the allowlist still decides who may sign in, the session handler still puts e-mail, name and picture in the claims.                       |
 
@@ -35,9 +35,9 @@ module in its own thread), changes to the other modules.
 
 | ID     | Given / when / then                                                                                                     | Test                                                                 |
 | ------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| SC-001 | Masha (entry 1) signs in → the sign-in response's `member.person` and `GET /me` `person` are `Maria`.                   | `IdentityApiTests.A_Member_SignsIn_AndTheTokenOpensTheApi`           |
-| SC-002 | Vitaliy (entry 0) calls `GET /me` → `person` is `Vitaliy`.                                                              | `IdentityApiTests.Me_SaysWhoTheMemberIsInTheHome`                    |
-| SC-003 | Entry 0 is empty and entry 1 is Masha → Masha is still `Maria`; a third e-mail signs in with `person` null.             | `FamilyAllowlistTests` (`An_EmptyEntry_KeepsItsPlace`, `A_ThirdEntry_…`) |
+| SC-001 | Member A (entry 1) signs in → the sign-in response's `member.person` and `GET /me` `person` are `Maria`.                   | `IdentityApiTests.A_Member_SignsIn_AndTheTokenOpensTheApi`           |
+| SC-002 | Member B (entry 0) calls `GET /me` → `person` is `Vitaliy`.                                                              | `IdentityApiTests.Me_SaysWhoTheMemberIsInTheHome`                    |
+| SC-003 | Entry 0 is empty and entry 1 is member A → member A is still `Maria`; a third e-mail signs in with `person` null.             | `FamilyAllowlistTests` (`An_EmptyEntry_KeepsItsPlace`, `A_ThirdEntry_…`) |
 
 ## Design
 

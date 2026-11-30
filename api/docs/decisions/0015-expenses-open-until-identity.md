@@ -5,9 +5,9 @@ Status: superseded by [0037](0037-google-sign-in-with-server-sessions.md) on 202
 ## Context
 
 The site has no authentication yet ([0009](README.md) is still open). The Expenses module serves the family's real
-incomes, expenses and savings. Vitaliy decided to build the module and import the data first and to add sign-in as
+incomes, expenses and savings. The owner decided to build the module and import the data first and to add sign-in as
 a later, separate feature. The first version of this record kept writes closed; to stop using the sheet, the family
-needs to add and correct entries on the site now, and Vitaliy, as the owner, accepted open writes until Google
+needs to add and correct entries on the site now, and the owner accepted open writes until Google
 sign-in exists.
 
 ## Decision
