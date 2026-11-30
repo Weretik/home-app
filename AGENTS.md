@@ -45,7 +45,7 @@ not simplify it because the project is small.
   [design rules](web/docs/design.md) (every screen follows them), [specs](web/docs/specs/README.md), [decisions](web/docs/decisions/README.md).
 - Repository-wide: [decisions](docs/decisions/README.md) (structure, hosting, database), [deployment](docs/deploy.md),
   [quality targets](api/docs/architecture/quality-targets.md) (every review, audit and design starts from them),
-  [architecture reviews](docs/reviews/) (the latest: [2026-11-27, before](docs/reviews/2026-11-27-architecture-before.md)).
+  [architecture reviews](docs/reviews/) (the latest: [2026-11-29, after](docs/reviews/2026-11-29-architecture-after.md), the baseline [2026-11-27, before](docs/reviews/2026-11-27-architecture-before.md)).
 
 A new lasting decision (a module, an external system, a way of running work, hosting, authentication, a state or
 transport approach) gets an ADR in the same change, in the half it belongs to, plus a C4 update for the backend.
