@@ -13,7 +13,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "contracts:generate": "openapi-typescript ../api/docs/contracts/openapi.json -o src/api-client/generated/api.ts",
+    "contracts:generate": "openapi-typescript ../docs/contracts/openapi.json -o src/api-client/generated/api.ts",
     "contracts:check": "npm run contracts:generate && git diff --exit-code -- src/api-client/generated/api.ts",
     "architecture:structure": "node tools/check-structure.mjs"
   },

@@ -84,7 +84,7 @@ export const useRemove = (remove: Writer<unknown>['remove']) =>
   useWrite(remove);
 
 /**
- * The Idempotency-Key of one opened add form (docs/rules.md, "Writes"): the same key while the same data is retried,
+ * The Idempotency-Key of one opened add form (docs/rules/web.md, "Writes"): the same key while the same data is retried,
  * a new one when the data changes. A form that is opened again mounts again and starts with a new key.
  */
 export function useIdempotencyKey() {

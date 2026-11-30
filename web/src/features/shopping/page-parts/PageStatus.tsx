@@ -19,7 +19,7 @@ interface PageStatusProps {
   children: ReactNode;
 }
 
-/** Loading, error, offline and empty states of a page (docs/design.md: designed, not blank); the content otherwise. */
+/** Loading, error, offline and empty states of a page (docs/rules/design.md: designed, not blank); the content otherwise. */
 export function PageStatus({
   isPending,
   error,

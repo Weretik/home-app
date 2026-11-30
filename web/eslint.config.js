@@ -19,7 +19,7 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // Screens talk to the API only through the typed client (docs/rules.md, "API").
+      // Screens talk to the API only through the typed client (docs/rules/web.md, "API").
       'no-restricted-globals': [
         'error',
         {
@@ -27,7 +27,7 @@ export default tseslint.config(
           message: 'Call the API through src/platform/client/api.ts.',
         },
       ],
-      // No other HTTP client, and the openapi-fetch client is made only in src/api-client (docs/rules.md, "API").
+      // No other HTTP client, and the openapi-fetch client is made only in src/api-client (docs/rules/web.md, "API").
       'no-restricted-imports': [
         'error',
         {

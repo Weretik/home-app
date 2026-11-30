@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - "web/**"
-      - "api/docs/contracts/openapi.json"
+      - "docs/contracts/openapi.json"
       - ".github/workflows/web.yml"
   push:
     branches: [main]
     paths:
       - "web/**"
-      - "api/docs/contracts/openapi.json"
+      - "docs/contracts/openapi.json"
       - ".github/workflows/web.yml"
   workflow_dispatch:
 

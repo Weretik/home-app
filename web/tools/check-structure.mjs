@@ -1,5 +1,5 @@
 // The architecture rules of the web app, checked in CI (`npm run architecture:structure`). The rules live in
-// tools/architecture/ (one module per kind: folders, files, imports, app); docs/rules.md lists every rule with its
+// tools/architecture/ (one module per kind: folders, files, imports, app); docs/rules/web.md lists every rule with its
 // check. Fails with one line per problem.
 import { fileURLToPath } from 'node:url';
 import { rootRules, treeRules } from './architecture/rules.mjs';

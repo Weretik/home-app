@@ -24,7 +24,7 @@ const subjects = {
 } as const;
 
 /**
- * Turns a failed write into Russian text (docs/rules.md, "API"); `action` names the failed step, `subject` what was
+ * Turns a failed write into Russian text (docs/rules/web.md, "API"); `action` names the failed step, `subject` what was
  * written.
  */
 export function describeWriteError(

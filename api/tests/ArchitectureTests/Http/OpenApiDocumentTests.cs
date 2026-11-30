@@ -11,7 +11,7 @@ namespace ArchitectureTests.Http;
 public sealed partial class OpenApiDocumentTests
 {
     private static readonly JsonElement Document =
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "docs/contracts/openapi.json"))).RootElement;
+        JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "..", "docs", "contracts", "openapi.json"))).RootElement;
 
     private static IEnumerable<(string Route, JsonElement Operation)> Operations() =>
         from path in Document.GetProperty("paths").EnumerateObject()
