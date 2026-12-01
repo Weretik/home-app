@@ -36,7 +36,7 @@ The three page tests load data only through these hooks; `architecture:structure
 - **Exact paths:** `web/src/features/gifts/data/writes-api.ts`; `web/src/features/gifts/data/write-errors-api.ts`; test
   `web/src/features/gifts/data/write-errors-api.test.ts`
 - **Test level:** unit (error text) + page (requests, headers, invalidation)
-- **Baseline:** [web ADR 0007](../../../../../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md);
+- **Baseline:** [ADR-0046](../../../../../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md);
   [rules, Writes](../../../../../rules/web.md#writes); AF-001 (own copy, not imported from Expenses)
 
 ### Work

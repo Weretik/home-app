@@ -1,7 +1,7 @@
 # Web Push — design
 
 Extends the Notifications module of [SDD 001](../001-telegram-bot/design.md); same layers and conventions. Decision:
-[ADR 0042](../../../../decisions/backend/0042-web-push-next-to-telegram.md).
+[ADR-0063](../../../../adr/0063-web-push-next-to-telegram.md).
 
 ## Model
 

@@ -25,9 +25,9 @@ Then it leaves the active list, appears under «Подаренные» with the 
 
 - The web pages and the home card (frontend SDD of `web/src/features/gifts`).
 - Importing the sheet: a hand-run SQL script owned by the coordinator, not an endpoint
-  ([ADR 0026](../../../../../decisions/backend/0026-gifts-import-as-sql-script.md)).
+  ([ADR-0029](../../../../../adr/0029-gifts-import-as-sql-script.md)).
 - Sign-in and access rules: the site is open until the Identity module
-  ([ADR 0015](../../../../../decisions/backend/0015-expenses-open-until-identity.md)); Gifts follows the same rule.
+  ([ADR-0018](../../../../../adr/0018-expenses-open-until-identity.md)); Gifts follows the same rule.
 - Reordering gifts, details or categories by hand; price history; currencies other than hryvnia; reminders before an
   occasion; sharing a list outside the household.
 

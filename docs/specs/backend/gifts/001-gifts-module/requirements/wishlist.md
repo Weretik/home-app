@@ -77,7 +77,7 @@ nearest first. All details. Nothing is stored.
 
 ### R-013 — Open, rate-limited writes
 
-Reads and writes need no sign-in (as Expenses, ADR 0015). Every write counts against the `PublicWrite` rate limit.
+Reads and writes need no sign-in (as Expenses, ADR-0018). Every write counts against the `PublicWrite` rate limit.
 
 ## Acceptance scenarios
 

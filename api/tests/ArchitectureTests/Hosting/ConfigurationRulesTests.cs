@@ -5,7 +5,7 @@ namespace ArchitectureTests.Hosting;
 /// <summary>
 /// Committed configuration holds no secrets outside local development: connection strings and keys come from
 /// environment variables or user secrets. Production never migrates on startup; migrations are a deploy step
-/// (ADR 0016).
+/// (ADR-0019).
 /// </summary>
 public sealed class ConfigurationRulesTests
 {

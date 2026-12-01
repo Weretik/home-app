@@ -49,7 +49,7 @@ export function useSignOut() {
 }
 
 /**
- * «Вийти на всіх пристроях» (ADR 0046): ends every session of the member on the server, then forgets this device's
+ * «Вийти на всіх пристроях» (ADR-0076): ends every session of the member on the server, then forgets this device's
  * token and clears the cache. Unlike «Вийти» it is not best effort: if the server did not confirm, the other devices
  * may still be signed in, so the error is shown and nothing is forgotten. A `401` means this session had already
  * ended, so this device signs out too.

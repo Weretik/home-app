@@ -15,7 +15,7 @@ refactor → affected regression run. Evidence is the CI run of the pull request
 | ID-007 | Fallback policy, anonymous list, scheduler read-only scheme | `IdentityModule`, other modules' anonymous endpoints, `HealthEndpoints` | architecture + integration (every `GET` → `401`) | R-009, R-010 |
 | ID-008 | Test host: a signed-in client by default, an anonymous client on request; fake Google verifier | `tests/IntegrationTests/TestHost` | integration | all |
 | ID-009 | Post-deploy smoke: reads with `X-Scheduler-Key`, `401` without it, sign-in configured | `.github/workflows/api.yml` | CI | R-003, R-010 |
-| ID-010 | Docs: module page, ADR 0037, superseded 0015, C4, rules, deploy, AGENTS.md | `api/docs`, `docs/` | review | — |
+| ID-010 | Docs: module page, ADR-0057, superseded 0015, C4, rules, deploy, AGENTS.md | `api/docs`, `docs/` | review | — |
 
 ## Readiness
 

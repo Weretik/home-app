@@ -1,6 +1,6 @@
 # API contract
 
-The contract is generated from the code ([ADR 0008](../../../../../decisions/backend/0008-openapi-generated-from-code.md));
+The contract is generated from the code ([ADR-0008](../../../../../adr/0008-openapi-generated-from-code.md));
 this lists the intended changes. All are additive for readers; writers may leave the new fields out.
 
 | Operation | Change |

@@ -10,7 +10,7 @@
 - [x] A FluentValidation validator for every use case with client input.
 - [x] A rate-limit decision for every endpoint (writes `PublicWrite`, reads the global limit).
 - [x] Idempotency: add items takes `Idempotency-Key`; updates are target values behind `If-Match`.
-- [x] Module page, ADRs 0031 and 0032, decisions index, C4, architecture README, API README and `AGENTS.md` updated.
+- [x] Module page, ADR-0034 and ADR-0035, decisions index, C4, architecture README, API README and `AGENTS.md` updated.
 - [x] Folder axiom holds; final [code audit](../code-audit/audit.md) done and its local findings fixed.
 - [x] Shopping migration bundle in `.github/workflows/api.yml` (AF-002).
 - [x] No database extension: `pg_trgm` failed on the production server, the trigram index was dropped (AF-014).

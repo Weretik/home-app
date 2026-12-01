@@ -12,12 +12,12 @@ Eight pull requests between the two reviews, one per finding, each with its ADR 
 | Pull request | Finding | What it did |
 | --- | --- | --- |
 | #48 | F8 | quality targets confirmed in numbers, module map and `AGENTS.md` refreshed, the baseline review |
-| #51 | F1 | OpenTelemetry to Application Insights with a daily cap, an uptime job on `/health` every 15 minutes ([ADR 0044](../decisions/backend/0044-telemetry-in-application-insights.md)) |
-| #52 | F2 | the scheduler key runs the ticks only; a separate deploy check key reads for the post-deploy smoke ([ADR 0045](../decisions/backend/0045-separate-deploy-check-key.md)) |
+| #51 | F1 | OpenTelemetry to Application Insights with a daily cap, an uptime job on `/health` every 15 minutes ([ADR-0065](../adr/0065-telemetry-in-application-insights.md)) |
+| #52 | F2 | the scheduler key runs the ticks only; a separate deploy check key reads for the post-deploy smoke ([ADR-0066](../adr/0066-separate-deploy-check-key.md)) |
 | #53 | F3 | the deploy risk recorded as accepted, with the conditions to revisit it |
 | #54 | F4 | an expense added offline is queued and sent once when the network is back ([web SDD expenses/007](../specs/web/expenses/007-offline-expense-add/README.md)) |
-| #55 | F5 | a session ends 90 days after sign-in at the latest; "sign out everywhere" ([ADR 0046](../decisions/backend/0046-session-max-age-and-sign-out-everywhere.md)) |
-| #56, #58 | F7 | a typed id for every entity, value objects as `readonly record struct`, aggregate roots checked by tests ([ADR 0047](../decisions/backend/0047-typed-ids-for-every-entity.md), [ADR 0048](../decisions/backend/0048-value-objects-and-checked-aggregate-roots.md)) |
+| #55 | F5 | a session ends 90 days after sign-in at the latest; "sign out everywhere" ([ADR-0076](../adr/0076-session-max-age-and-sign-out-everywhere.md)) |
+| #56, #58 | F7 | a typed id for every entity, value objects as `readonly record struct`, aggregate roots checked by tests ([ADR-0077](../adr/0077-typed-ids-for-every-entity.md), [ADR-0078](../adr/0078-value-objects-and-checked-aggregate-roots.md)) |
 
 ## Boundaries
 

@@ -6,5 +6,5 @@
 - [x] Storage and migration in place.
 - [x] API matches the contract; OpenAPI generated and checked.
 - [ ] Reads page in SQL — the months overview does not (GAP-006).
-- [x] Documentation (module page, ADR 0018) agrees with the code.
+- [x] Documentation (module page, ADR-0021) agrees with the code.
 - [x] Folder and validator rules hold (architecture tests).

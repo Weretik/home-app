@@ -6,7 +6,7 @@
 - [x] Storage constraints and migrations are in place and exercised by the integration host.
 - [x] The API matches the contract; `openapi.json` is generated and checked by `OpenApiDocumentTests`.
 - [ ] Red/Green/Refactor evidence per task — not applicable (retroactive; no task records exist).
-- [x] Documentation (module page, ADR 0013, 0014, 0017), contract and code agree on the behavior above.
+- [x] Documentation (module page, ADR-0016, ADR-0017, ADR-0020), contract and code agree on the behavior above.
 - [x] Files have one role; folders hold at most six code files (architecture tests).
 - [x] Every client input has a FluentValidation validator (architecture test `UseCaseRulesTests`).
 - [ ] A full audit against all project rules was run — not part of this retroactive SDD.

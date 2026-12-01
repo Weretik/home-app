@@ -35,7 +35,7 @@ Paths under `api/`. All planned at the start of the feature; all created by it.
 | `src/Modules/Shopping/Shopping.Domain/Parsing/` | created | `NameNormalizer`, `ItemTextParser`, `ParsedItem` (port of `parseItems_`, `norm_`) | TS-001 |
 | `src/Modules/Shopping/Shopping.Domain/Matching/` | created | `DepartmentMatcher`, `KeywordRule` (port of `deptOf_`) | TS-001 |
 | `src/Modules/Shopping/Shopping.Application/IShoppingDbContext.cs` | created | unit of work port | EN-002 |
-| `src/Modules/Shopping/Shopping.Application/Idempotency/` | created | `CreateRequest`, `IdempotentCreates`, `ShoppingCreatedId` (ADR 0007, copied from Expenses) | EN-002 |
+| `src/Modules/Shopping/Shopping.Application/Idempotency/` | created | `CreateRequest`, `IdempotentCreates`, `ShoppingCreatedId` (ADR-0007, copied from Expenses) | EN-002 |
 | `src/Modules/Shopping/Shopping.Application/Features/Items/Commands/*` | created | `AddItems`, `UpdateItem`, `SetItemStatus`, `DeleteItem`, `ClearCart` | TS-006..TS-009 |
 | `src/Modules/Shopping/Shopping.Application/Features/Items/Queries/*` | created | `ListItems`, `ListHistory`, `ListFrequent`, `GetSummary` | TS-010, TS-011 |
 | `src/Modules/Shopping/Shopping.Application/Features/Items/Views/` | created | `ShoppingItemView`, projection, frequent-name statistics | TS-010 |

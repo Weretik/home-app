@@ -5,17 +5,17 @@
 - Client: `web/` only; variant `react` ([react.md](react.md)). No backend code is touched (another change owns `api/`).
 - Feature `src/features/shopping` (new) and the summary `src/features/home/shopping-summary` (new); the route in
   `src/app/root/App.tsx` and one registry entry in `src/features/home/page/summary-sections.ts` change.
-- The two features never import each other (the summary duplicates the few labels it needs, web ADR 0008).
+- The two features never import each other (the summary duplicates the few labels it needs, ADR-0047).
 
 ## Architecture baseline
 
 | Area            | Evidence                                        | Rule                                            | Target                                                                         |
 | --------------- | ----------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------ |
 | Feature folders | `src/features/expenses`                         | rules.md Structure, `tools/check-structure.mjs` | role folders ≤6 files, files or subfolders                                     |
-| API access      | `src/platform/api.ts`, `expenses/data/*-api.ts` | rules.md API, ADR 0003                          | only `*-api.ts` call `api` through `apiCall`                                   |
-| Server state    | React Query in Expenses                         | ADR 0002, rules.md App                          | React Query; no component copies of server data                                |
-| Page state      | `?year=&month=` hooks                           | ADR 0006                                        | tabs as nested routes; no URL filters needed except history paging (in-memory) |
-| Writes          | `expenses/data/writes-api.ts`                   | ADR 0007, rules.md Writes                       | `Idempotency-Key` on add, `If-Match` on edit / delete, pending disables        |
+| API access      | `src/platform/api.ts`, `expenses/data/*-api.ts` | rules.md API, ADR-0042                          | only `*-api.ts` call `api` through `apiCall`                                   |
+| Server state    | React Query in Expenses                         | ADR-0041, rules.md App                          | React Query; no component copies of server data                                |
+| Page state      | `?year=&month=` hooks                           | ADR-0045                                        | tabs as nested routes; no URL filters needed except history paging (in-memory) |
+| Writes          | `expenses/data/writes-api.ts`                   | ADR-0046, rules.md Writes                       | `Idempotency-Key` on add, `If-Match` on edit / delete, pending disables        |
 | Line limits     | none before this change                         | task requirement                                | `check-structure.mjs` also checks `.tsx` ≤150, other `.ts` ≤200 lines (EN-1)   |
 
 ## Existing code touched
@@ -122,4 +122,4 @@ the stricter structure check also `labels`, `department-form`, `keyword-form`, `
 ## Decisions
 
 - New lasting decision: a live shared list (optimistic checkbox, polling instead of sockets, per-device «кто я»)
-  → web ADR 0012 (task TS-9).
+  → ADR-0051 (task TS-9).

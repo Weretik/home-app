@@ -12,7 +12,7 @@ internal static class PlatformRegistration
     public static IServiceCollection AddPlatform(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddSingleton(TimeProvider.System);
-        // The schemes and the fallback policy (every endpoint needs a member) come with the Identity module (ADR 0037).
+        // The schemes and the fallback policy (every endpoint needs a member) come with the Identity module (ADR-0057).
         services.AddAuthentication();
         services.AddAuthorization();
         services.AddApiProblems();

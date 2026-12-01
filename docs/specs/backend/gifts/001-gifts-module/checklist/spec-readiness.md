@@ -10,7 +10,7 @@
 - [x] Every rule and scenario has a design decision ([domain](../design/domain.md), [infrastructure](../design/infrastructure.md)).
 - [x] The data model holds only data from the brief ([data model](../data-model.md)).
 - [x] Identifiers chosen with reasons (UUID v7; fixed ids for the seed and the import).
-- [x] Contract, access (open, ADR 0015), idempotency and integrations (none) agreed ([contract](../contracts/api-contract.md)).
+- [x] Contract, access (open, ADR-0018), idempotency and integrations (none) agreed ([contract](../contracts/api-contract.md)).
 - [x] The human contract exists and the machine contract is generated into `docs/contracts/openapi.json`.
 - [x] `traceability.md` links every scenario to test levels and tasks.
 - [x] Every task names exact paths, dependencies and evidence ([tasks](../tasks/README.md)).

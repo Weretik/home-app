@@ -5,7 +5,7 @@
 - **Depends on:** TS-004, TS-005
 - **Exact paths:** `src/features/expenses/forecast-page/{ForecastPage.tsx,PlannedList.tsx,PlannedTable.tsx,planned-rows.tsx,ForecastPage.test.tsx}`, `src/features/expenses/section/expenses-pages.ts`, `src/app/root/App.tsx` (under `web/`)
 - **Test level:** component
-- **Architecture basis:** [web ADR 0006](../../../../../../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)
+- **Architecture basis:** [ADR-0045](../../../../../../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)
 
 ## Work
 

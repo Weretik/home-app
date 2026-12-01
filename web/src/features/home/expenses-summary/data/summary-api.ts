@@ -9,7 +9,7 @@ export type LimitUsage = Schema<'LimitUsage'>;
 export type Payer = Schema<'Payer'>;
 export type Person = Schema<'Person'>;
 
-/** The query of `useMonthSummary`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useMonthSummary`, also used to load it ahead for offline use (ADR-0075). */
 export const monthSummaryQuery = (month: Month) =>
   queryOptions({
     queryKey: [...moduleKeys.expenses, 'summary', month],

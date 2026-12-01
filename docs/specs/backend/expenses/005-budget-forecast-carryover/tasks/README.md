@@ -12,7 +12,7 @@
 The phases only group tasks; work follows `Depends on`, scenario by scenario.
 
 - 00 — Readiness: this SDD, [traceability](../traceability.md), [spec readiness](../checklist/spec-readiness.md). Rate
-  limits: every new write uses the existing `PublicWrite` policy (anonymous writes, ADR 0012); the list read needs none.
+  limits: every new write uses the existing `PublicWrite` policy (anonymous writes, ADR-0011); the list read needs none.
 - 01 — Domain: TS-001 … TS-004.
 - 02 — Infrastructure: EN-001.
 - 03 — Application: TS-005 … TS-012.

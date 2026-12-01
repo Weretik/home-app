@@ -17,7 +17,7 @@ export const nextPage = (last: Paged) =>
   last.page * last.pageSize < last.totalCount ? last.page + 1 : undefined;
 
 /** Bought items that left the cart, newest first, page by page («Показати ще»). */
-/** The history's query, also used to load it ahead for offline use (web ADR 0022). */
+/** The history's query, also used to load it ahead for offline use (ADR-0075). */
 export const shoppingHistoryQuery = () =>
   infiniteQueryOptions({
     queryKey: [...shoppingKey, 'history'],

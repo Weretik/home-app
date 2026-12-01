@@ -28,7 +28,7 @@ affected regression run.
 - [x] Rules and scenarios have ids and are testable; out of scope written down.
 - [x] Contract per operation with its errors; additive.
 - [x] No schema change; no new lasting decision, so no ADR (patterns and `LIKE` search exist since
-      [ADR 0031](../../../../decisions/backend/0031-shopping-module-model.md)).
+      [ADR-0034](../../../../adr/0034-shopping-module-model.md)).
 
 ## Delivery readiness
 

@@ -15,7 +15,7 @@ namespace IntegrationTests.TestHost;
 /// Starts the real API on a throwaway PostgreSQL container, with every module migrated. Without
 /// Docker the tests are skipped, not failed. Google is replaced by <see cref="FakeGoogleVerifier"/>; the clients it
 /// hands out are signed in as <see cref="Vitaliy"/> through the real sign-in endpoint, unless a test asks for an
-/// anonymous one (ADR 0037).
+/// anonymous one (ADR-0057).
 /// </summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {

@@ -3,12 +3,12 @@
 The family Telegram bot of the site: a personal morning to-do digest for the family members, a common to-do message,
 a reminder to buy a gift two weeks before its date, the evening shopping list, and the weekly and monthly expenses
 summaries. It replaces the reminders of the old Apps Script bots. The module was added in
-[ADR 0033](../decisions/backend/0033-notifications-module-and-telegram-webhook.md) from the specification
+[ADR-0036](../adr/0036-notifications-module-and-telegram-webhook.md) from the specification
 [specs/notifications/001-telegram-bot](../specs/backend/notifications/001-telegram-bot/README.md); the scheduler is
-[ADR 0034](../decisions/backend/0034-scheduler-github-actions-cron.md) and, since GitHub skipped most runs,
-[ADR 0043](../decisions/backend/0043-external-cron-and-scheduler-heartbeat.md) (cron-job.org first, a heartbeat on the status), chats are linked as
-[ADR 0036](../decisions/backend/0036-telegram-chats-linked-from-telegram.md) describes. Since
-[ADR 0042](../decisions/backend/0042-web-push-next-to-telegram.md) ([specs/notifications/002-web-push](../specs/backend/notifications/002-web-push/README.md))
+[ADR-0037](../adr/0037-scheduler-github-actions-cron.md) and, since GitHub skipped most runs,
+[ADR-0064](../adr/0064-external-cron-and-scheduler-heartbeat.md) (cron-job.org first, a heartbeat on the status), chats are linked as
+[ADR-0039](../adr/0039-telegram-chats-linked-from-telegram.md) describes. Since
+[ADR-0063](../adr/0063-web-push-next-to-telegram.md) ([specs/notifications/002-web-push](../specs/backend/notifications/002-web-push/README.md))
 every digest is also sent as standard Web Push to the devices where either member turned push on; Telegram stays.
 
 Code: [`src/Modules/Notifications`](../../api/src/Modules/Notifications). Schema: `notifications`.
@@ -65,7 +65,7 @@ sequenceDiagram
 - The module reads other modules only through their `Contracts`: `ITodosDigest`, `ITodoCompletion` (Todos),
   `IGiftsDigest` (Gifts), `IShoppingDigest` (Shopping), `IExpensesDigest` (Expenses); each owner implements its
   interface.
-- Texts are built by pure types in `Application/Digests/Texts` (HTML, Ukrainian, api ADR 0037) and tested with fixed input and day.
+- Texts are built by pure types in `Application/Digests/Texts` (HTML, Ukrainian, ADR-0058) and tested with fixed input and day.
 - Push: `PushTexts` turns a planned message into `{ title, body, url, tag }` (plain text, links dropped); the
   `IWebPush` port is implemented in `Infrastructure/Push` with RFC 8291 encryption (`aes128gcm`) and an RFC 8292
   VAPID token, using only `System.Security.Cryptography`. A device the push service answers `404`/`410` for is deleted.

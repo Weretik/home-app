@@ -81,20 +81,20 @@ flowchart LR
   only through their `Contracts`; there are no foreign keys across schemas.
 - **Closed by default.** Google ID tokens are verified on the server, only the two family e-mails may sign in, and
   every endpoint requires a session unless it says otherwise
-  ([ADR 0037](docs/decisions/backend/0037-google-sign-in-with-server-sessions.md)). Sessions are stored as token hashes and
+  ([ADR-0057](docs/adr/0057-google-sign-in-with-server-sessions.md)). Sessions are stored as token hashes and
   can be revoked per device.
 - **Offline first on the phone.** An installable PWA: the query cache lives in IndexedDB, so every page opens with
   its last data without a network, and shopping ticks and quick adds queue until it returns
-  ([web ADR 0022](docs/decisions/web/0022-offline-cache-and-queued-writes.md)).
+  ([ADR-0075](docs/adr/0075-offline-cache-and-queued-writes.md)).
 - **Web Push without third parties.** RFC 8291 encryption and VAPID signing with `System.Security.Cryptography` only,
-  no Firebase and no extra package ([ADR 0042](docs/decisions/backend/0042-web-push-next-to-telegram.md)).
+  no Firebase and no extra package ([ADR-0063](docs/adr/0063-web-push-next-to-telegram.md)).
 - **Reliable side effects.** Telegram and push messages and cross-module events go through a transactional outbox; creates
   take an `Idempotency-Key`, edits use optimistic concurrency, so a repeated tap or retry never doubles a record.
 - **Contract first.** `docs/contracts/openapi.json` is generated from the code on every build; CI fails if it
   drifts, and the web app's typed client is generated from it.
 - **Every rule has a test.** Module boundaries, layer dependencies, folder sizes, endpoint metadata and naming are
   checked by architecture tests on the backend and structure checks on the frontend
-  ([ADR 0029](docs/decisions/backend/0029-every-rule-checked-by-a-test.md)). This is what keeps AI-assisted changes
+  ([ADR-0032](docs/adr/0032-every-rule-checked-by-a-test.md)). This is what keeps AI-assisted changes
   honest: an agent follows [AGENTS.md](AGENTS.md), and CI proves the result.
 - **Specification before code.** Each feature starts as a backend and a frontend SDD, and every lasting decision is
   an ADR: 43 for the API, 22 for the web app, 6 for the repository.
@@ -115,7 +115,7 @@ More: [C4 diagrams](docs/architecture/c4.md), [backend architecture](docs/archit
 - **$0 hosting.** API on App Service F1, web on Static Web Apps Free. App Service F1 has no always-on background jobs,
   so an external cron (cron-job.org, with GitHub Actions as a backup) is the app's clock for the outbox and the bot.
   The API records a heartbeat of every tick, and the site and the deploy warn when the clock goes silent
-  ([ADR 0043](docs/decisions/backend/0043-external-cron-and-scheduler-heartbeat.md)).
+  ([ADR-0064](docs/adr/0064-external-cron-and-scheduler-heartbeat.md)).
 - **Tests:** 492 unit and 93 architecture tests on the backend plus integration tests against a real PostgreSQL;
   608 tests on the frontend.
 
@@ -134,7 +134,7 @@ More: [C4 diagrams](docs/architecture/c4.md), [backend architecture](docs/archit
 - [ ] **MCP server**: manage the home from Claude (add an expense, read the month summary, update the shopping list).
 - [ ] **Telegram bot webhooks**: more commands to add and change records right from the chat.
 - [x] **Google sign-in** for the family, everything closed by default
-  ([ADR 0037](docs/decisions/backend/0037-google-sign-in-with-server-sessions.md)).
+  ([ADR-0057](docs/adr/0057-google-sign-in-with-server-sessions.md)).
 
 ## Repository map
 
@@ -154,10 +154,10 @@ Each half has its own README and workflow; their docs sit side by side in [docs/
 | Start here | [api/README.md](api/README.md) | [web/README.md](web/README.md) |
 | Architecture | [Modules, layers, rules](docs/architecture/backend.md), [C4](docs/architecture/c4.md) | [Folders and data flow](docs/architecture/web.md) |
 | Rules | [docs/rules/backend.md](docs/rules/backend.md) | [docs/rules/web.md](docs/rules/web.md) |
-| Decisions | [docs/decisions/backend](docs/decisions/backend/README.md) | [docs/decisions/web](docs/decisions/web/README.md) |
+| Decisions | [docs/adr](docs/adr/README.md) | [docs/adr](docs/adr/README.md) |
 | Specifications | [docs/specs/backend](docs/specs/backend/README.md) | [docs/specs/web](docs/specs/web/README.md) |
 
-Repository-wide: [decisions](docs/decisions/repository/README.md) (structure, hosting, database) and [deployment](docs/deploy.md).
+Repository-wide: [decisions](docs/adr/README.md) (structure, hosting, database) and [deployment](docs/deploy.md).
 Rules for AI agents: [AGENTS.md](AGENTS.md).
 
 ## Quick start

@@ -3,7 +3,7 @@
 ## EN-002 — Unit of work and idempotency
 
 - `Shopping.Application/IShoppingDbContext.cs`, `Shopping.Application/Idempotency/{CreateRequest,IdempotentCreates,ShoppingCreatedId}.cs`.
-- Copy of the Expenses approach (ADR 0007) with one change: the stored `outcome` is JSON, so an add of many items can
+- Copy of the Expenses approach (ADR-0007) with one change: the stored `outcome` is JSON, so an add of many items can
   replay its grouped ids. Test-first exception: no behaviour without a database; substitute check is the
   integration test `A_Repeated_Add_ReturnsTheSameItems_AndOtherData_IsAConflict`.
 

@@ -1,7 +1,7 @@
 import type { Components, CssVarsTheme, Theme } from '@mui/material/styles';
 
 /**
- * How controls behave on a phone (web ADR 0020, docs/rules/design.md «Phone and touch»).
+ * How controls behave on a phone (ADR-0073, docs/rules/design.md «Phone and touch»).
  *
  * Bigger tap targets on a touch screen. Only under `(pointer: coarse)`, so a
  * computer with a mouse keeps the compact look. Controls that may grow do (buttons, icon buttons, toggle buttons:

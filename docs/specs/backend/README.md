@@ -1,7 +1,7 @@
 # Feature specifications
 
 The SDD of each backend feature, built from the backend SDD feature template and written before the code
-([ADR 0004](../../decisions/repository/0004-sdd-first-feature-delivery.md)): requirements (`R-*` rules, `SC-*`
+([ADR-0015](../../adr/0015-sdd-first-feature-delivery.md)): requirements (`R-*` rules, `SC-*`
 scenarios), design, data model, contract decisions, tasks, traceability, readiness checklists and the code audit.
 Layout: `specs/<module>/<NNN>-<slug>/`, the same as the web half's [docs/specs/web](../web/README.md).
 The module pages in [../modules](../../modules/expenses.md) describe the code as it is; a specification records why and

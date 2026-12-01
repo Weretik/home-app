@@ -14,7 +14,7 @@ expenses.budget_settings  id (fixed singleton), monthly_limit numeric(12,2), sav
 | --- | --- | --- | --- | --- |
 | `SpendingLimit` | `uuid` v7 (seeded rows fixed) | domain `Create` / migration | yes | module strategy |
 | `BudgetSettings` | fixed `5b0f3a2e-1c4d-4e8a-9f6b-2d7c8e9a0b1c` | migration | no (singleton route) | one row |
-| create request | `Idempotency-Key`, kind `limit` | client | no | ADR 0007 |
+| create request | `Idempotency-Key`, kind `limit` | client | no | ADR-0007 |
 
 ## Invariants and integrity
 

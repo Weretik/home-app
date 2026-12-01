@@ -38,7 +38,7 @@ MonthSummary (read model, extended)
 
 | Object | ID / key | Where created | Public id needed? | Reason |
 | --- | --- | --- | --- | --- |
-| `PlannedExpense` | `uuid` v7 | domain `Create` (`Guid.CreateVersion7`) | yes, in routes | same strategy as every Expenses aggregate ([ADR 0013](../../../../decisions/backend/0013-expenses-module-model.md)) |
+| `PlannedExpense` | `uuid` v7 | domain `Create` (`Guid.CreateVersion7`) | yes, in routes | same strategy as every Expenses aggregate ([ADR-0016](../../../../adr/0016-expenses-module-model.md)) |
 | plan create request | `Idempotency-Key` string ≤ 100 | client | no | `create_requests.key` primary key |
 | expense from a plan | `uuid` v7 | `Expense.Create` in the record handler | yes | ordinary expense |
 

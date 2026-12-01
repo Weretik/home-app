@@ -5,7 +5,7 @@
 - **Depends on:** TS-004, EN-001
 - **Exact paths:** `src/Modules/Expenses/Expenses.Application/Features/Planned/Commands/UpdatePlannedExpense/` (relative to `api/`)
 - **Test level:** integration
-- **Architecture basis:** [ADR 0017](../../../../../../decisions/backend/0017-row-version-via-xmin-for-edits.md)
+- **Architecture basis:** [ADR-0020](../../../../../../adr/0020-row-version-via-xmin-for-edits.md)
 
 ## Work
 

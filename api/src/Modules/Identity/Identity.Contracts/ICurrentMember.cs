@@ -1,7 +1,7 @@
 namespace Identity.Contracts;
 
 /// <summary>
-/// Who sends the current request, for modules that record or filter by the signed-in person (ADR 0040). Modules use
+/// Who sends the current request, for modules that record or filter by the signed-in person (ADR-0061). Modules use
 /// this instead of reading claims or <c>HttpContext.User</c>; the Identity module knows how a session is carried.
 /// </summary>
 public interface ICurrentMember

@@ -7,7 +7,7 @@
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [docs/specs/backend/notes/001-notes-module](../../../backend/notes/001-notes-module/README.md) (rules
   `R-*`, scenarios `SC-*`, contract)
-- **Decision:** [web ADR 0017](../../../../decisions/web/0017-notes-section-person-tabs-me-first.md)
+- **Decision:** [ADR-0070](../../../../adr/0070-notes-section-person-tabs-me-first.md)
 
 A new section «Про нас» at `/notes`: what the family members like, dislike and should know about each other, as cards
 grouped by category, with tabs «Про мене» / «Про партнера» / «Усі», filters, search, a quick add, a full dialog and
@@ -63,13 +63,13 @@ notes/
 
 - Server state only in React Query. Keys start with `moduleKeys.notes` (`['notes']`): `['notes', 'items', query]`,
   `['notes', 'categories']`. Every write invalidates `['notes']`
-  ([ADR 0009](../../../../decisions/web/0009-writes-refresh-their-backend-module.md)).
+  ([ADR-0048](../../../../adr/0048-writes-refresh-their-backend-module.md)).
 - Creates send an `Idempotency-Key` (one per opened form or quick-add text, renewed after success); edits and deletes
   send in `If-Match` the `version` the dialog's values were loaded from (a list refetched meanwhile does not move it;
-  a 409 reloads the values and the version together) ([ADR 0007](../../../../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md)).
+  a 409 reloads the values and the version together) ([ADR-0046](../../../../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md)).
 - The signed-in person comes from `platform/member-api` (`useCurrentMember`, whose pending state holds the list until
   the default tab is known), never from the identity feature.
-- URL state with `useSearchParams` ([ADR 0006](../../../../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)).
+- URL state with `useSearchParams` ([ADR-0045](../../../../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)).
 
 ### Routes and shell
 

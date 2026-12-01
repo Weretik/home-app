@@ -30,7 +30,7 @@ interface NoteFormOptions {
 /**
  * The state of the note dialog: the values, the field messages (the form's checks, then the API's) and the submit. A
  * create sends an Idempotency-Key; an edit and a delete send, in If-Match, the version the values were loaded from, so
- * a list refetched meanwhile never lets a save overwrite someone else's change (web ADR 0007). After a 409 the list
+ * a list refetched meanwhile never lets a save overwrite someone else's change (ADR-0046). After a 409 the list
  * reloads and the form takes the note as it is now (FR-005).
  */
 export function useNoteForm({

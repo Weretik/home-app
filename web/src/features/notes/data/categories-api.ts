@@ -7,7 +7,7 @@ export type NoteCategoryItem = Schema<'NoteCategoryItem'>;
 
 export const categoriesKey = [...moduleKeys.notes, 'categories'] as const;
 
-/** The query of `useCategories`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useCategories`, also used to load it ahead for offline use (ADR-0075). */
 export const categoriesQuery = () =>
   queryOptions({
     queryKey: categoriesKey,

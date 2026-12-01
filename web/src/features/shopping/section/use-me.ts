@@ -4,7 +4,7 @@ import type { ShoppingPerson } from '../data/shopping-api';
 
 /**
  * Where a hand-picked «Я» is kept: per signed-in e-mail and only for this tab (sessionStorage), so the next visit
- * starts on the signed-in person again (web ADR 0016, superseding the per-device choice of web ADR 0012).
+ * starts on the signed-in person again (ADR-0069, superseding the per-device choice of ADR-0051).
  */
 export const meStorageKey = (email: string) => `home.shopping.me:${email}`;
 const fallback: ShoppingPerson = 'Vitaliy';

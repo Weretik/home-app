@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace UnitTests.Identity;
 
-/// <summary>ADR 0040: other modules learn who is signed in through <see cref="ICurrentMember"/>; spec notes/001 R-008.</summary>
+/// <summary>ADR-0061: other modules learn who is signed in through <see cref="ICurrentMember"/>; spec notes/001 R-008.</summary>
 public sealed class CurrentMemberTests
 {
     private static readonly IdentitySettings Settings =

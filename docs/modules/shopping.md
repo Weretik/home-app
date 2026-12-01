@@ -4,8 +4,8 @@ The shared shopping list of the family members. It replaces the Google Sheet «�
 («молоко, хлеб, яйца 10» in a chat) and keeps everything the bot did: quick add from text with automatic
 departments, ticking items off in the shop, a cart that empties itself, history and «⭐ Частые». On top it has notes,
 «Срочно», editable departments and keywords, a history page and a summary for the home page. The module was added in
-[ADR 0031](../decisions/backend/0031-shopping-module-model.md); text parsing and department matching are
-[ADR 0032](../decisions/backend/0032-text-parsing-and-department-matching.md). Specifications:
+[ADR-0034](../adr/0034-shopping-module-model.md); text parsing and department matching are
+[ADR-0035](../adr/0035-text-parsing-and-department-matching.md). Specifications:
 [specs/shopping/001-shopping-list](../specs/backend/shopping/001-shopping-list/README.md),
 [002-name-suggestions](../specs/backend/shopping/002-name-suggestions/README.md) (names suggested while typing).
 
@@ -66,7 +66,7 @@ classDiagram
 | `Department` | A part of the store with an emoji, in store-walk order. Exactly one, «Другое», is the fallback and cannot be deleted. | «Справочник», column A |
 | `DepartmentKeyword` | A normalised word start, or several («зубн паст»), pointing to a department. `Learned` when it came from moving an item. | «Справочник», columns C:D |
 | `ShoppingSettings` | `CartKeepHours` (1–72, default 3) and `FrequentDays` (30–730, default 183). One row. | constants of the bot |
-| `Version` | PostgreSQL `xmin` ([ADR 0017](../decisions/backend/0017-row-version-via-xmin-for-edits.md)). | none |
+| `Version` | PostgreSQL `xmin` ([ADR-0020](../adr/0020-row-version-via-xmin-for-edits.md)). | none |
 
 Rules (in `Shopping.Domain`, tested in `tests/UnitTests/Shopping`):
 
@@ -116,7 +116,7 @@ Shared read helpers: `Features/Items/Views/` (the item view, the item–departme
 frequent statistics) and `Features/Dictionary/` (the matcher loaded in store order, keyword learning).
 
 - **Creates** (`AddItems`, `CreateDepartment`, `CreateKeyword`) take an `Idempotency-Key`
-  ([ADR 0007](../decisions/backend/0007-idempotency-key-for-creates.md)), stored in `shopping.create_requests` with a
+  ([ADR-0007](../adr/0007-idempotency-key-for-creates.md)), stored in `shopping.create_requests` with a
   fingerprint and the outcome as JSON (the ids an add created, restored and updated), in the same transaction. A
   repeat answers from the outcome (re-reading the items); other data with the same key is `409
   shopping.idempotency_key_reused`.
@@ -162,7 +162,7 @@ to them. The seed is the «Справочник» of 2026-11-26: departments in 
 ## HTTP API
 
 All under `/api/shopping`, tag `Shopping`, behind sign-in like every module
-([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
+([ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
 answer `429`. Errors are problem responses with `code`.
 
 | Operation | Route | Notes |

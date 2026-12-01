@@ -14,7 +14,7 @@ interface MoreSheetProps {
 
 /**
  * The phone's «Ще» sheet: every section that is not in the bottom bar («Про нас», «Телеграм», «Стан», «Профіль»),
- * sliding up from the bottom (web ADR 0019). A tap opens the page and closes the sheet.
+ * sliding up from the bottom (ADR-0072). A tap opens the page and closes the sheet.
  */
 export function MoreSheet({ open, onClose }: MoreSheetProps) {
   return (

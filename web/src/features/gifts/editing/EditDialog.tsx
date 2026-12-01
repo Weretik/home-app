@@ -19,7 +19,7 @@ interface EditDialogProps {
   children: ReactNode;
 }
 
-/** An add / edit form in a dialog; full screen on a phone. Closing waits for a pending save (web ADR 0007). */
+/** An add / edit form in a dialog; full screen on a phone. Closing waits for a pending save (ADR-0046). */
 export function EditDialog({
   title,
   error,

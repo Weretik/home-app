@@ -5,7 +5,7 @@
 - **Depends on:** backend TS-013 (api 005)
 - **Exact paths:** `src/api-client/generated/api.ts` (under `web/`)
 - **Test level:** contract check (typecheck)
-- **Architecture basis:** [web ADR 0003](../../../../../../decisions/web/0003-typed-client-from-openapi.md)
+- **Architecture basis:** [ADR-0042](../../../../../../adr/0042-typed-client-from-openapi.md)
 
 ## Work
 

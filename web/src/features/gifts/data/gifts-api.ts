@@ -15,7 +15,7 @@ export type GiftDetailItem = Schema<'GiftDetailItem'>;
 
 /**
  * The query keys of the Gifts section, all under the module prefix (`moduleKeys.gifts`), which every Gifts write
- * refreshes (web ADR 0009); the home summary reads `[...moduleKeys.gifts, 'summary']` from its own feature.
+ * refreshes (ADR-0048); the home summary reads `[...moduleKeys.gifts, 'summary']` from its own feature.
  */
 export const giftKeys = {
   all: moduleKeys.gifts,
@@ -27,7 +27,7 @@ export const giftKeys = {
   details: [...moduleKeys.gifts, 'details'] as const,
 };
 
-/** The query of `useGifts`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useGifts`, also used to load it ahead for offline use (ADR-0075). */
 export const giftsQuery = (archived: boolean) =>
   queryOptions({
     queryKey: giftKeys.list(archived),
@@ -45,7 +45,7 @@ export function useGifts(archived: boolean) {
   return useQuery({ ...giftsQuery(archived) });
 }
 
-/** The query of `useGiftCategories`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useGiftCategories`, also used to load it ahead for offline use (ADR-0075). */
 export const giftCategoriesQuery = () =>
   queryOptions({
     queryKey: giftKeys.categories,
@@ -58,7 +58,7 @@ export function useGiftCategories() {
   return useQuery({ ...giftCategoriesQuery() });
 }
 
-/** The query of `useGiftDetails`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useGiftDetails`, also used to load it ahead for offline use (ADR-0075). */
 export const giftDetailsQuery = () =>
   queryOptions({
     queryKey: giftKeys.details,

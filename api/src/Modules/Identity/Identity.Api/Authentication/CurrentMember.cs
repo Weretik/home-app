@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Http;
 namespace Identity.Api.Authentication;
 
 /// <summary>
-/// <see cref="ICurrentMember"/> over the principal the session handler set for this request (ADR 0040). The person
-/// comes from the allowlist order (ADR 0038); the deploy check key and a request-less scope have no member.
+/// <see cref="ICurrentMember"/> over the principal the session handler set for this request (ADR-0061). The person
+/// comes from the allowlist order (ADR-0059); the deploy check key and a request-less scope have no member.
 /// </summary>
 internal sealed class CurrentMember(IHttpContextAccessor http, IdentitySettings settings) : ICurrentMember
 {

@@ -3,7 +3,7 @@
 - **Client type:** React Web (private SPA, `react` variant)
 - **App:** `web/` (Vite, React 19, MUI, React Query, React Router)
 - **Project architecture:** [docs/architecture/web.md](../../../../architecture/web.md), [rules](../../../../rules/web.md),
-  [design](../../../../rules/design.md), [decisions](../../../../decisions/web/README.md)
+  [design](../../../../rules/design.md), [decisions](../../../../adr/README.md)
 - **Domain:** shopping
 - **Product brief:** `/mnt/project-files/home-app/specs/shopping-module.md` (scope, UX, endpoint names)
 - **Status:** accepted, implemented

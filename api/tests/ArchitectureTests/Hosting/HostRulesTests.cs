@@ -5,7 +5,7 @@ namespace ArchitectureTests.Hosting;
 
 /// <summary>
 /// The host only composes modules, checks its service registrations in every environment, and runs no work in the
-/// background: scheduled work is an HTTP endpoint called by an external scheduler (ADR 0006).
+/// background: scheduled work is an HTTP endpoint called by an external scheduler (ADR-0006).
 /// </summary>
 public sealed class HostRulesTests
 {

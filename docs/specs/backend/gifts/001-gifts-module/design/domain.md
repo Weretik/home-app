@@ -4,7 +4,7 @@
 
 No existing module owns gift data: Expenses owns money that was spent, not wishes. A gift idea has its own life cycle
 (wanted → gifted/dropped), its own categories and its own reference data, so the feature brings a new module `Gifts`
-with five projects and the schema `gifts` ([ADR 0021](../../../../../decisions/backend/0021-gifts-module-model.md)). Alternatives
+with five projects and the schema `gifts` ([ADR-0024](../../../../../adr/0024-gifts-module-model.md)). Alternatives
 considered: growing Expenses (rejected: unrelated data, different categories, would couple two areas that change
 independently); one generic "lists" module for shopping, to-dos and gifts (rejected: the three share almost no rules).
 `Gifts.Contracts` stays empty: no other module needs gifts, and Gifts needs nothing from Expenses (a gift's price is a
@@ -20,16 +20,16 @@ wish, not an expense).
 
 - `Gift.Create(...)` and `Gift.Update(...)` take the editable fields and a list of `VariantDraft(Title, Link, Price)`;
   both check everything and either change nothing or replace every field and the whole variant list
-  ([ADR 0022](../../../../../decisions/backend/0022-gift-variants-owned-by-gift.md)). `Update` keeps `Status`, `GiftedOn` and
+  ([ADR-0025](../../../../../adr/0025-gift-variants-owned-by-gift.md)). `Update` keeps `Status`, `GiftedOn` and
   `CreatedAtUtc`.
 - `Gift.ChangeStatus(status, giftedOn, today)` applies R-006: `Gifted` sets the day (sent or `today`), other statuses
-  clear it ([ADR 0023](../../../../../decisions/backend/0023-gifted-gifts-move-to-archive.md)). The handler supplies `today` in
+  clear it ([ADR-0026](../../../../../adr/0026-gifted-gifts-move-to-archive.md)). The handler supplies `today` in
   `Europe/Kyiv` (`HouseholdDay`), so the domain never reads a clock or a time zone.
 - `GiftVariant` is an entity inside the aggregate (it has an id for the client and the import), never loaded or saved
   on its own; there is no `DbSet` for it.
 - `Recipient` (`Maria`, `Vitaliy`, `Together`), `Priority` (`High`, `Normal`, `Someday`) and `GiftStatus` (`Wanted`,
   `Gifted`, `Dropped`) are enums stored as their names.
-- Errors are typed `Error` values with stable codes `gifts.*` (ADR 0003), each with the field it concerns.
+- Errors are typed `Error` values with stable codes `gifts.*` (ADR-0003), each with the field it concerns.
 - `Category` and `Detail` are small roots with one rule each; they have no events and no services.
 - Ids are UUID v7 (`Guid.CreateVersion7`), except the seeded categories (fixed ids from the brief).
 
@@ -39,7 +39,7 @@ None. No `Contracts` types, no outbox messages: no write has a side effect outsi
 
 ## Risks
 
-- **Lost update** when two phones edit one gift: the `xmin` row version (ADR 0017). A change of variants only (the
+- **Lost update** when two phones edit one gift: the `xmin` row version (ADR-0020). A change of variants only (the
   gift's own row unchanged) must still move the version; the module's `DbContext` marks the gift modified when its
   variants change (see [infrastructure](infrastructure.md)).
 - **A category deleted while a gift is being added to it**: the foreign key `restrict` refuses the delete; the
