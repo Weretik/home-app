@@ -26,13 +26,13 @@ Telegram, while Telegram keeps working.
 
 - Member A, member B: site users with one or more devices (phone PWA, computer browser).
 - Browser push services (Google FCM endpoint, Mozilla autopush, Apple Web Push): accept encrypted messages.
-- Scheduler: the same GitHub Actions cron ([ADR 0034](../../../../decisions/backend/0034-scheduler-github-actions-cron.md)).
+- Scheduler: the same GitHub Actions cron ([ADR-0037](../../../../adr/0037-scheduler-github-actions-cron.md)).
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| R-101 | A push subscription belongs to the signed-in person (`Vitaliy` or `Maria`, from `Identity.Contracts`, ADR 0040). A member without a person (an allowlisted e-mail past the first two) cannot subscribe: `409` `notifications.push_no_person`. |
+| R-101 | A push subscription belongs to the signed-in person (`Vitaliy` or `Maria`, from `Identity.Contracts`, ADR-0061). A member without a person (an allowlisted e-mail past the first two) cannot subscribe: `409` `notifications.push_no_person`. |
 | R-102 | Saving a subscription is an upsert by its endpoint (unique): saving the same endpoint again updates its keys, device label, owner and `last_seen_at_utc`, so a repeat is harmless and needs no `Idempotency-Key`. The endpoint must be an absolute `https` URL of at most 1000 characters; `p256dh` is a base64url P-256 public key (65 bytes), `auth` a base64url 16-byte secret; the device label is trimmed to 120 characters. |
 | R-103 | A person sees and removes only their own devices; removing another person's device or a missing one answers `404` `notifications.push_device_not_found`. |
 | R-104 | Push is configured when both `WebPush:PublicKey` and `WebPush:PrivateKey` are set (App Service settings). The status endpoint returns `configured` and the public key the browser needs; without keys, saving and testing answer `409` `notifications.push_not_configured`, and the tick plans no push. |
@@ -42,7 +42,7 @@ Telegram, while Telegram keeps working.
 | R-108 | Sending goes to every device of the audience. A device the push service reports as gone (`404`, `410`) is deleted. The delivery counts as sent when at least one device accepted it or none is left; when every device failed for another reason, the outbox retries later. |
 | R-109 | A test push from the site goes at once to all the person's devices and answers how many accepted it (`404` `notifications.push_no_devices` when there are none, `409` `notifications.push_failed` when every device refused). |
 | R-110 | The private key never leaves the server and is never logged; the public key is not a secret (it is in every browser's subscription). |
-| R-111 | All push endpoints need a signed-in member (closed by default, ADR 0037); the writes are rate limited (`PublicWrite`). The scheduler key may read the status (the deploy smoke test). |
+| R-111 | All push endpoints need a signed-in member (closed by default, ADR-0057); the writes are rate limited (`PublicWrite`). The scheduler key may read the status (the deploy smoke test). |
 
 ## Acceptance scenarios
 
@@ -60,7 +60,7 @@ Telegram, while Telegram keeps working.
 
 | Requirement | Value | Check |
 | --- | --- | --- |
-| Free | no paid service: the API sends to the browsers' push services itself | ADR 0042 |
+| Free | no paid service: the API sends to the browsers' push services itself | ADR-0063 |
 | Payload size | under 4 KB after encryption: text cut to 1000 characters | `PushTextsTests` |
 | Secrets | `WebPush:PrivateKey` only from App Service settings; nothing in the repo | `ConfigurationRulesTests` |
 | Delivery | at least once per device that is reachable; duplicates possible on a retry after a partial failure | R-108 |

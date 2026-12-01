@@ -1,10 +1,10 @@
 # 001 — Gifts section («Подарки»)
 
 - **App type:** React Web (variant `react`)
-- **App / client:** `web/` (one Vite React SPA, [web ADR 0001](../../../../decisions/web/0001-single-vite-app-without-nx.md))
+- **App / client:** `web/` (one Vite React SPA, [ADR-0040](../../../../adr/0040-single-vite-app-without-nx.md))
 - **Project architecture source:** [docs/architecture/web.md](../../../../architecture/web.md),
   [docs/rules/web.md](../../../../rules/web.md), [docs/rules/design.md](../../../../rules/design.md),
-  [docs/decisions/web](../../../../decisions/web/README.md), root [AGENTS.md](../../../../../AGENTS.md)
+  [docs/adr](../../../../adr/README.md), root [AGENTS.md](../../../../../AGENTS.md)
 - **Domain:** gifts (backend module `Gifts`, schema `gifts`, built in parallel)
 - **Status:** draft
 - **Owner:** product owner, web half of the Gifts feature

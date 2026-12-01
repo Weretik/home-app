@@ -5,7 +5,7 @@ using Notes.Domain.Categories;
 namespace Notes.Domain.Notes;
 
 /// <summary>
-/// One statement about one of the two people (ADR 0039): what they like, dislike or what the other one should know,
+/// One statement about one of the two people (ADR-0060): what they like, dislike or what the other one should know,
 /// with an optional description, place or brand and category. Both members read and change every note; who wrote it
 /// and who changed it last come from the signed-in member, never from the request (R-008).
 /// </summary>

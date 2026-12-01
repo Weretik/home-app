@@ -12,8 +12,8 @@ using Notifications.Infrastructure;
 namespace Notifications.Api;
 
 /// <summary>
-/// The Notifications module: the family Telegram bot with its digests, reminders and linked chats (ADR 0033), and the
-/// same digests as Web Push to the family's devices (ADR 0042). The
+/// The Notifications module: the family Telegram bot with its digests, reminders and linked chats (ADR-0036), and the
+/// same digests as Web Push to the family's devices (ADR-0063). The
 /// host calls <see cref="AddNotificationsModule"/> and <see cref="MapNotificationsModule"/>; nothing else of the module
 /// is visible to it.
 /// </summary>

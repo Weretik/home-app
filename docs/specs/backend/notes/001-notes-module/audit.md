@@ -4,7 +4,7 @@
 - **Scope:** the new module `src/Modules/Notes` (five projects, `Initial` migration, eight endpoints); `ICurrentMember`,
   `SignedInMember`, `HouseholdPerson` in `Identity.Contracts` and `CurrentMember` in `Identity.Api`; the host
   registration (`Program.cs`, `MediatorSetup`, `Host.Api.csproj`); `api.yml` (bundle, smoke reads); the new unit,
-  architecture and integration tests; the docs this change touched (module page, ADRs 0039 and 0040, C4, rules, deploy
+  architecture and integration tests; the docs this change touched (module page, ADR-0060 and ADR-0061, C4, rules, deploy
   guide, README, AGENTS.md).
 - **Stage:** final audit after implementation (skill `backend-code-audit`, obsidian `Architecture/Checklists`).
 - **Date:** 2026-11-27
@@ -20,7 +20,7 @@ categories, a family. The file had no line for Notes; one was added (AF-004). No
 ## Boundaries and layers
 
 - [x] `Notes.Application` references its Domain, its Contracts, `BuildingBlocks.Application` and only
-  `Identity.Contracts` from another module (ADR 0040). No other module references Notes. `ModuleBoundaryTests`,
+  `Identity.Contracts` from another module (ADR-0061). No other module references Notes. `ModuleBoundaryTests`,
   `LayerDependencyTests` pass; the new `ModuleBoundaryTests.Only_TheIdentityModule_ReadsClaims` keeps
   `System.Security.Claims` and `.User` out of every module but Identity.
 - [x] `HouseholdPerson` is mapped to the module's own enum in `Features/Notes/NoteAuthors` (Application); Domain knows
@@ -46,7 +46,7 @@ categories, a family. The file had no line for Notes; one was added (AF-004). No
 | --- | --- |
 | Every endpoint has a unique camelCase `WithName`, a `WithSummary`, `Produces<T>` for each body, `ProducesProblem` for 401, 404, 409, 429 and `ProducesValidationProblem` | `Notes.Api/Endpoints/*`; `EndpointRulesTests`, `OpenApiDocumentTests` |
 | Writes use `PublicWrite` and list `429` | `NotesCategoriesApiTests.Every_Write_OfTheModule_IsRateLimited`, `OpenApiDocumentTests.Every_Write_IsRateLimited_AndLists429` |
-| `createNoteCategory` without `Idempotency-Key` is listed with a reason | `OpenApiDocumentTests` allow-list (ADR 0039) |
+| `createNoteCategory` without `Idempotency-Key` is listed with a reason | `OpenApiDocumentTests` allow-list (ADR-0060) |
 | The author is not a request field | `NoteRequest` has no `createdBy`; `NotesItemsApiTests.The_Author_ComesFromTheSession_NotFromTheRequest` |
 | Schema names do not merge with another module's | fixed in AF-001: `NotePerson`; `ContractSchemaNameTests` now covers enums |
 | Error texts in Ukrainian | `NoteErrors`, `CategoryErrors`, `IdempotentCreates.KeyReused`, the validators' `If-Match` messages; FluentValidation runs with culture `uk` (`MediatorSetup`); `NotesItemsApiTests.Bad_Input_IsRefused_WithUkrainianProblems` |
@@ -55,7 +55,7 @@ categories, a family. The file had no line for Notes; one was added (AF-004). No
 
 | Write | Commits | Repeat or race |
 | --- | --- | --- |
-| `createNote` | one `SaveChanges` (note + `create_requests` row) | `Idempotency-Key` with a fingerprint under the primary key on `key`: a repeat returns the first id, other data with the same key `409`, a racing copy's unique violation answers like a repeat (ADR 0007). Tested. |
+| `createNote` | one `SaveChanges` (note + `create_requests` row) | `Idempotency-Key` with a fingerprint under the primary key on `key`: a repeat returns the first id, other data with the same key `409`, a racing copy's unique violation answers like a repeat (ADR-0007). Tested. |
 | `updateNote` | one `SaveChanges`, guarded by `xmin` | a stale `If-Match` answers `409` before the save, a concurrent save `409` from `DbUpdateConcurrencyException`. Tested. |
 | `deleteNote` | one conditional `DELETE … WHERE id AND xmin` | a stale version deletes nothing and answers `409`; a repeat answers `404`. Tested. |
 | `createNoteCategory` | one `SaveChanges` | no key on purpose: a repeat hits the unique `lower(name)` index and answers `409`; the race is caught as `UniqueConstraintViolationException`. Tested. |
@@ -73,14 +73,14 @@ No side effect leaves the transaction, so no outbox. Reads are `AsNoTracking` pr
 | AF-002 | Low | Expenses, Shopping and Todos still share the schema `Person` (identical members `Vitaliy`, `Maria`). | `Expenses.Domain/Parties/Person.cs`, `Shopping.Domain/Items/Person.cs`, `Todos.Domain/Parties/Person.cs` | accepted: outside this feature; renaming changes three modules' contract and the web client. The new test allows exactly these three modules and fails if their members ever differ or a fourth module joins. |
 | AF-003 | Low | A category deleted between the "category exists" check and the save of `createNote` / `updateNote` makes the foreign key fail; `ModuleDbContext` maps only unique violations, so the answer is `500`, not `404`. | `CreateNoteHandler`, `UpdateNoteHandler`, `BuildingBlocks.Infrastructure/Persistence/ModuleDbContext.cs` | accepted: a window of milliseconds between the family members; a retry answers `404`; Todos has the same shape. A fix belongs to BuildingBlocks (map foreign-key violations), not to this module. |
 | AF-004 | Low | `quality-targets.md` had no line on the Notes load and volume. | `architecture/quality-targets.md` | fixed: a Notes note (volumes, one query each, measure before an index or paging). |
-| AF-005 | Low | The design and ADR 0039 said the search is `ILIKE`; the code runs `LIKE` on lower-cased columns with lower-cased patterns (same result). | `ListNotesHandler`, `SearchPattern` | fixed: design and ADR 0039 now describe the code. |
-| AF-006 | Low | Personal data: preferences and facts about two named people, kept without a retention period. | `notes.notes` | accepted: the purpose of the module (ADR 0039); visible only to the members (closed by default, `NotesAccessApiTests`); a note is deleted for good on request. |
+| AF-005 | Low | The design and ADR-0060 said the search is `ILIKE`; the code runs `LIKE` on lower-cased columns with lower-cased patterns (same result). | `ListNotesHandler`, `SearchPattern` | fixed: design and ADR-0060 now describe the code. |
+| AF-006 | Low | Personal data: preferences and facts about two named people, kept without a retention period. | `notes.notes` | accepted: the purpose of the module (ADR-0060); visible only to the members (closed by default, `NotesAccessApiTests`); a note is deleted for good on request. |
 | AF-007 | Low | No action journal beyond `created_by`, `updated_by`, `updated_at_utc`; a deleted note leaves no trace. | `Note` | accepted: a family editing shared notes; who wrote and who changed last is what the list shows (R-008). |
 
 ## Architecture records
 
-- [x] ADR 0039 (module and model) and ADR 0040 (current member through `Identity.Contracts`) accepted, with sources;
-  no accepted ADR contradicts the code (ADR 0039's search wording fixed, AF-005).
+- [x] ADR-0060 (module and model) and ADR-0061 (current member through `Identity.Contracts`) accepted, with sources;
+  no accepted ADR contradicts the code (ADR-0060's search wording fixed, AF-005).
 - [x] C4: the Notes module in the component diagram with its `Contracts` arrow to Identity.
 - [x] Module page `modules/notes.md`, `modules/identity.md` (`ICurrentMember`), architecture README, rules (search
   exception, schema names), deploy guide (bundle, smoke reads), API README, AGENTS.md, README.

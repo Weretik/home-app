@@ -14,7 +14,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Identity.Api;
 
 /// <summary>
-/// The Identity module: Google sign-in for the family, sessions, and who may call the API (ADR 0037). Every endpoint
+/// The Identity module: Google sign-in for the family, sessions, and who may call the API (ADR-0057). Every endpoint
 /// of every module needs a member (or, for reads, the deploy check key) unless it says <c>AllowAnonymous</c> in its own
 /// file. The host calls <see cref="AddIdentityModule"/> and <see cref="MapIdentityModule"/>.
 /// </summary>
@@ -25,7 +25,7 @@ public static class IdentityModule
         services.AddIdentityApplication();
         services.AddIdentityInfrastructure(configuration);
 
-        // Who sends the request, for the modules that record the author (ADR 0040).
+        // Who sends the request, for the modules that record the author (ADR-0061).
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentMember, CurrentMember>();
 

@@ -9,7 +9,7 @@
   (gift ↔ to-do integration events, `giver`, `buyBy`, task `sourceKind` / `sourceId`) and
   [notifications 001](../../../backend/notifications/001-telegram-bot/README.md) (the reminder)
 - **Related:** [001 — Gifts section](../001-gifts-section/README.md), [todos 001](../../todos/001-todos-section/README.md),
-  [notifications 001](../../notifications/001-telegram-page/README.md), [ADR 0013](../../../../decisions/web/0013-deep-link-opens-a-record.md)
+  [notifications 001](../../notifications/001-telegram-page/README.md), [ADR-0052](../../../../adr/0052-deep-link-opens-a-record.md)
 
 The owner: «ставить дату в подарках, к какой дате купить подарок, для кого и кто кому дарит; он попадает в список дел
 этого человека, напоминание за 2 недели со ссылкой на подарки; когда ставишь выполнено — подарок переносится в
@@ -29,7 +29,7 @@ shows them, and links the two sections both ways.
 | FR-002 | Checks: «Купить до» must be a year in 2000–2100 (as the occasion date). A date without a giver or a giver without a date is allowed, but the hint says the to-do appears only when both are set. When the gift has an occasion date and «Купить до» is empty, choosing a giver pre-fills nothing (no hidden magic); the user picks the date.                                                                         |
 | FR-003 | `toGiftRequest` sends `giver` (`Maria`/`Vitaliy`/`Together` or `null`) and `buyBy` (`YYYY-MM-DD` or `null`); `fromGift` reads them back.                                                                                                                                                                                                                                                                             |
 | FR-004 | A wanted gift with `buyBy` shows a line under its name in the table and the phone list: «🛒 купить до 12.12 · дарит учасник Б» (giver part only when set); red when the date has passed. Archived gifts do not show it.                                                                                                                                                                                              |
-| FR-005 | Deep link `/gifts?gift=<id>` (from Telegram and from a to-do) opens that gift's edit dialog once the list is loaded and removes the `gift` param (replace). If the gift is not in «Список», the page goes to `/gifts/archive?gift=<id>` and opens it there; not found there either → the param is dropped and a snackbar says «Подарок не найден» ([ADR 0013](../../../../decisions/web/0013-deep-link-opens-a-record.md)). |
+| FR-005 | Deep link `/gifts?gift=<id>` (from Telegram and from a to-do) opens that gift's edit dialog once the list is loaded and removes the `gift` param (replace). If the gift is not in «Список», the page goes to `/gifts/archive?gift=<id>` and opens it there; not found there either → the param is dropped and a snackbar says «Подарок не найден» ([ADR-0052](../../../../adr/0052-deep-link-opens-a-record.md)). |
 | FR-006 | Todos: a task whose `sourceKind` is `gift` shows «🎁» in its meta line (label «Задача из подарков») and, in the task dialog, a link «🎁 Открыть подарок» to `/gifts?gift=<sourceId>` (an in-app link).                                                                                                                                                                                                               |
 
 ## Design

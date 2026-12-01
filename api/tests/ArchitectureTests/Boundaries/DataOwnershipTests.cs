@@ -31,7 +31,7 @@ public sealed class DataOwnershipTests
 
     /// <summary>
     /// The module's own types, plus the shared outbox table that a publishing module maps into its own schema
-    /// (ADR 0035).
+    /// (ADR-0038).
     /// </summary>
     private static bool IsOwnType(string module, Type type) =>
         type.Namespace!.StartsWith($"{module}.", StringComparison.Ordinal)

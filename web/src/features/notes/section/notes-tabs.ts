@@ -22,7 +22,7 @@ const byName: Record<NotePerson, NoteTab> = {
 const all: TabOption = { value: 'all', label: 'Усі' };
 
 /**
- * The tabs (FR-001, web ADR 0017): «Про мене», «Про Машу» (the partner by name), «Усі»; a member without a person
+ * The tabs (FR-001, ADR-0070): «Про мене», «Про Машу» (the partner by name), «Усі»; a member without a person
  * sees «Віталій», «Маша», «Усі».
  */
 export function tabOptions(person: NotePerson | undefined): TabOption[] {

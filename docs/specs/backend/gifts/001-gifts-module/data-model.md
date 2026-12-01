@@ -3,7 +3,7 @@
 ## Context
 
 All data belongs to the `Gifts` module and lives in the PostgreSQL schema `gifts`. Table and column names are fixed by
-the product brief because the one-time import SQL inserts into them ([ADR 0026](../../../../decisions/backend/0026-gifts-import-as-sql-script.md)).
+the product brief because the one-time import SQL inserts into them ([ADR-0029](../../../../adr/0029-gifts-import-as-sql-script.md)).
 
 ## Model
 
@@ -43,7 +43,7 @@ gifts.details                      Detail (root), version = xmin
 ├── value varchar(200) not null
 └── sort_order int                 ix_details_recipient_sort_order (recipient, sort_order)
 
-gifts.create_requests              idempotency of creates (ADR 0007)
+gifts.create_requests              idempotency of creates (ADR-0007)
 ├── key varchar(100) pk
 ├── kind varchar(20)               gift | category | detail
 ├── fingerprint varchar(64)        hex SHA-256 of the request data
@@ -59,7 +59,7 @@ gifts.create_requests              idempotency of creates (ADR 0007)
 | GiftVariant | `uuid` v7 | domain on create and on every update (A-1) | yes, in the list, informational | the import needs a key per row; the client never addresses a variant by id |
 | Category | `uuid`; fixed for the seed, v7 for new ones | migration seed / domain | yes | the import references seeded ids |
 | Detail | `uuid` v7 | domain; fixed by the import | yes, in routes | as Gift |
-| Create request | the client's `Idempotency-Key` (≤ 100) | client | no | ADR 0007 |
+| Create request | the client's `Idempotency-Key` (≤ 100) | client | no | ADR-0007 |
 
 ## Invariants and integrity
 

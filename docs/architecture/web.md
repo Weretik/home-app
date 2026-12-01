@@ -21,16 +21,16 @@ src/
   app/
     root/         routes and providers (theme, React Query with its IndexedDB cache)
     pwa/          the update prompt (use-app-update.ts, UpdatePrompt), the top bar's offline chip (OfflineStatus) and the
-                  offline sync of every main page's data (OfflineSync, offline-data.ts) (web ADR 0022)
-    service-worker/ the service worker (own tsconfig) and its pure push rules (push-notification.ts) (web ADR 0021)
-    theme/        palette, theme, phone and touch overrides (web ADR 0020), light/dark/system switch
+                  offline sync of every main page's data (OfflineSync, offline-data.ts) (ADR-0075)
+    service-worker/ the service worker (own tsconfig) and its pure push rules (push-notification.ts) (ADR-0074)
+    theme/        palette, theme, phone and touch overrides (ADR-0073), light/dark/system switch
                   (docs/design.md)
     shell/        frame/ the layout and header; navigation/ side menu, bottom bar with the «Ще» sheet, the list of
                   sections
   api-client/     generated/ types (never edited), client/ createApiClient, apiCall, ApiError, NetworkError, newIdempotencyKey
   platform/
     client/       the API client instance (VITE_API_URL) with the session middleware, the signed-in member and person
-                  (member-api.ts, web ADR 0016), the query client with each backend module's query key prefix
+                  (member-api.ts, ADR-0069), the query client with each backend module's query key prefix
                   (query-client.ts), the offline mark after a request without an answer (connectivity.ts), the interface locale
                   `uk-UA` (locale.ts)
     session/      the session token store (session.ts) and the middleware that adds the bearer token and ends the
@@ -38,7 +38,7 @@ src/
     offline/      cache/ the IndexedDB cache (query-persistence.ts) and when it is synced (offline-sync.ts); queue/
                   queued writes (queued-request.ts, queued-write-api.ts, use-queued-write.ts); status/ the network
                   state (network-status.ts, use-network-status.ts) and the «no data kept yet» notice (OfflineNotice)
-                  (web ADR 0022)
+                  (ADR-0075)
   features/
     home/         Главная: the section summaries and their switcher
     status/       API and database status page
@@ -81,12 +81,12 @@ folders, the file rules and the import boundaries in CI ([rules and their checks
 | `/notifications`     | Телеграм: the bot, linked chats with «Тест» / «Отвязать», the schedule, the last deliveries                           | `notifications/page`     |
 
 Unknown paths redirect to `/`. Routes are declared in `src/app/root/App.tsx`. A link to one gift is
-`/gifts?gift=<id>` ([ADR 0013](../decisions/web/0013-deep-link-opens-a-record.md)): the tab that holds it opens its dialog.
+`/gifts?gift=<id>` ([ADR-0052](../adr/0052-deep-link-opens-a-record.md)): the tab that holds it opens its dialog.
 
 ## Home (`src/features/home`)
 
 The home page shows one section's summary at a time, picked with a switcher
-([ADR 0008](../decisions/web/0008-home-page-as-a-registry-of-section-summaries.md)).
+([ADR-0047](../adr/0047-home-page-as-a-registry-of-section-summaries.md)).
 
 ```
 home/
@@ -131,7 +131,7 @@ home/
   «Прогноз» (expected expenses, planned, the expected result, what stays of the monthly limit, «Открыть план»); who
   spent what; the top five categories. Its query key is `['expenses', 'summary', month]`, under the Expenses prefix
   (`moduleKeys.expenses` in `src/platform/client/query-client.ts`), so every write on the Бюджет pages refreshes it
-  ([ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md)). «Открыть расходы» opens the same month. A month
+  ([ADR-0048](../adr/0048-writes-refresh-their-backend-module.md)). «Открыть расходы» opens the same month. A month
   with no entries and no plans shows the empty state.
 - The summary keeps its own labels and formatters: features never import each other. Rules both features show keep
   one definition per side with the same test cases: the savings goal percent is rounded down on both «Копилка» cards
@@ -147,7 +147,7 @@ home/
 ## Expenses (`src/features/expenses`)
 
 The «Бюджет» section (named «Расходы» before; the URLs stay `/expenses`): pages of the old expenses Google Sheet, as
-tabs of one section ([ADR 0006](../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)).
+tabs of one section ([ADR-0045](../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)).
 
 ```
 expenses/
@@ -198,13 +198,13 @@ expenses/
 - Lists load 50 rows a page with `useInfiniteQuery` and «Показать ещё». The Расходы and Доходы pages show no month
   total; an overall summary will be a page of its own.
 - Expenses, incomes and savings movements are added, changed and deleted in dialogs
-  ([ADR 0007](../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md)): a create sends an
+  ([ADR-0046](../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md)): a create sends an
   `Idempotency-Key` (one per opened form, kept while the same data is retried), an edit sends the row's `version` in
   `If-Match`, and a delete asks first. A success invalidates every query of the Expenses module
   (`moduleKeys.expenses`, `['expenses']`): the lists, the budget, the plans and the home summary
-  ([ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md)); a 404 or `expenses.changed_meanwhile` reloads them
+  ([ADR-0048](../adr/0048-writes-refresh-their-backend-module.md)); a 404 or `expenses.changed_meanwhile` reloads them
   too. Only the queries on screen refetch; the rest refetch when they are shown again.
-- Adding an expense also works offline ([SDD 007](../specs/web/expenses/007-offline-expense-add/README.md), web ADR 0022):
+- Adding an expense also works offline ([SDD 007](../specs/web/expenses/007-offline-expense-add/README.md), ADR-0075):
   the add is a queued write (`useSaveExpense(false)` → `useQueuedWrite(addExpenseRequest)`) with the form's
   `Idempotency-Key`. Offline the dialog closes at once, a snackbar says «Витрата додасться, коли з’явиться мережа», and
   the expense is listed under «Очікують мережі» above the list (`usePendingExpenses`: the paused queued writes to
@@ -215,7 +215,7 @@ expenses/
   are added (`Idempotency-Key`), changed (`If-Match`) and deleted in dialogs like entries. Like every write, a budget
   write invalidates the module's queries, so the home summary's limits and goal follow. The settings are changed
   through `useChange` (a write with no create or delete), bound to the budget's version.
-- A limit amount applies from a month ([ADR 0018](../decisions/web/0018-limit-change-applies-from-a-month.md),
+- A limit amount applies from a month ([ADR-0071](../adr/0071-limit-change-applies-from-a-month.md),
   [SDD 006](../specs/web/expenses/006-limit-amounts-by-month/README.md)): changing a spending limit, and the settings form,
   show a native month field «Діє з» («Ліміт діє з» on the settings card) that starts at the current month in
   Europe/Kyiv (`kyivMonthText` in `data/month.ts`) and is sent as that month's first day (`amountFrom`,
@@ -240,8 +240,8 @@ expenses/
 ## Shopping (`src/features/shopping`)
 
 The shared shopping list of the old «🛒 Список покупок» sheet and its bot, as tabs Список and История plus the
-«Настройки» gear ([ADR 0006](../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)); live for a family
-([ADR 0012](../decisions/web/0012-live-shared-list-with-optimistic-ticks-and-polling.md)). Specifications:
+«Настройки» gear ([ADR-0045](../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)); live for a family
+([ADR-0051](../adr/0051-live-shared-list-with-optimistic-ticks-and-polling.md)). Specifications:
 [docs/specs/shopping/001-shopping-list](../specs/web/shopping/001-shopping-list/README.md),
 [002-name-suggestions](../specs/web/shopping/002-name-suggestions/README.md),
 [003-history-by-month](../specs/web/shopping/003-history-by-month/README.md).
@@ -252,7 +252,7 @@ shopping/
                         item-writes-api.ts (add with Idempotency-Key, edit / delete with If-Match, clear cart, undo,
                         the shared write hook),
                         status-api.ts (the optimistic tick), item-status.ts, write-failure-api.ts (Ukrainian text), labels;
-                        the tick, add and clear cart are queued writes (web ADR 0022)
+                        the tick, add and clear cart are queued writes (ADR-0075)
   section/              ShoppingSection (title with counts, «Я», tabs, gear, <Outlet />), the page list, use-me.ts
   quick-add/
     entry/              the sticky card: field, «Срочно», department preview, ⭐ chips, the undo snackbar, use-quick-add
@@ -269,14 +269,14 @@ shopping/
 ```
 
 - Query keys start with the Shopping prefix (`moduleKeys.shopping`, `['shopping']`); every write invalidates that
-  prefix (list, frequent, history, departments, the home summary), as [ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md) asks.
+  prefix (list, frequent, history, departments, the home summary), as [ADR-0048](../adr/0048-writes-refresh-their-backend-module.md) asks.
 - Needed items are grouped by department in its sort order, urgent first, then oldest added; the cart is newest
   bought first. Moving an item to another department in the dialog teaches the dictionary on the server.
-- «Я» (учасник Б / учасник А) starts on the signed-in person, a tap switches it for the tab (web ADR 0016); it is the author of adds and ticks.
+- «Я» (учасник Б / учасник А) starts on the signed-in person, a tap switches it for the tab (ADR-0069); it is the author of adds and ticks.
 - The quick add suggests names from everything ever added (`GET /api/shopping/items/suggestions`, key
   `['shopping', 'suggestions', query]`) for the text after the last `,` `;` or new line, 200 ms after typing pauses;
   a choice replaces only that segment and adds nothing, Enter without a highlighted option adds the text.
-- Offline (web ADR 0022) the tick, the add (quick add, ⭐, «Повернути до списку») and «Прибрати куплене» wait in the
+- Offline (ADR-0075) the tick, the add (quick add, ⭐, «Повернути до списку») and «Прибрати куплене» wait in the
   queue and are sent in order when the network is back; the list keeps the optimistic change meanwhile and polling
   pauses (the tick's key `['queued-write', 'shopping', 'status']`). A queued add clears the field at once and says
   «Додасться, коли з’явиться мережа»; «Прибрати куплене» empties the cart at once and brings it back if refused.
@@ -285,7 +285,7 @@ shopping/
 
 ## Gifts (`src/features/gifts`)
 
-The old «🎁 Список подарков» sheet as a section with tabs ([ADR 0006](../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)):
+The old «🎁 Список подарков» sheet as a section with tabs ([ADR-0045](../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)):
 «Список», «Подаренные», and «Настройки» behind the gear. Specification:
 [specs/gifts/001-gifts-section](../specs/web/gifts/001-gifts-section/README.md).
 
@@ -310,7 +310,7 @@ gifts/
                      purchase.ts (the «🛒 купить до 12.12 · дарит Виталий» line, Kyiv today);
                      recipient-tones.ts (the person → theme colour mapping) and RecipientAvatar
   url-state/         ?recipient=&category=&priority= (unknown values ignored), filtering and grouping (with the price sum) in memory;
-                     ?gift=<id> deep link (gift-link.ts, use-gift-link.ts, ADR 0013)
+                     ?gift=<id> deep link (gift-link.ts, use-gift-link.ts, ADR-0052)
   section/           GiftsSection (title, tabs, gear, <Outlet />), the list of pages
   editing/           EditDialog, DeleteDialog, RowActions («⋮» with extra items), useEditForm, useEditorState, field checks
   gift-rows/         what a table row and a list row share: GiftName (link, notes), GiftActions (status, «⋮»),
@@ -334,11 +334,11 @@ gifts/
   (a coloured header with the count and the sum); with one, the rows are flat and the filter says who.
 - Each person has one theme colour (`display/recipient-tones.ts`, docs/design.md «Person colours»); the home summary
   keeps its own copy of the mapping, because features never import each other.
-- Writes follow [ADR 0007](../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md): creates send an
+- Writes follow [ADR-0046](../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md): creates send an
   `Idempotency-Key`, gift, status and «нюанс» edits send the `version` in `If-Match` (categories have none), a 409
   `gifts.changed_meanwhile`, a 412 or a 404 reload the list. Every Gifts write (gift, status, category, «нюанс»)
   invalidates the whole Gifts prefix (`moduleKeys.gifts`, `['gifts']`): both tabs, the settings and the home summary
-  ([ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md)).
+  ([ADR-0048](../adr/0048-writes-refresh-their-backend-module.md)).
 - «Подарено» sends `{ status: 'Gifted', giftedOn: null }` (the server takes today in Kyiv); «Не актуально» and
   «Вернуть в список» send `Dropped` and `Wanted`. The edit dialog never changes the status.
 - The editing frame is a copy of the Expenses one adapted to the `gifts.*` codes, because features never import each
@@ -359,7 +359,7 @@ gifts/
 
 ## Todos (`src/features/todos`)
 
-The family's to-do list «Дела» ([ADR 0011](../decisions/web/0011-todos-grouped-list-quick-add-optimistic-done.md),
+The family's to-do list «Дела» ([ADR-0050](../adr/0050-todos-grouped-list-quick-add-optimistic-done.md),
 [SDD](../specs/web/todos/001-todos-section/README.md)).
 
 ```
@@ -395,7 +395,7 @@ todos/
 - The done tick and «Вернуть» are optimistic: the row leaves its list at once and comes back with the reason if the
   write fails. «Отменить» waits for the tick to be saved, reads the task again (the tick changed its version) and
   restores its previous status.
-- Offline (web ADR 0022) the done tick, «Вернуть» and the quick add are queued writes: the row stays gone, the quick
+- Offline (ADR-0075) the done tick, «Вернуть» and the quick add are queued writes: the row stays gone, the quick
   add clears its field and says «Додасться, коли з’явиться мережа». A move refused as stale (`409`) reads the task
   (`GET /api/todos/tasks/{id}`) and is sent once more with its new version: the last write wins.
 - The task dialog edits title, «Кому», «Поставил(а)», status, priority, due date («Сегодня», «Завтра», «На выходных»,
@@ -405,9 +405,9 @@ todos/
 ## Notes (`src/features/notes`)
 
 «Про нас»: what the family members like, dislike and should know about each other
-([ADR 0017](../decisions/web/0017-notes-section-person-tabs-me-first.md), [SDD](../specs/web/notes/001-notes-section/README.md)). It
+([ADR-0070](../adr/0070-notes-section-person-tabs-me-first.md), [SDD](../specs/web/notes/001-notes-section/README.md)). It
 is in the side menu under the main five (`moreSections` in `app/shell/navigation/sections.ts`) and, on a phone, in the
-bottom bar's «Ще» sheet ([ADR 0019](../decisions/web/0019-phone-more-sheet-in-the-bottom-bar.md)) and on the home page.
+bottom bar's «Ще» sheet ([ADR-0072](../adr/0072-phone-more-sheet-in-the-bottom-bar.md)) and on the home page.
 
 ```
 notes/
@@ -451,9 +451,9 @@ notifications/
   data/   notifications-api.ts (GET /api/notifications/status under ['notifications']), notification-writes-api.ts
           (unlink invalidates the prefix; the test is sent at once, no key), labels.ts (audiences, delivery titles,
           Kyiv time)
-  page/   NotificationsPage, InfoCard, BotCard (not configured / @username and «Открыть бота» / Telegram unreachable,
+  page/   NotificationsPage, InfoCard, BotCard (not configured / @username and «Відкрити бота» / Telegram unreachable,
           the link steps), ScheduleCard, DeliveriesCard
-  chats/  ChatsCard (Виталий, Маша, Семейная группа; «Тест», «Отвязать» with UnlinkDialog and a snackbar), ChatRow
+  chats/  ChatsCard (member A, member B, the family group; «Тест», «Відв’язати» with UnlinkDialog and a snackbar), ChatRow
 ```
 
 Chats are linked in Telegram (`/start`, «Я учасник Б / Я учасник А», the bot added to the group); the page never asks for a
@@ -462,7 +462,7 @@ chat id. Todos marks a task made from a gift with 🎁 and links it back with `t
 
 ## Sign-in (`src/features/identity`)
 
-Only the family members use the site ([ADR 0015](../decisions/web/0015-sign-in-gate-with-google-button-and-bearer-token.md),
+Only the family members use the site ([ADR-0068](../adr/0068-sign-in-gate-with-google-button-and-bearer-token.md),
 [SDD](../specs/web/identity/001-sign-in/README.md)).
 
 ```
@@ -474,7 +474,7 @@ identity/
             retry)
   member/   MemberMenu (avatar button, name, e-mail, «Профіль», «Вийти»), MemberAvatar (Google picture or the first letter)
   profile/  ProfilePage (`/profile`: member, «У домі», Telegram), SignOutButtons («Вийти», «Вийти на всіх пристроях» with a
-            confirmation, api ADR 0046), TelegramRow, profile-api.ts (the person's chat
+            confirmation, ADR-0076), TelegramRow, profile-api.ts (the person's chat
             from getNotificationsStatus)
 ```
 
@@ -487,7 +487,7 @@ identity/
 - Any change of the session (sign-in, «Вийти», expiry, another tab) clears the whole React Query cache, so no data of
   one session shows in the next. «Вийти» calls `POST /api/identity/sign-out` best effort and signs the device out
   even when it fails.
-- Pages start on the signed-in person (web ADR 0016): `useSignedInPerson()` from `src/platform/client/member-api.ts` is
+- Pages start on the signed-in person (ADR-0069): `useSignedInPerson()` from `src/platform/client/member-api.ts` is
   the default of Покупки «Я» (a tap overrides it for the tab), Справи `?who=` and Подарунки `?recipient=` (the URL
   wins; «Усі» writes `all`).
 - The Google client id is the public build variable `VITE_GOOGLE_CLIENT_ID`; without it the screen says «Вхід ще не
@@ -506,9 +506,9 @@ identity/
 
 - Server state lives in React Query. Every read of a backend module starts its query key with the module's prefix
   (`src/platform/client/query-client.ts`), and every write invalidates that whole prefix, so a page or summary of another
-  feature that shows the same module's data refreshes too ([ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md)).
+  feature that shows the same module's data refreshes too ([ADR-0048](../adr/0048-writes-refresh-their-backend-module.md)).
   Failures with a 4xx status are not retried.
-- Offline (web ADR 0022): the cache of every read that has data is kept in IndexedDB (`home-cache`) for 7 days and restored at
+- Offline (ADR-0075): the cache of every read that has data is kept in IndexedDB (`home-cache`) for 7 days and restored at
   start, versioned by the hash of the API contract and removed on every session change. Writes fail at once offline
   (`networkMode: 'always'`), except the queued writes (`src/platform/offline`): a serialisable request under the key
   `['queued-write', …]` that pauses offline, is kept across a restart and is sent when the network is back; `404`
@@ -520,10 +520,10 @@ identity/
   data shows `OfflineNotice` instead of loading forever. An answer whose message is not Ukrainian (a framework default)
   gets a Ukrainian text by status in `ApiError`. The top bar shows «Офлайн»,
   «Очікує: N» and «Не вдалося зберегти: …».
-- The service worker (web ADR 0021, `vite-plugin-pwa`, `injectManifest`) precaches the built shell and answers
+- The service worker (ADR-0074, `vite-plugin-pwa`, `injectManifest`) precaches the built shell and answers
   navigations with `index.html`; it never caches the API. A new deploy waits for «Оновити» in the snackbar «Доступна
   нова версія». It shows the API's push messages and opens their page on a tap.
 - `index.html` has `noindex` and `robots.txt` disallows everything.
 - `public/staticwebapp.config.json` sends unknown paths to `index.html` on Azure Static Web Apps and serves
   `/service-worker.js`, `/index.html` and `/site.webmanifest` with `no-cache`; other static hosts ignore it.
-- UI text is Ukrainian (ADR 0014, one locale in `src/platform/client/locale.ts`); screens are designed for a phone first. Look, theme and layout: [design rules](../rules/design.md).
+- UI text is Ukrainian (ADR-0067, one locale in `src/platform/client/locale.ts`); screens are designed for a phone first. Look, theme and layout: [design rules](../rules/design.md).

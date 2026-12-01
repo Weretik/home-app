@@ -5,7 +5,7 @@
 - **Depends on:** TS-002, EN-001
 - **Exact paths:** `src/Modules/Expenses/Expenses.Application/Features/Budget/Commands/UpdateBudgetSettings/`, `.../Queries/GetBudget/`; `src/Modules/Expenses/Expenses.Api/Endpoints/Budget/Overview/BudgetSettingsRequest.cs`; `tests/UnitTests/Expenses/Input/BudgetInputValidatorTests.cs` (relative to `api/`)
 - **Test level:** validator unit + integration
-- **Architecture basis:** [ADR 0017](../../../../../../decisions/backend/0017-row-version-via-xmin-for-edits.md)
+- **Architecture basis:** [ADR-0020](../../../../../../adr/0020-row-version-via-xmin-for-edits.md)
 
 ## Work
 

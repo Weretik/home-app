@@ -8,7 +8,7 @@ namespace Notifications.Application.Features.Chats.Commands.SendTestMessage;
 
 /// <summary>
 /// Sends at once, not through the outbox: the person on the site waits for the answer, and nothing is stored
-/// (ADR 0033). Telegram's refusal is reported as 409.
+/// (ADR-0036). Telegram's refusal is reported as 409.
 /// </summary>
 public sealed class SendTestMessageHandler(INotificationsDbContext db, ITelegramBot bot) : ICommandHandler<SendTestMessageCommand, Result>
 {

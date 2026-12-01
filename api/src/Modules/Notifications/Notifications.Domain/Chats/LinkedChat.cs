@@ -5,7 +5,7 @@ namespace Notifications.Domain.Chats;
 /// <summary>
 /// A Telegram chat the bot writes to for one <see cref="Audience"/>. Linked from Telegram (<c>/start</c> and a tap,
 /// or adding the bot to a group) and unlinked on the site; unique indexes keep one chat per audience and one audience
-/// per chat (ADR 0036).
+/// per chat (ADR-0039).
 /// </summary>
 public sealed class LinkedChat : Entity<LinkedChatId>, IAggregateRoot
 {

@@ -4,7 +4,7 @@ using Notifications.Domain.Chats;
 
 namespace Notifications.Infrastructure.Persistence;
 
-/// <summary><c>notifications.linked_chats</c>: one chat per audience and one audience per chat (ADR 0036).</summary>
+/// <summary><c>notifications.linked_chats</c>: one chat per audience and one audience per chat (ADR-0039).</summary>
 internal sealed class LinkedChatConfiguration : IEntityTypeConfiguration<LinkedChat>
 {
     public void Configure(EntityTypeBuilder<LinkedChat> builder)

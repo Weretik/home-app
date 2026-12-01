@@ -5,7 +5,7 @@
 - **Depends on:** TS-004, EN-001
 - **Exact paths:** `src/Modules/Expenses/Expenses.Application/Features/Planned/Commands/CreatePlannedExpense/` (relative to `api/`)
 - **Test level:** integration + validator unit
-- **Architecture basis:** [ADR 0007](../../../../../../decisions/backend/0007-idempotency-key-for-creates.md)
+- **Architecture basis:** [ADR-0007](../../../../../../adr/0007-idempotency-key-for-creates.md)
 
 ## Work
 

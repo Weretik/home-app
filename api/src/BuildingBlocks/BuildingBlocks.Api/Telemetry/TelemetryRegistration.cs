@@ -7,7 +7,7 @@ namespace BuildingBlocks.Api.Telemetry;
 
 /// <summary>
 /// Requests, dependencies (database, Telegram, Google, push services), exceptions and logs go to Application Insights
-/// through OpenTelemetry (ADR 0044). Turned on only where the App Service sets the connection string, so local runs,
+/// through OpenTelemetry (ADR-0065). Turned on only where the App Service sets the connection string, so local runs,
 /// tests and CI send nothing.
 /// </summary>
 public static class TelemetryRegistration

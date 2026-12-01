@@ -5,7 +5,7 @@
 - **Depends on:** TS-003, TS-005, TS-007, EN-001
 - **Exact paths:** `src/Modules/Expenses/Expenses.Application/Features/Summary/Queries/GetMonthSummary/GetMonthSummaryHandler.cs`, `.../Summary/Report/{MonthSummary,LimitUsage,MonthForecast}.cs` (relative to `api/`)
 - **Test level:** integration (summary over seeded data)
-- **Architecture basis:** [ADR 0020](../../../../../../decisions/backend/0020-month-summary-computed-on-read.md), [API rules, Data](../../../../../../rules/backend.md#data)
+- **Architecture basis:** [ADR-0023](../../../../../../adr/0023-month-summary-computed-on-read.md), [API rules, Data](../../../../../../rules/backend.md#data)
 
 ## Work
 

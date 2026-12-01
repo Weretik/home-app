@@ -43,7 +43,7 @@ export type ExpenseDays = Month | { from: string; to: string };
 
 /**
  * The expenses of a month or a period, loaded page by page («Показати ще»). `enabled` false sends nothing (a
- * period the page found invalid). Also loaded ahead for offline use (web ADR 0022).
+ * period the page found invalid). Also loaded ahead for offline use (ADR-0075).
  */
 export const expensesQuery = (days: ExpenseDays, filter: ExpenseFilter) =>
   infiniteQueryOptions({
@@ -74,7 +74,7 @@ export function useExpenses(
   return useInfiniteQuery({ ...expensesQuery(days, filter), enabled });
 }
 
-/** One month's incomes, loaded page by page; also loaded ahead for offline use (web ADR 0022). */
+/** One month's incomes, loaded page by page; also loaded ahead for offline use (ADR-0075). */
 export const incomesQuery = (month: Month, filter: IncomeFilter) =>
   infiniteQueryOptions({
     queryKey: [...moduleKeys.expenses, 'incomes', month, filter],
@@ -100,7 +100,7 @@ export function useIncomes(month: Month, filter: IncomeFilter) {
   return useInfiniteQuery(incomesQuery(month, filter));
 }
 
-/** The query of `useExpenseCategories`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useExpenseCategories`, also used to load it ahead for offline use (ADR-0075). */
 export const expenseCategoriesQuery = () =>
   queryOptions({
     queryKey: [...moduleKeys.expenses, 'categories'],

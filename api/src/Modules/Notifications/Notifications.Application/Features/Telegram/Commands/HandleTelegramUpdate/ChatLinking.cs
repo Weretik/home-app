@@ -5,7 +5,7 @@ using Notifications.Domain.Chats;
 namespace Notifications.Application.Features.Telegram.Commands.HandleTelegramUpdate;
 
 /// <summary>
-/// Links and unlinks chats from Telegram (ADR 0036): a free slot is taken by the first chat that asks; a slot that
+/// Links and unlinks chats from Telegram (ADR-0039): a free slot is taken by the first chat that asks; a slot that
 /// holds another chat, or a chat that already serves another audience, is refused. The unique indexes decide a race.
 /// </summary>
 public static class ChatLinking

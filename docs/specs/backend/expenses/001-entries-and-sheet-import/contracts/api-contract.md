@@ -3,7 +3,7 @@
 **Status:** implemented
 
 Machine contract: `docs/contracts/openapi.json`, generated from the code
-([ADR 0008](../../../../../decisions/backend/0008-openapi-generated-from-code.md)). All under `/api/expenses`, tag `Expenses`,
+([ADR-0008](../../../../../adr/0008-openapi-generated-from-code.md)). All under `/api/expenses`, tag `Expenses`,
 anonymous; every write has `PublicWrite` and 429.
 
 | operationId | Route | Request | Success | Errors |

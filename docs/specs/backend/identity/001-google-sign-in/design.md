@@ -2,7 +2,7 @@
 
 Follows the module layout of [Notifications](../../../../modules/notifications.md): five projects, an
 `IdentityDbContext` with schema `identity`, use cases as `Commands/`, minimal API endpoints, `Result` errors.
-Decision: [ADR 0037](../../../../decisions/backend/0037-google-sign-in-with-server-sessions.md).
+Decision: [ADR-0057](../../../../adr/0057-google-sign-in-with-server-sessions.md).
 
 ## Flow
 
@@ -107,7 +107,7 @@ All under `/api/identity`, tag `Identity`.
 - `signIn` takes no `Idempotency-Key`: a second sign-in only stores a second session, which harms nothing; the
   exception is named in the OpenAPI test with this SDD.
 - Every other operation of every module now also answers `401` (problem body from the status code pages); it is not
-  listed per operation in the document, because the fallback policy adds it to all of them (ADR 0037).
+  listed per operation in the document, because the fallback policy adds it to all of them (ADR-0057).
 
 ## Anonymous endpoints (R-009)
 
@@ -115,8 +115,8 @@ All under `/api/identity`, tag `Identity`.
 | --- | --- |
 | `GET /health`, `GET /api/system/status` | deploy and uptime checks; no family data |
 | `POST /api/identity/sign-in` | the way in |
-| `POST /internal/outbox/tick`, `POST /internal/notifications/tick` | scheduler key header (ADR 0006, 0034) |
-| `POST /telegram/webhook/…` | Telegram secret header (ADR 0033) |
+| `POST /internal/outbox/tick`, `POST /internal/notifications/tick` | scheduler key header (ADR-0006, ADR-0037) |
+| `POST /telegram/webhook/…` | Telegram secret header (ADR-0036) |
 
 Each is marked `.AllowAnonymous()` in its file; `AuthorizationRulesTests` fails on any other file that does so, and
 `IdentityProtectionApiTests` calls every `GET` of the OpenAPI document without a token and expects `401`.

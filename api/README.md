@@ -8,9 +8,9 @@ hosts the modules; each module owns its own schema, its own use cases and its ow
 - [Architecture](../docs/architecture/backend.md): modules, layers and what may reference what.
 - [C4 diagrams](../docs/architecture/c4.md): the system, its containers and the inside of the API.
 - [Rules](../docs/rules/backend.md): the conventions every change follows, each with the test that checks it ([rule → test table](../docs/rules/backend.md#enforcement)).
-- [Decisions](../docs/decisions/backend/README.md): why it is built this way.
+- [Decisions](../docs/adr/README.md): why it is built this way.
 - [Specifications (SDD)](../docs/specs/backend/README.md): one folder per feature (requirements, design, contract, tasks,
-  traceability, audit), written before the code ([ADR 0004](../docs/decisions/repository/0004-sdd-first-feature-delivery.md)).
+  traceability, audit), written before the code ([ADR-0015](../docs/adr/0015-sdd-first-feature-delivery.md)).
 - [Quality targets](../docs/architecture/quality-targets.md): latency, load, data and recovery numbers every audit starts from.
 - [Audits](../docs/audits/): architecture audits of finished features and what was fixed.
 - [Modules](../docs/modules/expenses.md): one page per module (model, layers, schema, endpoints):
@@ -58,11 +58,11 @@ environments migrations run as a separate step before the deploy (see [Deploy](#
 | `ConnectionStrings:Database` | PostgreSQL connection string; all modules share the database, each in its own schema. Empty: the API runs without a database and `/health` has no `database` check. |
 | `Database:InitializeOnStartup` | Apply migrations and seed data on start. Development only. |
 | `Cors:Origins` | Browser origins allowed to call the API with credentials. |
-| `OutboxTick:Key` | Shared secret for `POST /internal/outbox/tick`; empty disables the endpoint. It reads nothing (ADR 0045). |
-| `DeployCheck:Key` | Key of the read-only deploy checks (`X-Deploy-Check-Key`): a `GET` with it reads as the service `deploy-check`; empty turns it off ([ADR 0045](../docs/decisions/backend/0045-separate-deploy-check-key.md)). |
+| `OutboxTick:Key` | Shared secret for `POST /internal/outbox/tick`; empty disables the endpoint. It reads nothing (ADR-0066). |
+| `DeployCheck:Key` | Key of the read-only deploy checks (`X-Deploy-Check-Key`): a `GET` with it reads as the service `deploy-check`; empty turns it off ([ADR-0066](../docs/adr/0066-separate-deploy-check-key.md)). |
 | `Identity:Google:ClientId`, `Identity:AllowedEmails` | The Google OAuth client id the ID tokens must be issued for, and the family's e-mails; without a client id nobody can sign in ([Identity](../docs/modules/identity.md)). |
 | `Expenses:Import:Key` | Shared secret for the sheet import (`X-Import-Key`); empty (the default) disables it. Set only while importing, normally on a local run ([module page](../docs/modules/expenses.md#the-one-time-import-from-the-sheet)). |
-| `RateLimiting:PublicWrite`, `:SignIn` | `PermitLimit` and `WindowSeconds` per client address for writes (60 a minute) and sign-in (5 a minute) ([ADR 0012](../docs/decisions/backend/0012-rate-limits-on-anonymous-writes.md)). |
+| `RateLimiting:PublicWrite`, `:SignIn` | `PermitLimit` and `WindowSeconds` per client address for writes (60 a minute) and sign-in (5 a minute) ([ADR-0011](../docs/adr/0011-rate-limits-on-anonymous-writes.md)). |
 | `ForwardedHeaders:Enabled`, `:KnownProxies`, `:KnownNetworks` | Read the client address and scheme from a trusted reverse proxy (see [Deploy behind a reverse proxy](#deploy-behind-a-reverse-proxy)). |
 
 Keep real values in user secrets or environment variables (`ConnectionStrings__Database=...`), never in the
@@ -120,7 +120,7 @@ To react to something that happened in another module without waiting for it, pu
 
 To learn who sends the request (to record an author, as Notes does), take `Identity.Contracts.ICurrentMember`; it answers
 the signed-in member and their person in the home, or `null` for the deploy check key. No module but Identity reads claims
-or `HttpContext.User` ([ADR 0040](../docs/decisions/backend/0040-current-member-through-identity-contracts.md)).
+or `HttpContext.User` ([ADR-0061](../docs/adr/0061-current-member-through-identity-contracts.md)).
 
 ## Outbox and the scheduled tick
 
@@ -148,7 +148,7 @@ A create that must not happen twice (for example adding an expense from a flaky 
 `Idempotency-Key` header. The key is stored under a unique index in the same transaction as the row, with a
 fingerprint of the request body (in Expenses, in the table `expenses.create_requests`). A repeat with the same body returns the first result; the same key with a different
 body answers `409 Conflict`; two racing copies end with one row. See
-[ADR 0007](../docs/decisions/backend/0007-idempotency-key-for-creates.md).
+[ADR-0007](../docs/adr/0007-idempotency-key-for-creates.md).
 
 ## Errors
 
@@ -169,7 +169,7 @@ The API runs on Azure App Service (Linux, F1). The workflow, secrets and App Ser
 3. **CORS.** The web app's origin in `Cors__Origins__0`.
 4. **Database.** Migrations run as a separate step before the new version starts: the workflow builds one
    `dotnet ef migrations bundle` per module and runs it with the `DATABASE_CONNECTION_STRING` secret
-   ([ADR 0016](../docs/decisions/backend/0016-migrations-as-bundles-in-deploy.md)). A new module adds its bundle to
+   ([ADR-0019](../docs/adr/0019-migrations-as-bundles-in-deploy.md)). A new module adds its bundle to
    `.github/workflows/api.yml`. Keep `Database:InitializeOnStartup` off and each migration compatible with the
    previous release.
 5. **Secrets.** `ConnectionStrings__Database` and `OutboxTick__Key` come from App Service environment variables,

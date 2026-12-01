@@ -3,7 +3,7 @@ namespace Shopping.Application.Idempotency;
 /// <summary>
 /// A create that has already happened: its <c>Idempotency-Key</c>, a fingerprint of what was sent, and what it
 /// produced (JSON, because one add can create, revive and update several items). Saved in the same transaction as
-/// the rows, under the key as primary key (ADR 0007).
+/// the rows, under the key as primary key (ADR-0007).
 /// </summary>
 public sealed class CreateRequest
 {

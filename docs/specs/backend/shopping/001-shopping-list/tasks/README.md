@@ -23,5 +23,5 @@ IDs: `R-*` and `SC-*` in [requirements](../requirements/behaviour.md); `TS-*` on
 | TS-014 | Settings: get, update | TS-005 | [03-application](03-application.md) |
 | TS-015 | Endpoints, `ShoppingModule`, `VersionHeader`, OpenAPI regenerated | TS-006..TS-014 | [04-api](04-api.md) |
 | TS-016 | Integration tests (`tests/IntegrationTests/Api/Shopping/`), architecture tests cover the module | TS-015, EN-003 | [04-api](04-api.md) |
-| TS-017 | Docs: module page, ADR 0031–0032, decisions index, C4, README, AGENTS.md | TS-015 | [05-verification](05-verification.md) |
+| TS-017 | Docs: module page, ADR-0034–ADR-0035, decisions index, C4, README, AGENTS.md | TS-015 | [05-verification](05-verification.md) |
 | TS-018 | Verification and code audit | all | [05-verification](05-verification.md) |

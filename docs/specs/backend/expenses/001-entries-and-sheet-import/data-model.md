@@ -21,8 +21,8 @@ expenses.create_requests   key (100, primary key), kind (20), fingerprint (64), 
 
 | Object | ID / key | Where created | Public id? | Reason |
 | --- | --- | --- | --- | --- |
-| `Expense`, `Income` | `uuid` v7 | domain `Create` | yes (routes) | module strategy, ADR 0013 |
-| create request | client `Idempotency-Key` | web client | no | ADR 0007 |
+| `Expense`, `Income` | `uuid` v7 | domain `Create` | yes (routes) | module strategy, ADR-0016 |
+| create request | client `Idempotency-Key` | web client | no | ADR-0007 |
 | import key | `sheet:expense:…`, `sheet:income:…` (hash + occurrence) | import handler | no | makes the import repeatable |
 
 ## Invariants and integrity

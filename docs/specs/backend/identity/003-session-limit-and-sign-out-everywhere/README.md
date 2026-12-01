@@ -5,7 +5,7 @@
   [identity 001](../001-google-sign-in/README.md)
 - **Status:** implemented, audited
 - **Owner:** product owner · **Created:** 2026-11-28
-- **Decision:** [ADR 0046](../../../../decisions/backend/0046-session-max-age-and-sign-out-everywhere.md)
+- **Decision:** [ADR-0076](../../../../adr/0076-session-max-age-and-sign-out-everywhere.md)
 - **Frontend SDD:** [docs/specs/web/identity/003-sign-out-everywhere](../../../web/identity/003-sign-out-everywhere/README.md)
 - **Why:** finding F5 of the [2026-11-27 architecture review](../../../../architecture-review/2026-11-27-review-before.md), quality target SEC2.
 

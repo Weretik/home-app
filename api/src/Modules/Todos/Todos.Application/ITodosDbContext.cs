@@ -10,7 +10,7 @@ namespace Todos.Application;
 /// <summary>
 /// The module's unit of work: handlers query the sets and call <see cref="SaveChangesAsync"/> once. Infrastructure
 /// implements it with the EF Core context that lives in the <c>todos</c> schema. <see cref="IOutboxPublisher.Publish"/>
-/// stores <c>TodoTaskCompleted</c> for Gifts in the same save (ADR 0035).
+/// stores <c>TodoTaskCompleted</c> for Gifts in the same save (ADR-0038).
 /// </summary>
 public interface ITodosDbContext : IOutboxPublisher
 {

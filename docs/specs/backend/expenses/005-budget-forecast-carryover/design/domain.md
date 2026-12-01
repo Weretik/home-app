@@ -19,7 +19,7 @@
   no domain event is needed.
 
 The month summary stays a read model in Application (`Features/Summary/Report/`), computed on read
-([ADR 0020](../../../../../decisions/backend/0020-month-summary-computed-on-read.md)); it uses `LimitCarryOver` for every limit
+([ADR-0023](../../../../../adr/0023-month-summary-computed-on-read.md)); it uses `LimitCarryOver` for every limit
 and for the monthly total.
 
 ## Cross-module interaction
@@ -29,7 +29,7 @@ None. Expenses owns all data involved; `Expenses.Contracts` stays empty.
 ## Risks
 
 - **Concurrency.** Family members editing one plan: guarded by the row version (`xmin`, `If-Match`)
-  ([ADR 0017](../../../../../decisions/backend/0017-row-version-via-xmin-for-edits.md)). Recording and editing the same plan at
+  ([ADR-0020](../../../../../adr/0020-row-version-via-xmin-for-edits.md)). Recording and editing the same plan at
   once: the record's delete is version-checked inside the same `SaveChanges`, so one of them gets 409 and the record
   creates no expense.
 - **Repeat of record.** A lost response followed by a retry answers 404 (the plan is gone). The web must treat 404 on
@@ -37,5 +37,5 @@ None. Expenses owns all data involved; `Expenses.Contracts` stays empty.
   existence is the state check (rules: "a state check for transitions").
 - **Historic data.** Changing `LimitsFrom` or a limit amount re-computes all carries (nothing stored), which is the
   sheet's behavior (R-CO-005).
-- **Rule change of ADR 0019.** "Overspending is not carried into the next period" in ADR 0019 and the module page
+- **Rule change of ADR-0022.** "Overspending is not carried into the next period" in ADR-0022 and the module page
   becomes false; a new ADR records the change (TS-015).

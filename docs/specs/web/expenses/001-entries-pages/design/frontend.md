@@ -11,8 +11,8 @@
 | ------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
 | Feature isolation, folder size | `npm run architecture:structure`             | [web rules, Structure](../../../../../rules/web.md#structure)                                                                                           | holds |
 | API access                     | `data/expenses-api.ts`, `data/writes-api.ts` | [web rules, API](../../../../../rules/web.md#api)                                                                                                       | holds |
-| Writes                         | `useIdempotencyKey`, `useSave`, `useRemove`  | [web rules, Writes](../../../../../rules/web.md#writes), [web ADR 0007](../../../../../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md) | holds |
-| Tabs and URL state             | `section/`, `url-state/`                     | [web ADR 0006](../../../../../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)                                                        | holds |
+| Writes                         | `useIdempotencyKey`, `useSave`, `useRemove`  | [web rules, Writes](../../../../../rules/web.md#writes), [ADR-0046](../../../../../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md) | holds |
+| Tabs and URL state             | `section/`, `url-state/`                     | [ADR-0045](../../../../../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)                                                        | holds |
 
 ## File map (implemented, under `web/src/features/expenses/`)
 
@@ -35,7 +35,7 @@
 
 - Keys: `['expenses','list',days,filter]`, `['expenses','incomes',month,filter]`, `['expenses','categories']`
   (`staleTime` 5 min). `useInfiniteQuery`, 50 per page.
-- Invalidation after a write: the kind's key only (GAP-W01); since 2026-11-26 the module prefix `['expenses']` ([web ADR 0009](../../../../../decisions/web/0009-writes-refresh-their-backend-module.md)).
+- Invalidation after a write: the kind's key only (GAP-W01); since 2026-11-26 the module prefix `['expenses']` ([ADR-0048](../../../../../adr/0048-writes-refresh-their-backend-module.md)).
 
 ## Navigation and deep links
 
@@ -53,4 +53,4 @@ client (`ExpensesPage.test.tsx`, `IncomesPage.test.tsx`). No E2E (GAP-W04).
 
 ## Chosen approach and significant tools
 
-No feature-specific packages beyond the app stack ([web ADR 0002](../../../../../decisions/web/0002-react-spa-mui-react-query.md)).
+No feature-specific packages beyond the app stack ([ADR-0041](../../../../../adr/0041-react-spa-mui-react-query.md)).

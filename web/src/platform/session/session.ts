@@ -1,5 +1,5 @@
 /**
- * The session token store (web ADR 0015): the API's session token in localStorage (`home.session`), read
+ * The session token store (ADR-0068): the API's session token in localStorage (`home.session`), read
  * synchronously, so the first render already knows whether to show the app. The API client adds the token to every
  * call; `features/identity` shows the sign-in screen while there is none. Storage access is wrapped: in a private
  * window or with blocked site data the token lives in memory for this tab only.

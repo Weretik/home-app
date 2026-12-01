@@ -5,7 +5,7 @@
 - **Owner:** product owner
 - **Created:** 2026-11-26
 - **Related:** [notifications/001 — Telegram bot](../../notifications/001-telegram-bot/README.md),
-  [ADR 0035](../../../../decisions/backend/0035-integration-events-through-the-outbox.md); frontend
+  [ADR-0038](../../../../adr/0038-integration-events-through-the-outbox.md); frontend
   [docs/specs/web](../../../web/README.md)
 
 The owner: «ставить дату в подарках, к какой дате купить подарок, для кого, и кто кому дарит; он попадает в список дел

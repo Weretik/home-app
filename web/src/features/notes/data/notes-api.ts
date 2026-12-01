@@ -10,7 +10,7 @@ export type NoteKind = NoteItem['kind'];
 
 /**
  * Everything the «Про нас» screens read sits under the module prefix (`moduleKeys.notes`), so one invalidation after
- * a write refreshes them all (web ADR 0009).
+ * a write refreshes them all (ADR-0048).
  */
 export const notesKey = moduleKeys.notes;
 export const noteItemsKey = [...moduleKeys.notes, 'items'] as const;
@@ -24,7 +24,7 @@ export interface NoteQuery {
   search?: string;
 }
 
-/** The query of `useNotes`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useNotes`, also used to load it ahead for offline use (ADR-0075). */
 export const notesQuery = (query: NoteQuery) =>
   queryOptions({
     queryKey: [...noteItemsKey, query],

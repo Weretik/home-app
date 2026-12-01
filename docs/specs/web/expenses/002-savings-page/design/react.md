@@ -13,7 +13,7 @@
 - Dialog forms (MUI) with field messages from the form's own checks first, then the API's field errors; the submit is
   disabled while pending.
 - Below `md` a compact MUI `List`, from `md` a `Table` (`useMediaQuery`).
-- Theme «Синий плащ» with light, dark and system modes ([web ADR 0005](../../../../../decisions/web/0005-blue-coat-theme-and-berry-style-shell.md)).
+- Theme «Синий плащ» with light, dark and system modes ([ADR-0044](../../../../../adr/0044-blue-coat-theme-and-berry-style-shell.md)).
 - States: loading text, empty state with the next action, error with «Повторить».
 
 ## State and API

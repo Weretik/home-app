@@ -3,8 +3,8 @@
 The household's gift wishlist: ideas for учасник А, учасник Б or both («Вместе»), with variants, occasions and priorities,
 an archive of what was given, the gift categories and the personal details («нюансы») such as ring or shoe size. It
 replaces the Google Sheet «🎁 Список подарков». The module was added in
-[ADR 0021](../decisions/backend/0021-gifts-module-model.md); its data comes over once by a hand-run SQL script
-([ADR 0026](../decisions/backend/0026-gifts-import-as-sql-script.md)). Specification and audit:
+[ADR-0024](../adr/0024-gifts-module-model.md); its data comes over once by a hand-run SQL script
+([ADR-0029](../adr/0029-gifts-import-as-sql-script.md)). Specification and audit:
 [specs/gifts/001-gifts-module](../specs/backend/gifts/001-gifts-module/README.md).
 
 Code: [`src/Modules/Gifts`](../../api/src/Modules/Gifts). Schema: `gifts`.
@@ -58,14 +58,14 @@ classDiagram
 | Concept | Meaning | In the old sheet |
 | --- | --- | --- |
 | `Gift` | One gift idea; the aggregate root. | a row |
-| `GiftVariant` | Another shop or model of the same gift, with its own link ([ADR 0022](../decisions/backend/0022-gift-variants-owned-by-gift.md)). | «Другие варианты» lines in the notes |
+| `GiftVariant` | Another shop or model of the same gift, with its own link ([ADR-0025](../adr/0025-gift-variants-owned-by-gift.md)). | «Другие варианты» lines in the notes |
 | `Recipient` | `Maria`, `Vitaliy` or `Together` (things for both or for the home). | «Для кого» |
 | `Priority` | `High` («🔥 Очень хочу»), `Normal` («⭐ Хочу»), `Someday` («💭 Когда-нибудь»). | the priority column |
-| `GiftStatus` | `Wanted` (the list), `Gifted` (given or bought), `Dropped` (no longer wanted); the last two are the archive ([ADR 0023](../decisions/backend/0023-gifted-gifts-move-to-archive.md)). | «Куплено» greyed the row out |
-| `Category` | What kind of gift; data edited in settings ([ADR 0024](../decisions/backend/0024-gift-categories-as-editable-data.md)). | the category column |
-| `Detail` | A labelled fact about a person, such as «Кольцо» = «18,5–19,0» ([ADR 0025](../decisions/backend/0025-gift-details-as-reference-data.md)). | «нюансы» |
+| `GiftStatus` | `Wanted` (the list), `Gifted` (given or bought), `Dropped` (no longer wanted); the last two are the archive ([ADR-0026](../adr/0026-gifted-gifts-move-to-archive.md)). | «Куплено» greyed the row out |
+| `Category` | What kind of gift; data edited in settings ([ADR-0027](../adr/0027-gift-categories-as-editable-data.md)). | the category column |
+| `Detail` | A labelled fact about a person, such as «Кольцо» = «18,5–19,0» ([ADR-0028](../adr/0028-gift-details-as-reference-data.md)). | «нюансы» |
 | `GiftsSummary` | A read model for the home page, never stored. | none |
-| `Version` | PostgreSQL `xmin` ([ADR 0017](../decisions/backend/0017-row-version-via-xmin-for-edits.md)). | none |
+| `Version` | PostgreSQL `xmin` ([ADR-0020](../adr/0020-row-version-via-xmin-for-edits.md)). | none |
 
 Rules (in `Gifts.Domain`, tested in `tests/UnitTests/Gifts`):
 
@@ -85,7 +85,7 @@ Rules (in `Gifts.Domain`, tested in `tests/UnitTests/Gifts`):
   giver and the Telegram bot reminds them 14 days before ([specs/gifts/002](../specs/backend/gifts/002-gift-purchase-todo/README.md)).
 - Create, update, status change and delete compare the plan before and after (`Purchases/PurchasePlan`) and publish
   `GiftPurchasePlanned` (planned, or its name, recipient, giver or date changed) or `GiftPurchaseClosed` (gifted,
-  dropped, unplanned, deleted) to the module's outbox in the same save ([ADR 0035](../decisions/backend/0035-integration-events-through-the-outbox.md)).
+  dropped, unplanned, deleted) to the module's outbox in the same save ([ADR-0038](../adr/0038-integration-events-through-the-outbox.md)).
 - `TodoTaskCompleted` from Todos (a gift's to-do ticked done) moves a `Wanted` gift to `Gifted` with today's date
   (`Purchases/TodoTaskCompletedHandler`); anything else is left alone.
 - A category name is trimmed, 1–100 and unique (`409` `gifts.category_name_taken`); a used category cannot be deleted
@@ -113,7 +113,7 @@ Summary rules (`Features/Summary/`):
 
 - **Creates** (gift, category, detail) take an `Idempotency-Key`; the key, the kind (`gift`, `category`, `detail`), a
   SHA-256 fingerprint and the new id are saved in `gifts.create_requests` in the same transaction
-  (`Application/Idempotency/`, [ADR 0007](../decisions/backend/0007-idempotency-key-for-creates.md)). Same key and data:
+  (`Application/Idempotency/`, [ADR-0007](../adr/0007-idempotency-key-for-creates.md)). Same key and data:
   the first id; other data or kind: `409` `gifts.idempotency_key_reused`; a racing copy is answered like a repeat.
 - **Edits** of gifts and details and the **status change** carry the version in `If-Match`; a mismatch or a row changed
   meanwhile answers `409` `gifts.changed_meanwhile`, a missing version `400`. Category renames and all deletes carry
@@ -142,7 +142,7 @@ the import SQL writes into them.
 | `gift_variants` | `id`, `gift_id`, `title` (200) null, `link` (2000), `price` numeric(12,2) null, `sort_order` | `fk_gift_variants_gifts` (cascade), `ix_gift_variants_gift_id` |
 | `details` | `id`, `recipient` (16), `label` (100), `value` (200), `sort_order` | `ix_details_recipient_sort_order` |
 | `create_requests` | `key` (100), `kind` (20), `fingerprint` (64), `entity_id`, `created_at_utc` | primary key `key` |
-| `outbox_messages` | the shared outbox table ([ADR 0006](../decisions/backend/0006-outbox-with-scheduled-tick.md)) | |
+| `outbox_messages` | the shared outbox table ([ADR-0006](../adr/0006-outbox-with-scheduled-tick.md)) | |
 
 Seeded categories (fixed ids, see `CategorySeed`): Техника 10, Дом и уют 20, Кухня 30, Мебель 40, Ванная 50, Одежда и
 аксессуары 60, Украшения 70, Уход и здоровье 80, Спорт 90, Хобби и игры 100, Другое 110. `Version` of gifts and
@@ -151,7 +151,7 @@ details is `xmin`, without a column of its own.
 ## HTTP API
 
 All under `/api/gifts`, tag `Gifts`, behind sign-in like every module
-([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
+([ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
 answer `429`.
 
 | Operation | Route | Notes |
@@ -180,7 +180,7 @@ test (`ContractSchemaNameTests`) keeps them apart.
 
 There is no import endpoint. The coordinator runs an SQL script by hand after the deploy that applies `Initial`: fixed
 ids, the seeded category ids, `ON CONFLICT DO NOTHING` on every insert, variants parsed from the notes' «Другие
-варианты» lines ([ADR 0026](../decisions/backend/0026-gifts-import-as-sql-script.md)). The script stays outside the repository.
+варианты» lines ([ADR-0029](../adr/0029-gifts-import-as-sql-script.md)). The script stays outside the repository.
 
 ## Tests
 

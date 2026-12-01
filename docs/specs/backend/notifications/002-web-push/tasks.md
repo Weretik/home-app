@@ -14,7 +14,7 @@ refactor → affected regression run. Evidence is the CI run of the pull request
 | WP-007 | `PushMessageHandler`: all devices, gone deleted, retry when all failed | `Sending/` | unit (fakes) + integration | R-108, SC-105 |
 | WP-008 | Status, save, delete, test endpoints | `Features/Push/`, `Notifications.Api/Endpoints/Push` | integration | R-101…R-104, R-109, R-111, SC-101, SC-102, SC-106 |
 | WP-009 | Deploy: smoke reads `/api/notifications/push`; settings in `docs/deploy.md` | `.github/workflows/api.yml`, docs | CI | R-104 |
-| WP-010 | Docs: module page, ADR 0042, C4, AGENTS.md | `api/docs`, `docs/` | review | — |
+| WP-010 | Docs: module page, ADR-0063, C4, AGENTS.md | `api/docs`, `docs/` | review | — |
 
 ## Readiness
 

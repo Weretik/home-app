@@ -11,7 +11,7 @@ namespace Expenses.Application.Features.Summary.Queries.GetMonthSummary;
 /// holds the month. Limits and the monthly total carry overspend from the periods since
 /// <see cref="Domain.Budget.BudgetSettings.LimitsFrom"/> (<see cref="LimitCarryOver"/>): one grouped read gives the
 /// limit-counted spending per category and month for that whole stretch, and the carry is iterated in memory, each
-/// period against its own amount (ADR 0041); the month is reported with the amounts in force in it.
+/// period against its own amount (ADR-0062); the month is reported with the amounts in force in it.
 /// Expenses marked «Не в лимиты» count in the totals only. "Today" is the household's day in Kyiv, so the per-day
 /// figures change at local midnight.
 /// </summary>

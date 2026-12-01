@@ -28,9 +28,9 @@ forms that fit with the keyboard open. The owner asked for a deep review of ever
 
 ## Phases
 
-1. **Menu (R-M-001):** «Ще» in the bottom bar ([web ADR 0019](../../../../decisions/web/0019-phone-more-sheet-in-the-bottom-bar.md)).
+1. **Menu (R-M-001):** «Ще» in the bottom bar ([ADR-0072](../../../../adr/0072-phone-more-sheet-in-the-bottom-bar.md)).
    The shell folder split into `frame/` and `navigation/` to stay within six files per folder.
-2. **Pages (R-M-002 – R-M-005)** ([web ADR 0020](../../../../decisions/web/0020-phone-touch-targets-and-keyboard.md)): the
+2. **Pages (R-M-002 – R-M-005)** ([ADR-0073](../../../../adr/0073-phone-touch-targets-and-keyboard.md)): the
    findings below and their fixes.
 
 ## Findings (review at 360 and 412px, 2026-11-27)

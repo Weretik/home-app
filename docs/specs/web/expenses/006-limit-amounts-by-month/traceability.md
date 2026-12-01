@@ -32,7 +32,7 @@ day".
 | TS-002 | `budget-settings-form.test.ts`, page test SC-WLA-002 green.                                                                                                                                                  |
 | TS-003 | `amount-steps.test.ts`, page test SC-WLA-003 green.                                                                                                                                                          |
 | TS-004 | `SettingsPage.test.tsx` green (all SC-WLA-* page tests).                                                                                                                                                     |
-| TS-005 | `docs/architecture.md`, web ADR 0018 and its index, this folder.                                                                                                                                             |
+| TS-005 | `docs/architecture.md`, ADR-0071 and its index, this folder.                                                                                                                                             |
 | TS-006 | Red: with the new logic switched off (the mappers always sending the month, `nextAmountCaption` finding nothing) the three page tests SC-WLA-005 (×2) and SC-WLA-006 fail; green with it on. Full run below. |
 
 Full check run in `web/` on 2026-11-27 after the remediation: `npm run typecheck`, `npm run lint`, `npm test`,

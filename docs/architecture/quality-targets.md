@@ -30,18 +30,18 @@ The latest review against these targets: [architecture review, 2026-11-29, after
 - Users: a family, under 1 request per second; `PublicWrite` limit 60 writes a minute per address.
 - Scheduler: two keyed calls every 15 minutes (192 a day), each a few indexed reads and at most a handful of
   Telegram calls; the 15-minute tick is also the delivery delay of integration events
-  ([ADR 0034](../decisions/backend/0034-scheduler-github-actions-cron.md), [ADR 0043](../decisions/backend/0043-external-cron-and-scheduler-heartbeat.md)).
+  ([ADR-0037](../adr/0037-scheduler-github-actions-cron.md), [ADR-0064](../adr/0064-external-cron-and-scheduler-heartbeat.md)).
 - Volumes: about 100 expenses a month (1 200 a year), up to 30 plans a month, hundreds of notes and about ten note
   categories, `notifications.deliveries` about 5 rows a day.
 
 ## Notes
 
 - The month summary reads one grouped sum per category and month since `LimitsFrom` (about 14 × 12 rows a year,
-  [ADR 0027](../decisions/backend/0027-limit-carry-over-like-the-sheet.md)); at these volumes it stays far inside PERF1.
+  [ADR-0030](../adr/0030-limit-carry-over-like-the-sheet.md)); at these volumes it stays far inside PERF1.
   Measure before storing monthly totals.
-- Sign-in ([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md)) adds one indexed lookup of
+- Sign-in ([ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md)) adds one indexed lookup of
   `identity.sessions` by token hash to every protected request and at most one update an hour per session.
-- Notes ([ADR 0039](../decisions/backend/0039-notes-module-model.md)): the list is one query with a `LIKE` word search
+- Notes ([ADR-0060](../adr/0060-notes-module-model.md)): the list is one query with a `LIKE` word search
   without an index and `Take(1000)`; at these volumes a sequential scan stays inside PERF1. Measure before adding a
   trigram index or paging.
 - When a value is measured, write it into "Current value" with its date and source.

@@ -110,7 +110,7 @@ namespace Notes.Infrastructure.Persistence.Migrations
                 column: "category_id");
 
             // Category names are unique without regard to case (R-011); EF cannot index an expression. The search
-            // has no trigram index: the host forbids pg_trgm and the table holds hundreds of rows (ADR 0039).
+            // has no trigram index: the host forbids pg_trgm and the table holds hundreds of rows (ADR-0060).
             migrationBuilder.Sql(
                 "CREATE UNIQUE INDEX ux_categories_lower_name ON notes.categories (lower(name));");
         }

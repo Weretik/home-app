@@ -2,7 +2,7 @@ import { ApiError, NetworkError } from '../../api-client';
 import { MutationCache, QueryClient } from '@tanstack/react-query';
 import { markOffline } from './connectivity';
 
-/** How long unused data stays in memory: as long as it is kept for offline use (web ADR 0022). */
+/** How long unused data stays in memory: as long as it is kept for offline use (ADR-0075). */
 export const QUERY_GC_TIME = 7 * 24 * 60 * 60 * 1000;
 
 /**

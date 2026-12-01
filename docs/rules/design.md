@@ -1,7 +1,7 @@
 # Design rules
 
 How the app looks and how screens are laid out. Every feature follows these rules; a change to them is a decision
-([ADR 0005](../decisions/web/0005-blue-coat-theme-and-berry-style-shell.md)) and updates this file in the same change.
+([ADR-0044](../adr/0044-blue-coat-theme-and-berry-style-shell.md)) and updates this file in the same change.
 
 ## Theme «Синий плащ»
 
@@ -67,7 +67,7 @@ Computer (md, 900px and wider)              Phone (below md)
   button collapses it to 84px of icons with tooltips; the choice is remembered (`home.side-nav.collapsed`).
 - **Bottom bar** (phone): the five main sections and «Ще» with icon and label; the active one has a tinted pill
   behind the icon. «Ще» opens a bottom sheet with every other page («Про нас», «Стан», «Телеграм», «Профіль») and is
-  the active item while one of them is open ([ADR 0019](../decisions/web/0019-phone-more-sheet-in-the-bottom-bar.md)). It
+  the active item while one of them is open ([ADR-0072](../adr/0072-phone-more-sheet-in-the-bottom-bar.md)). It
   respects the safe area at the bottom.
 - **Page panel**: `background.default` with rounded top corners. Content starts at the left edge next to the side
   menu (never centred, which leaves a gap on wide screens) and stops at 1600px.
@@ -84,7 +84,7 @@ Computer (md, 900px and wider)              Phone (below md)
 
 ## Phone and touch
 
-Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0020-phone-touch-targets-and-keyboard.md)).
+Most use is the installed app on an Android phone ([ADR-0073](../adr/0073-phone-touch-targets-and-keyboard.md)).
 
 - Tap targets are at least 44px on a touch screen. The theme does it (`src/app/theme/phone-overrides.ts`, only under
   `(pointer: coarse)`): icon and toggle buttons grow to 44px, buttons to 40px with an invisible 44px hit area, small
@@ -99,7 +99,7 @@ Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0
 ## Sections with several pages and month lists
 
 - A section with several pages shows them as tabs under the title (scrollable on a phone), one tab per built page,
-  never a tab for a page that is not built ([ADR 0006](../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)).
+  never a tab for a page that is not built ([ADR-0045](../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)).
 - A section's settings are a page of their own, reached from a gear icon button («Настройки», tooltip and
   `aria-label`) at the end of the tab row, not a tab; it is tinted while the settings are open, and the settings page
   has no month picker.
@@ -178,7 +178,7 @@ Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0
 
 - The home page shows one section's summary at a time. A `ToggleButtonGroup` («Сводка») under the title switches them;
   it scrolls sideways on a phone instead of wrapping. Sections without a summary yet stay in it, disabled, with a
-  small «скоро» ([ADR 0008](../decisions/web/0008-home-page-as-a-registry-of-section-summaries.md)).
+  small «скоро» ([ADR-0047](../adr/0047-home-page-as-a-registry-of-section-summaries.md)).
 - A month summary has the month picker on the left and a link to the section's month («Открыть расходы») on the right.
 - A month with nothing in it still shows its figure cards (the jar's balance is real) and replaces the rest with the
   empty state «За этот месяц записей нет».

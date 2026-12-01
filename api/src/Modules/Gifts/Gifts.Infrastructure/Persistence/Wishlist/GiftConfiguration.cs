@@ -9,7 +9,7 @@ namespace Gifts.Infrastructure.Persistence.Wishlist;
 
 /// <summary>
 /// <c>gifts.gifts</c> and its owned <c>gifts.gift_variants</c>. The names are fixed: the one-time import SQL writes
-/// into them (ADR 0026).
+/// into them (ADR-0029).
 /// </summary>
 internal sealed class GiftConfiguration : IEntityTypeConfiguration<Gift>
 {

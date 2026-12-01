@@ -1,7 +1,7 @@
 name: Scheduler
 
 # The API runs on App Service F1, which sleeps when idle and has no background jobs, so this cron is its clock
-# (docs/decisions/backend/0034-scheduler-github-actions-cron.md). Every 15 minutes it plans the Telegram digests that are
+# (docs/adr/0037-scheduler-github-actions-cron.md). Every 15 minutes it plans the Telegram digests that are
 # due, then sends the due outbox messages of all modules. Free for a public repository.
 
 on:

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Notifications.Infrastructure.Persistence.Migrations
 {
     /// <summary>
-    /// The heartbeat gets a typed <c>uuid</c> id (ADR 0048) in a new table, <c>scheduler_heartbeats</c>, which starts
+    /// The heartbeat gets a typed <c>uuid</c> id (ADR-0078) in a new table, <c>scheduler_heartbeats</c>, which starts
     /// with the last tick of the old one. The old <c>scheduler_heartbeat</c> stays untouched, so the previous release
     /// keeps working while the deploy runs (add first, remove later); a later migration drops it.
     /// </summary>

@@ -1,4 +1,4 @@
-# Architecture
+# Backend architecture
 
 The backend is a **modular monolith**, built exactly like
 [fullstack-modular-template](https://github.com/Weretik/fullstack-modular-template): one process, one database,
@@ -21,7 +21,7 @@ The modules follow the areas of the old Google Sheets and Telegram bots. Each mo
 | Todos | To-dos for member A, member B and both: tasks with steps, statuses, priorities, categories and the home page summary | `todos` | in place, see [todos.md](../modules/todos.md) |
 | Gifts | Gift wishlist with variants, the archive of given gifts, gift categories, personal details and the home summary | `gifts` | in place, see [gifts.md](../modules/gifts.md); specification [001](../specs/backend/gifts/001-gifts-module/README.md), [002](../specs/backend/gifts/002-gift-purchase-todo/README.md) |
 | Notifications | The family Telegram bot: linked chats, morning to-dos, gift reminders, evening shopping list, expenses summaries, the webhook and the scheduler tick | `notifications` | in place, see [notifications.md](../modules/notifications.md); specification [001](../specs/backend/notifications/001-telegram-bot/README.md) |
-| Identity | Google sign-in for the family members (an e-mail allowlist), server sessions, the current member for other modules, the scheduler key scheme | `identity` | in place, see [identity.md](../modules/identity.md); [ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md) |
+| Identity | Google sign-in for the family members (an e-mail allowlist), server sessions, the current member for other modules, the scheduler key scheme | `identity` | in place, see [identity.md](../modules/identity.md); [ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md) |
 | Notes | What the family members like, dislike and should know about each other, with note categories; the author comes from the session through `Identity.Contracts` | `notes` | in place, see [notes.md](../modules/notes.md); specification [001](../specs/backend/notes/001-notes-module/README.md) |
 
 Add a module as [the README](../../api/README.md#add-a-module) describes, then add it to this table, to
@@ -77,7 +77,7 @@ For example `POST /api/shopping/items` once the Shopping module exists:
 ## Data
 
 - One PostgreSQL database (`weretick` at the hosting provider, see
-  [ADR 0003](../decisions/repository/0003-postgres-at-hosting-provider.md)), one schema per module, one migration
+  [ADR-0014](../adr/0014-postgres-at-hosting-provider.md)), one schema per module, one migration
   history table per schema.
 - No foreign keys between schemas; a module stores another module's ids as plain values.
 - Reads use projections or `AsNoTracking` and page in SQL; there are no queries inside loops.
@@ -93,19 +93,19 @@ For example `POST /api/shopping/items` once the Shopping module exists:
 
 ## Security
 
-- Sign-in with Google for the family, in the Identity module ([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md),
+- Sign-in with Google for the family, in the Identity module ([ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md),
   [module page](../modules/identity.md)): every endpoint needs a session (`Authorization: Bearer`) through the
   authorization fallback policy; the few anonymous endpoints say `AllowAnonymous` in their own file and are listed in
   `AuthorizationRulesTests`. A `GET` with the deploy check key (`X-Deploy-Check-Key`) reads as the read-only service `deploy-check`;
-  the scheduler key reads nothing ([ADR 0045](../decisions/backend/0045-separate-deploy-check-key.md)).
-  The open period of [ADR 0015](../decisions/backend/0015-expenses-open-until-identity.md) is over.
+  the scheduler key reads nothing ([ADR-0066](../adr/0066-separate-deploy-check-key.md)).
+  The open period of [ADR-0018](../adr/0018-expenses-open-until-identity.md) is over.
 - Edits of shared rows are guarded by a row version (`xmin`, `If-Match`)
-  ([ADR 0017](../decisions/backend/0017-row-version-via-xmin-for-edits.md)).
+  ([ADR-0020](../adr/0020-row-version-via-xmin-for-edits.md)).
 - The one-time sheet import needs the `X-Import-Key` header, compared in constant time, and is hidden from the
-  OpenAPI document ([ADR 0014](../decisions/backend/0014-one-time-sheet-import.md)).
+  OpenAPI document ([ADR-0017](../adr/0017-one-time-sheet-import.md)).
 - CORS allows only the origins in `Cors:Origins` (the web app). The session travels in a header, not a cookie.
 - The outbox tick and the notifications tick need the shared scheduler key (`X-Scheduler-Key`), compared in constant time,
   and are hidden from the OpenAPI document. They are called by cron-job.org, with the GitHub Actions cron as a backup
-  ([ADR 0034](../decisions/backend/0034-scheduler-github-actions-cron.md), [ADR 0043](../decisions/backend/0043-external-cron-and-scheduler-heartbeat.md)). The key only runs the ticks.
+  ([ADR-0037](../adr/0037-scheduler-github-actions-cron.md), [ADR-0064](../adr/0064-external-cron-and-scheduler-heartbeat.md)). The key only runs the ticks.
 - The Telegram webhook checks `X-Telegram-Bot-Api-Secret-Token`, derived from the bot token and compared in constant
-  time; without a token it answers `404` ([ADR 0033](../decisions/backend/0033-notifications-module-and-telegram-webhook.md)).
+  time; without a token it answers `404` ([ADR-0036](../adr/0036-notifications-module-and-telegram-webhook.md)).

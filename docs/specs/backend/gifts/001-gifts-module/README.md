@@ -1,6 +1,6 @@
 # 001 — Gifts: the gift wishlist (backend)
 
-- **Module:** `Gifts` (new; see [ADR 0021](../../../../decisions/backend/0021-gifts-module-model.md))
+- **Module:** `Gifts` (new; see [ADR-0024](../../../../adr/0024-gifts-module-model.md))
 - **Type:** feature
 - **Status:** implemented, audited (see [code audit](code-audit/audit.md))
 - **Owner:** product owner, backend agent (delivery)
@@ -13,7 +13,7 @@ variants (each with its own link), an active list and an archive («Подаре
 to, editable gift categories, the personal details («нюансы»: ring size, shoe size …) kept in settings, and one
 computed summary for the home page. The web half (`web/src/features/gifts`, the home summary card) is a separate
 frontend SDD and is out of this backend scope; this feature delivers the HTTP contract it consumes. The sheet's 91
-rows arrive once through a hand-run SQL script ([ADR 0026](../../../../decisions/backend/0026-gifts-import-as-sql-script.md)),
+rows arrive once through a hand-run SQL script ([ADR-0029](../../../../adr/0029-gifts-import-as-sql-script.md)),
 which fixes the table and column names below.
 
 ## Requirements
@@ -40,7 +40,7 @@ and its explanation live on the module page [docs/modules/gifts.md](../../../../
 | `src/Modules/Gifts/Gifts.Domain/People/` | planned → existing | `Recipient`, the `Detail` aggregate and its errors | TS-003 |
 | `src/Modules/Gifts/Gifts.Application/IGiftsDbContext.cs` | planned → existing | the module's unit of work port | EN-001 |
 | `src/Modules/Gifts/Gifts.Application/HouseholdDay.cs` | planned → existing | "today" in `Europe/Kyiv` | TS-005 |
-| `src/Modules/Gifts/Gifts.Application/Idempotency/` | planned → existing | `Idempotency-Key` repeat rules for creates (ADR 0007) | TS-004 |
+| `src/Modules/Gifts/Gifts.Application/Idempotency/` | planned → existing | `Idempotency-Key` repeat rules for creates (ADR-0007) | TS-004 |
 | `src/Modules/Gifts/Gifts.Application/Features/Items/Commands/*` | planned → existing | `CreateGift`, `UpdateGift`, `DeleteGift`, `ChangeGiftStatus` | TS-004, TS-005 |
 | `src/Modules/Gifts/Gifts.Application/Features/Items/Queries/ListGifts/` | planned → existing | active list and archive with variants | TS-006 |
 | `src/Modules/Gifts/Gifts.Application/Features/Items/VariantDraftValidator.cs` | planned → existing | shape checks of one variant, shared by create and update | TS-004 |
@@ -79,4 +79,4 @@ graph sets the order.
 - 2026-11-26 — created from the product brief (fixed names of tables, columns and routes); specification and
   implementation assigned together, so the open product points were decided and recorded as assumptions in
   [overview](requirements/overview.md#assumptions-decided-without-asking).
-- 2026-11-26 — implemented; final audit recorded; ADRs 0021–0026 added.
+- 2026-11-26 — implemented; final audit recorded; ADR-0024–ADR-0029 added.

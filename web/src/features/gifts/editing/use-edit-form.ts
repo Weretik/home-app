@@ -20,7 +20,7 @@ interface EditFormOptions<Values, Body> {
 }
 
 /**
- * The state of an add / edit form (web ADR 0007): its values, the field messages (the form's own checks, then the
+ * The state of an add / edit form (ADR-0046): its values, the field messages (the form's own checks, then the
  * API's), and the submit, which sends a create with the form's Idempotency-Key or an edit with the item's version.
  * A failed save keeps the typed values.
  */

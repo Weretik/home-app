@@ -72,7 +72,7 @@ const savingsWriter: Writer<SavingsMovementRequest> = {
 };
 
 /**
- * A new expense as a queued write (web ADR 0022, spec expenses/007): offline it waits and is sent when the network is
+ * A new expense as a queued write (ADR-0075, spec expenses/007): offline it waits and is sent when the network is
  * back, with the form's Idempotency-Key, so a repeat after a lost answer adds one expense only.
  */
 export const addExpenseRequest = ({

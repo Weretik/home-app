@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { useSignOut, useSignOutEverywhere } from '../data/identity-api';
 
 /**
- * «Вийти» (this device) and «Вийти на всіх пристроях» (every device of the member, after a confirmation; ADR 0046),
+ * «Вийти» (this device) and «Вийти на всіх пристроях» (every device of the member, after a confirmation; ADR-0076),
  * for a lost phone or a token that may have been copied.
  */
 export function SignOutButtons() {

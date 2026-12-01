@@ -10,7 +10,7 @@
 | TS-005 | Month summary with per-period amounts (SC-LA-001) | TS-002, TS-003 |
 | TS-006 | Request records, endpoints, regenerated `openapi.json` | TS-004 |
 | TS-007 | Integration tests updated (run by CI) | TS-006, EN-001 |
-| TS-008 | Module page, ADR 0041, ADR 0027 note, decisions index | TS-005 |
+| TS-008 | Module page, ADR-0062, ADR-0030 note, decisions index | TS-005 |
 | EN-002 | **Follow-up, after this release is live (not in this change):** migration `DropLimitSingleAmounts` — fill rows still holding `'[]'` from `amount` / `monthly_limit`, drop the `'[]'` defaults, drop `amount` / `monthly_limit` ([data model](../data-model.md#follow-up-migration-after-this-release-is-live)) | EN-001 released |
 
 Each task: Red → Green → Refactor → Regression → evidence; keep every file to one responsibility and every folder to

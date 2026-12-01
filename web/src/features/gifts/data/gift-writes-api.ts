@@ -16,7 +16,7 @@ export type GiftRequest = Schema<'GiftRequest'>;
 export type GiftVariantRequest = Schema<'GiftVariantRequest'>;
 
 /**
- * Every Gifts write refreshes the whole module (web ADR 0009): both tabs, the settings and the home summary. A gift
+ * Every Gifts write refreshes the whole module (ADR-0048): both tabs, the settings and the home summary. A gift
  * with a giver and a buy-by day also has a to-do in the Todos module (gifts 002), so «Справи» refresh too.
  */
 const giftQueries = [giftKeys.all, moduleKeys.todos];
