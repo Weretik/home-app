@@ -14,7 +14,7 @@ export interface GiftFilterState {
 }
 
 /**
- * The list filters in the URL (`?recipient=&category=&priority=`), so a link, a reload or «Назад» keeps them (ADR-0045).
+ * The list filters in the URL (`?recipient=&category=&priority=`), so a link, a reload or «Назад» keeps them (ADR-0031).
  * A change replaces the history entry instead of adding one. `categoryIds` drops a category that does not exist.
  * Without `recipient` the list shows the signed-in person; «Усі» and «Скинути» write `recipient=all` (identity 002).
  */

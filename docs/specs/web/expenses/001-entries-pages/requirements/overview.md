@@ -28,7 +28,7 @@ open the Google Sheet.
   summary (`['expenses','summary',month]`) is not invalidated, so with `staleTime` 30 s it can show old figures for up
   to 30 s after an edit if it is still cached. `docs/architecture/web.md` says the summary key sits under
   `['expenses']` "so invalidating everything the Expenses module shows refreshes the summary too", but no write
-  invalidates `['expenses']` itself. **Fixed 2026-11-26** (audit AF-01, [ADR-0048](../../../../../adr/0048-writes-refresh-their-backend-module.md)): every write invalidates the module prefix `['expenses']`, the summary included.
+  invalidates `['expenses']` itself. **Fixed 2026-11-26** (audit AF-01, [ADR-0033](../../../../../adr/0033-writes-refresh-their-backend-module.md)): every write invalidates the module prefix `['expenses']`, the summary included.
 - [GAP-W02] Deletes send no version (backend takes none; see api 001 GAP-001).
 - [GAP-W03] `IncomesPage.test.tsx` covers list, filter, empty and error only; adding, changing and deleting an income
   in the UI has no test (the shared dialogs are tested through expenses). **Fixed 2026-11-26** (audit AF-04): `IncomesPage.test.tsx` adds, changes and deletes an income.

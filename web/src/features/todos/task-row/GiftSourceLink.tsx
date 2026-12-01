@@ -4,7 +4,7 @@ import type { TodoTaskItem } from '../data/todos-api';
 
 /**
  * «🎁 Відкрити подарунок» in the task dialog of a gift's to-do (gifts 002 FR-006): an in-app link to `/gifts?gift=<id>`
- * (ADR-0052), never an import of the Gifts feature. Nothing for other tasks.
+ * (web design decisions), never an import of the Gifts feature. Nothing for other tasks.
  */
 export function GiftSourceLink({ task }: { task?: TodoTaskItem }) {
   if (task?.sourceKind !== 'gift' || !task.sourceId) return null;

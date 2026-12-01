@@ -1,6 +1,6 @@
 # 001 — Gifts: the gift wishlist (backend)
 
-- **Module:** `Gifts` (new; see [ADR-0024](../../../../adr/0024-gifts-module-model.md))
+- **Module:** `Gifts` (new; see [ADR-0020](../../../../adr/0020-gifts-module-model.md))
 - **Type:** feature
 - **Status:** implemented, audited (see [code audit](code-audit/audit.md))
 - **Owner:** product owner, backend agent (delivery)
@@ -13,7 +13,7 @@ variants (each with its own link), an active list and an archive («Подаре
 to, editable gift categories, the personal details («нюансы»: ring size, shoe size …) kept in settings, and one
 computed summary for the home page. The web half (`web/src/features/gifts`, the home summary card) is a separate
 frontend SDD and is out of this backend scope; this feature delivers the HTTP contract it consumes. The sheet's 91
-rows arrive once through a hand-run SQL script ([ADR-0029](../../../../adr/0029-gifts-import-as-sql-script.md)),
+rows arrive once through a hand-run SQL script ([Gifts design decisions](../../../../modules/gifts.md#the-gifts-sheet-is-imported-once-by-a-hand-run-sql-script-with-no-import-code-in-the-module)),
 which fixes the table and column names below.
 
 ## Requirements
@@ -79,4 +79,4 @@ graph sets the order.
 - 2026-11-26 — created from the product brief (fixed names of tables, columns and routes); specification and
   implementation assigned together, so the open product points were decided and recorded as assumptions in
   [overview](requirements/overview.md#assumptions-decided-without-asking).
-- 2026-11-26 — implemented; final audit recorded; ADR-0024–ADR-0029 added.
+- 2026-11-26 — implemented; final audit recorded; ADR-0020–Gifts design decisions added.

@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · structure |
-| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0038](0038-integration-events-through-the-outbox.md), [ADR-0061](0061-current-member-through-identity-contracts.md), quality targets MOD2, MOD3 |
+| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0026](0026-integration-events-through-the-outbox.md), [ADR-0041](0041-current-member-through-identity-contracts.md), quality targets MOD2, MOD3 |
 
 ## Context
 

@@ -6,7 +6,7 @@
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Frontend SDD:** [docs/specs/web/platform/001-ukrainian-interface](../../../web/platform/001-ukrainian-interface/README.md)
   · **Words:** [glossary](../../../web/platform/001-ukrainian-interface/glossary.md)
-- **Decision:** [ADR-0058](../../../../adr/0058-ukrainian-user-facing-texts.md)
+- **Decision:** [ADR-0038](../../../../adr/0038-ukrainian-user-facing-texts.md)
 
 the owner, 2026-11-27: the whole interface in Ukrainian, which includes what the Telegram bot sends and the messages the
 API returns for the site to show. Written from the backend SDD template (Weretik/obsidian `Templates/backend-sdd`),
@@ -27,7 +27,7 @@ condensed: no contract, schema or data change.
 ## Design
 
 - Texts stay in the classes that already hold them (`Digests/Texts/*`, `BotTexts`, `*Errors`, validators, endpoint
-  summaries that reach the user); no resource files ([ADR-0058](../../../../adr/0058-ukrainian-user-facing-texts.md)).
+  summaries that reach the user); no resource files ([ADR-0038](../../../../adr/0038-ukrainian-user-facing-texts.md)).
 - A formatter that used the `ru-RU` culture takes `uk-UA`.
 - OpenAPI descriptions stay English (docs language); the contract does not change unless an example value changes.
 

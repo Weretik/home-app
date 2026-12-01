@@ -6,7 +6,7 @@
 | R-2  | SC-2        | TS-4              | `ListPage.test.tsx` (undo)                                    |
 | R-3  | SC-4        | TS-2, TS-5        | `list-groups.test.ts`, `ListPage.test.tsx`                    |
 | R-4  | SC-5        | TS-2, TS-3, TS-5  | `item-status.test.ts`, `ListPage.test.tsx` (toggle, rollback) |
-| R-5  | —           | TS-3              | `shopping-api.ts` options; ADR-0051                           |
+| R-5  | —           | TS-3              | `shopping-api.ts` options; ADR-0034                           |
 | R-6  | SC-7        | TS-6              | `item-form.test.ts`, `ListPage.test.tsx` (edit)               |
 | R-7  | SC-6        | TS-5              | `ListPage.test.tsx` (clear cart)                              |
 | R-8  | SC-8        | TS-4              | `ListPage.test.tsx` (chip)                                    |

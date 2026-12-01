@@ -3,7 +3,7 @@
 ## Source
 
 - Provider: `api/` (Expenses module); canonical contract `docs/contracts/openapi.json`.
-- Consumer snapshot: `web/src/api-client/generated/api.ts` (`npm run contracts:generate`, [ADR-0042](../../../../../adr/0042-typed-client-from-openapi.md)).
+- Consumer snapshot: `web/src/api-client/generated/api.ts` (`npm run contracts:generate`, [ADR-0029](../../../../../adr/0029-typed-client-from-openapi.md)).
 - Revision: `8378e4a`.
 
 | operationId                                       | Method / path                                  | Scenarios                | Consumer                               |

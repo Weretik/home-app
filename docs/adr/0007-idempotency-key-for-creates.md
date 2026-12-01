@@ -6,12 +6,12 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · API, data |
-| **Related** | [ADR-0020](0020-row-version-via-xmin-for-edits.md), [ADR-0046](0046-editing-in-dialogs-with-idempotency-and-versions.md), [ADR-0075](0075-offline-cache-and-queued-writes.md), quality target OFF2 |
+| **Related** | [ADR-0019](0019-row-version-via-xmin-for-edits.md), [ADR-0032](0032-editing-in-dialogs-with-idempotency-and-versions.md), [ADR-0048](0048-offline-cache-and-queued-writes.md), quality target OFF2 |
 
 ## Context
 
 Phones lose the network in a shop, browsers double-submit, and a person taps «Зберегти» again when nothing seems to
-happen. The offline queue ([ADR-0075](0075-offline-cache-and-queued-writes.md)) resends a write when the network comes
+happen. The offline queue ([ADR-0048](0048-offline-cache-and-queued-writes.md)) resends a write when the network comes
 back, and it cannot know whether the first attempt reached the server. A repeated create must not record the same
 expense, note or gift twice.
 
@@ -40,7 +40,7 @@ index. A repeat with the same key and data returns the first result; the same ke
 racing duplicate hits the unique index and is answered like a repeat. The repeat rules live in each module's
 `Application/Idempotency` (`IdempotentCreates`, `CreateRequest`).
 
-The client side still locks the button while a save is pending ([ADR-0046](0046-editing-in-dialogs-with-idempotency-and-versions.md)).
+The client side still locks the button while a save is pending ([ADR-0032](0032-editing-in-dialogs-with-idempotency-and-versions.md)).
 
 ## Consequences
 

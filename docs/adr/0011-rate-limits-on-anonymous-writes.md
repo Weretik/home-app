@@ -6,11 +6,11 @@
 | **Date** | 2026-11-17 |
 | **Decided by** | the owner |
 | **Area** | backend · security |
-| **Related** | [ADR-0057](0057-google-sign-in-with-server-sessions.md), [ADR-0013](0013-azure-free-hosting.md), quality targets SEC1, COST1 |
+| **Related** | [ADR-0037](0037-google-sign-in-with-server-sessions.md), [ADR-0013](0013-azure-free-hosting.md), quality targets SEC1, COST1 |
 
 ## Context
 
-Before sign-in existed, the writes were open to anyone who found the address; since [ADR-0057](0057-google-sign-in-with-server-sessions.md)
+Before sign-in existed, the writes were open to anyone who found the address; since [ADR-0037](0037-google-sign-in-with-server-sessions.md)
 every write needs a session, but the sign-in endpoint itself is anonymous and the free App Service has 60 CPU minutes a
 day. A loop of requests from one client could use up the day's CPU or guess at sign-in. There is no gateway or CDN in
 front of the free App Service, so the API must protect itself. The family sends far less than one request a second.

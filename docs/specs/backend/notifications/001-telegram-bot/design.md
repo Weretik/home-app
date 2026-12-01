@@ -2,9 +2,9 @@
 
 Follows the module layout of [Todos](../../../../modules/todos.md): five projects, a `NotificationsDbContext` with schema
 `notifications`, use cases as `Commands/` and `Queries/`, minimal API endpoints, `Result` errors. Decisions:
-[ADR-0036](../../../../adr/0036-notifications-module-and-telegram-webhook.md) (module, webhook, linking),
-[ADR-0037](../../../../adr/0037-scheduler-github-actions-cron.md) (scheduler),
-[ADR-0038](../../../../adr/0038-integration-events-through-the-outbox.md) (outbox between modules).
+[ADR-0024](../../../../adr/0024-notifications-module-and-telegram-webhook.md) (module, webhook, linking),
+[ADR-0025](../../../../adr/0025-scheduler-github-actions-cron.md) (scheduler),
+[ADR-0026](../../../../adr/0026-integration-events-through-the-outbox.md) (outbox between modules).
 
 ## Model
 

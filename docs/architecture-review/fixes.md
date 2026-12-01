@@ -18,7 +18,7 @@ Priority = (impact + likelihood) × (6 − cost), each scored 1–5.
   by the family first.
 - **Options:** Application Insights through OpenTelemetry with a daily cap; App Service built-in metrics only; another vendor (Grafana Cloud, Honeycomb, Sentry).
 - **Choice:** Application Insights, free under 5 GB a month, with a 0.1 GB daily cap, plus a free uptime job on
-  `/health` every 15 minutes at cron-job.org ([ADR-0065](../adr/0065-telemetry-in-application-insights.md)).
+  `/health` every 15 minutes at cron-job.org ([ADR-0044](../adr/0044-telemetry-in-application-insights.md)).
   Smart detection e-mails were skipped: the uptime job covers outages.
 - **Change:** [#51](https://github.com/Weretik/home-app/pull/51), `TelemetryRegistration.UseAzureMonitor`; telemetry is off
   without the connection string.
@@ -29,7 +29,7 @@ Priority = (impact + likelihood) × (6 − cost), each scored 1–5.
   family data, because the post-deploy smoke check used it.
 - **Options:** two keys; a signed-in test member for the smoke check; keep one key.
 - **Choice:** two keys. The scheduler key only runs the ticks; a separate read-only deploy check key stays in GitHub
-  ([ADR-0066](../adr/0066-separate-deploy-check-key.md)).
+  ([ADR-0045](../adr/0045-separate-deploy-check-key.md)).
 - **Change:** [#52](https://github.com/Weretik/home-app/pull/52), `DeployCheckKeyAuthenticationHandler` (`GET`/`HEAD` only).
   The owner set `DeployCheck__Key` in the App Service and `DEPLOY_CHECK_KEY` in GitHub.
 
@@ -54,7 +54,7 @@ Priority = (impact + likelihood) × (6 − cost), each scored 1–5.
 
 - **Score:** impact 4, likelihood 2, cost 2 → 24.
 - **Choice:** a 90-day cap from sign-in on top of the 30-day sliding expiry, and "sign out everywhere"
-  ([ADR-0076](../adr/0076-session-max-age-and-sign-out-everywhere.md)). The Content Security Policy later.
+  ([ADR-0049](../adr/0049-session-max-age-and-sign-out-everywhere.md)). The Content Security Policy later.
 - **Change:** [#55](https://github.com/Weretik/home-app/pull/55), `Session.MaxAge`, `SignOutEverywhereEndpoint` and the
   button on the profile page.
 
@@ -67,8 +67,8 @@ Priority = (impact + likelihood) × (6 − cost), each scored 1–5.
 
 - **Score:** impact 2, likelihood 3, cost 2 → 20. Ids were plain `Guid`s, value objects were record classes, and
   nothing checked the aggregate roots.
-- **Choice:** all modules at once ([ADR-0077](../adr/0077-typed-ids-for-every-entity.md),
-  [ADR-0078](../adr/0078-value-objects-and-checked-aggregate-roots.md)).
+- **Choice:** all modules at once ([ADR-0050](../adr/0050-typed-ids-for-every-entity.md),
+  [ADR-0051](../adr/0051-value-objects-and-checked-aggregate-roots.md)).
 - **Change:**
   - [#56](https://github.com/Weretik/home-app/pull/56): a `readonly record struct` id for every entity, no bare `Guid` in
     the Domain, mapped to the same `uuid` columns, so no migration.

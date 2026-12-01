@@ -9,13 +9,13 @@ export type NotificationScheduleItem = Schema<'NotificationScheduleItem'>;
 export type NotificationDeliveryItem = Schema<'NotificationDeliveryItem'>;
 export type NotificationsStatus = Schema<'NotificationsStatus'>;
 
-/** Everything the page reads sits under the module prefix, so each write refreshes it (ADR-0048). */
+/** Everything the page reads sits under the module prefix, so each write refreshes it (ADR-0033). */
 export const notificationsKeys = {
   all: moduleKeys.notifications,
   status: [...moduleKeys.notifications, 'status'] as const,
 };
 
-/** The query of `useNotificationsStatus`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useNotificationsStatus`, also used to load it ahead for offline use (ADR-0048). */
 export const notificationsStatusQuery = () =>
   queryOptions({
     queryKey: notificationsKeys.status,

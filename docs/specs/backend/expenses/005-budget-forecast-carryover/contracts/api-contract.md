@@ -6,7 +6,7 @@ The machine contract is `docs/contracts/openapi.json`, generated from the code o
 ([ADR-0008](../../../../../adr/0008-openapi-generated-from-code.md)); this page records the decisions only. Every
 endpoint has a unique camelCase `WithName`, a `WithSummary`, `Produces…` for each response and `ProducesProblem`;
 every write uses `RequireRateLimiting(RateLimitPolicies.PublicWrite)` and lists 429. All under `/api/expenses`, tag
-`Expenses`, anonymous until the Identity module ([ADR-0018](../../../../../adr/0018-expenses-open-until-identity.md)).
+`Expenses`, anonymous until the Identity module ([ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)).
 
 ## Changed operations
 
@@ -20,7 +20,7 @@ every write uses `RequireRateLimiting(RateLimitPolicies.PublicWrite)` and lists 
 | `getMonthSummary` | `GET /api/expenses/summary?year&month` | `MonthSummary` gains `carriedIn`, `carriesOut`, `outsideLimitsCount`, `outsideLimitsAmount`, `forecast` (`MonthForecast`: `planned`, `expectedExpenses`, `expectedResult`, `expectedTotalLeft`); `LimitUsage` gains `carriedIn`, `carriesOut`, `planned` |
 
 All additions are new fields; older clients ignore them (backward compatible). The web regenerates its client in the
-same change ([ADR-0042](../../../../../adr/0042-typed-client-from-openapi.md)).
+same change ([ADR-0029](../../../../../adr/0029-typed-client-from-openapi.md)).
 
 ## New operations
 

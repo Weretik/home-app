@@ -18,7 +18,7 @@ export type SavingsDirection = Schema<'SavingsDirection'>;
 const savingsKey = [...moduleKeys.expenses, 'savings'] as const;
 
 /** One month's movements of the jar, page by page, with the month's sums and balances. */
-/** A month's jar movements' query, also used to load it ahead for offline use (ADR-0075). */
+/** A month's jar movements' query, also used to load it ahead for offline use (ADR-0048). */
 export const savingsMovementsQuery = (month: Month) =>
   infiniteQueryOptions({
     queryKey: [...savingsKey, 'movements', month],
@@ -39,7 +39,7 @@ export function useSavingsMovements(month: Month) {
   return useInfiniteQuery(savingsMovementsQuery(month));
 }
 
-/** The query of `useSavingsOverview`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useSavingsOverview`, also used to load it ahead for offline use (ADR-0048). */
 export const savingsOverviewQuery = () =>
   queryOptions({
     queryKey: [...savingsKey, 'months'],

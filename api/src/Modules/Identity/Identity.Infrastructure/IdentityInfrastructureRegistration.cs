@@ -25,7 +25,7 @@ public static class IdentityInfrastructureRegistration
 
     /// <summary>
     /// The entries by their index (<c>AllowedEmails:0</c>, <c>:1</c>, ...), a missing index read as empty, so an entry
-    /// keeps its position and with it the person it stands for (ADR-0059).
+    /// keeps its position and with it the person it stands for (ADR-0039).
     /// </summary>
     private static IEnumerable<string?> AllowedEmails(IConfigurationSection section)
     {

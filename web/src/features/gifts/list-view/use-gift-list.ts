@@ -45,7 +45,7 @@ export function useGiftList(archived: boolean) {
       status.mutate({ gift, status: next }),
     isChanging: (gift: GiftItem) =>
       status.isPending && status.variables?.gift.id === gift.id,
-    /** A failed quick status change, or a link to a gift neither tab holds (ADR-0052). */
+    /** A failed quick status change, or a link to a gift neither tab holds (web design decisions). */
     statusError: status.error
       ? describeWriteError(status.error, 'змінити').message
       : link.missing

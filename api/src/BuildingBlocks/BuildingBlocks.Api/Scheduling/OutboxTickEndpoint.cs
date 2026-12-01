@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 namespace BuildingBlocks.Api.Scheduling;
 
 /// <summary>
-/// <c>POST /internal/outbox/tick</c>: the scheduler (a GitHub Actions cron, ADR-0037) calls it every few minutes, and
+/// <c>POST /internal/outbox/tick</c>: the scheduler (a GitHub Actions cron, ADR-0025) calls it every few minutes, and
 /// each call sends the due outbox messages of all modules. No background thread is needed, so the API can sleep.
 /// </summary>
 public static class OutboxTickEndpoint

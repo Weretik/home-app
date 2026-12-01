@@ -6,7 +6,7 @@ The machine-readable contract is [`docs/contracts/openapi.json`](../../../../../
 the endpoints on every build (ADR-0008). This page records the decisions; the schema lives only there. Consumer: the
 web app, through `npm run contracts:generate`.
 
-All routes are under `/api/gifts`, tag `Gifts`, open without sign-in (ADR-0018). Enums travel as strings. Every write
+All routes are under `/api/gifts`, tag `Gifts`, open without sign-in (ADR-0017). Enums travel as strings. Every write
 uses the `PublicWrite` rate limit and lists `429`.
 
 | operationId | Method and route | Body / headers | Success | Errors |

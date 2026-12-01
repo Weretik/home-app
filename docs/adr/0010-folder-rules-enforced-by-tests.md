@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend and web · code organisation |
-| **Related** | [ADR-0032](0032-every-rule-checked-by-a-test.md), [ADR-0043](0043-feature-folders-checked-in-ci.md), quality targets MOD2, MOD3 |
+| **Related** | [ADR-0021](0021-every-rule-checked-by-a-test.md), [ADR-0030](0030-feature-folders-checked-in-ci.md), quality targets MOD2, MOD3 |
 
 ## Context
 
@@ -34,7 +34,7 @@ class next to the last one it saw. The owner wants any file to be found in two s
 a seventh splits it by meaning into named subfolders of at least two files each. No empty folders, no wrapper folders
 (a folder with only one subfolder) and no new one-file folders. Generated code (EF `Migrations/`, the web
 `generated/`) is exempt. The rule applies to `src/` and `tests/` and, with line limits per file, to the web app
-([ADR-0043](0043-feature-folders-checked-in-ci.md)).
+([ADR-0030](0030-feature-folders-checked-in-ci.md)).
 
 ## Consequences
 

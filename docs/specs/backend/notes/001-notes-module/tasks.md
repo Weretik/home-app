@@ -16,7 +16,7 @@ refactor → affected regression run. Evidence is the CI run of the pull request
 | TS-007 | Access: 401 without a session, scheduler key reads only | endpoints | integration (the identity sweeps pick up the new reads) | R-014, SC-007 |
 | TS-008 | Contract: `WithName`, `WithSummary`, `Produces…`, regenerated `openapi.json` | `Notes.Api/Endpoints/` | architecture (OpenAPI) tests | — |
 | TS-009 | Deploy: migrations bundle and smoke reads in `.github/workflows/api.yml` | workflow | CI | R-014 |
-| TS-010 | Docs: module page, ADR-0060 and ADR-0061, C4, README and AGENTS.md module lists | `api/docs/`, `AGENTS.md`, `README.md` | review | — |
+| TS-010 | Docs: module page, ADR-0040 and ADR-0041, C4, README and AGENTS.md module lists | `api/docs/`, `AGENTS.md`, `README.md` | review | — |
 
 ## Readiness
 

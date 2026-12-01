@@ -1,7 +1,7 @@
 namespace ArchitectureTests.Http;
 
 /// <summary>
-/// Every endpoint needs a signed-in member through the fallback policy of the Identity module (ADR-0057). Only the
+/// Every endpoint needs a signed-in member through the fallback policy of the Identity module (ADR-0037). Only the
 /// endpoints below may opt out with <c>AllowAnonymous</c>, each for its reason; a new one fails here until it is
 /// listed. <c>IdentityProtectionApiTests</c> checks the same at run time.
 /// </summary>
@@ -14,9 +14,9 @@ public sealed class AuthorizationRulesTests
         ["ApiDocumentation.cs"] = "/openapi/v1.json: the contract is committed to the public repository anyway",
         ["SignInEndpoint.cs"] = "the way in; rate limit SignIn",
         ["OutboxTickEndpoint.cs"] = "the scheduler key header (ADR-0006)",
-        ["NotificationsTickEndpoint.cs"] = "the scheduler key header (ADR-0037)",
-        ["TelegramWebhookEndpoint.cs"] = "Telegram's secret header (ADR-0036)",
-        ["ImportSheetEndpoint.cs"] = "the import key header, unset in production (ADR-0017)",
+        ["NotificationsTickEndpoint.cs"] = "the scheduler key header (ADR-0025)",
+        ["TelegramWebhookEndpoint.cs"] = "Telegram's secret header (ADR-0024)",
+        ["ImportSheetEndpoint.cs"] = "the import key header, unset in production (Expenses design decisions)",
     };
 
     [Fact]

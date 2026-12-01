@@ -7,7 +7,7 @@
   ([ADR-0008](../../../../../adr/0008-openapi-generated-from-code.md)).
 - Provider revision: the commit that adds the Gifts endpoints — **to record in EN-001**.
 - Consumer snapshot: `web/src/api-client/generated/api.ts`, from `npm run contracts:generate` (openapi-typescript),
-  [ADR-0042](../../../../../adr/0042-typed-client-from-openapi.md).
+  [ADR-0029](../../../../../adr/0029-typed-client-from-openapi.md).
 - Status: **verified** against the generated client on 2026-11-26 (`npm run contracts:generate`, re-run at the end with
   no change). The enum of priorities is generated as `Priority`; the summary types are `GiftsSummary`,
   `RecipientSummary`, `GiftCounts`, `SummaryGift`, `UpcomingOccasion`; creates answer `CreatedGiftsEntry`.
@@ -70,7 +70,7 @@ and delete take no `If-Match` (categories carry no version); gift, status and de
   form and data, reused on retry, renewed after success, a data change or `idempotency_key_reused`
   ([rules, Writes](../../../../../rules/web.md#writes)); every submit is disabled while pending; the quick status buttons
   are disabled for that card while its request is pending.
-- Auth and permissions: ➖ none (ADR-0018); writes are rate limited (429 handled).
+- Auth and permissions: ➖ none (ADR-0017); writes are rate limited (429 handled).
 - Rollout: API first, then `contracts:generate`, then web (AGENTS.md merge order).
 
 ## Contract verification

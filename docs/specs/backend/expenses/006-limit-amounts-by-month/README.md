@@ -8,10 +8,10 @@
 - **Requirements source:** the owner, 2026-11-27: «делай что бы каждый месяц фиксировал свой лимит» (lowering a limit
   must not rewrite past months)
 - **Frontend counterpart:** [web 006](../../../web/expenses/006-limit-amounts-by-month/README.md)
-- **Decision:** [ADR-0062](../../../../adr/0062-limit-amounts-kept-by-month.md)
+- **Decision:** [Expenses design decisions](../../../../modules/expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)
 
 Until now a spending limit and the monthly limit on all expenses had one amount for every period, and the carry-over
-([ADR-0030](../../../../adr/0030-limit-carry-over-like-the-sheet.md)) used today's amount for past periods too, so
+([Expenses design decisions](../../../../modules/expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day)) used today's amount for past periods too, so
 lowering a limit added overspend to months that were already over. From now on an amount is kept with the month (or
 quarter) it starts in: changing it applies from a chosen period onward, and earlier periods keep the amount they had.
 Excluded: per-month history of the savings goal and of `LimitsFrom`, a history of names or categories of a limit.

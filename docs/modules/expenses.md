@@ -3,14 +3,14 @@
 The household's money: what the family members spend, receive and put aside, by category and person. It replaces the
 Google Sheet «Учёт расходов» (and its Telegram bot), whose history starts on 1 October 2026. The module was added in
 [ADR-0016](../adr/0016-expenses-module-model.md); its data came over from the sheet once, as
-[ADR-0017](../adr/0017-one-time-sheet-import.md) describes. Since then the entries are added and edited on the
+[Expenses design decisions](expenses.md#the-google-sheet-is-imported-once-through-a-keyed-idempotent-command) describes. Since then the entries are added and edited on the
 site. The module also keeps the budget (spending limits, the monthly limit and the savings goal,
-[ADR-0022](../adr/0022-spending-limits-as-category-sets.md)) and computes a month's summary from the entries
-([ADR-0023](../adr/0023-month-summary-computed-on-read.md)), with overspend carried into the next period like the
-sheet ([ADR-0030](../adr/0030-limit-carry-over-like-the-sheet.md)) and a forecast from planned expenses
-([ADR-0031](../adr/0031-planned-expenses-for-the-forecast.md)). Limit amounts are kept by the month (or quarter)
+[Expenses design decisions](expenses.md#spending-limits-are-named-overlapping-sets-of-categories-stored-in-the-module)) and computes a month's summary from the entries
+([Expenses design decisions](expenses.md#the-month-summary-is-computed-on-every-read-no-totals-are-stored)), with overspend carried into the next period like the
+sheet ([Expenses design decisions](expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day)) and a forecast from planned expenses
+([Expenses design decisions](expenses.md#planned-expenses-are-their-own-table-and-are-recorded-into-real-expenses)). Limit amounts are kept by the month (or quarter)
 they start in, so changing a limit never rewrites earlier periods
-([ADR-0062](../adr/0062-limit-amounts-kept-by-month.md)).
+([Expenses design decisions](expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)).
 
 Code: [`src/Modules/Expenses`](../../api/src/Modules/Expenses). Schema: `expenses`. Specifications (SDD), one per feature:
 [001 entries and the sheet import](../specs/backend/expenses/001-entries-and-sheet-import/README.md),
@@ -97,22 +97,22 @@ classDiagram
 | Concept | Meaning | In the old sheet |
 | --- | --- | --- |
 | `Expense` | Money spent on one day for one purpose. | a row of «Расходы» |
-| `Expense.OutsideLimits` | «Не в лимиты»: a deliberate one-off spend above the limits. Counts in the month's totals, but in no limit, not in the monthly limit and not in the carry-over ([ADR-0030](../adr/0030-limit-carry-over-like-the-sheet.md)). | none (the sheet had no such mark) |
-| `PlannedExpense` | An expense expected in a month but not made yet: name, category, payer, amount. Counts toward its limits in the forecast; recorded as a real expense when paid ([ADR-0031](../adr/0031-planned-expenses-for-the-forecast.md)). | «План / Факт / Прогноз» in «Сводка» |
+| `Expense.OutsideLimits` | «Не в лимиты»: a deliberate one-off spend above the limits. Counts in the month's totals, but in no limit, not in the monthly limit and not in the carry-over ([Expenses design decisions](expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day)). | none (the sheet had no such mark) |
+| `PlannedExpense` | An expense expected in a month but not made yet: name, category, payer, amount. Counts toward its limits in the forecast; recorded as a real expense when paid ([Expenses design decisions](expenses.md#planned-expenses-are-their-own-table-and-are-recorded-into-real-expenses)). | «План / Факт / Прогноз» in «Сводка» |
 | `Income` | Money one person received. No categories. | a row of «Доходы» |
-| `SavingsMovement` | Money put into the savings jar («Копилка», card *8140) or taken out of it. The amount is signed: plus is a deposit, minus a withdrawal ([ADR-0021](../adr/0021-savings-jar-as-signed-movements.md)). | a row of «Копилка» |
+| `SavingsMovement` | Money put into the savings jar («Копилка», card *8140) or taken out of it. The amount is signed: plus is a deposit, minus a withdrawal ([Expenses design decisions](expenses.md#the-savings-jar-is-a-log-of-signed-movements-the-balance-is-never-stored)). | a row of «Копилка» |
 | `SavingsDirection` | `Deposit` or `Withdrawal`, derived from the sign; not stored. | the colour of the row |
 | `Category` | What an expense was for. Data, not an enum: the family renames, adds and merges categories. | «Справочник», column B |
 | `Payer` | Whom an expense is booked to: `Vitaliy`, `Maria`, or `Shared` for household spending (groceries, home). | «Кто» in «Расходы» |
 | `Person` | `Vitaliy` or `Maria`; who received an income or moved money in the jar. | «Кто» in «Доходы» and «Копилка» |
 | `PaymentMethod` | `Card` or `Cash`. | «Оплата» |
-| `SpendingLimit` | How much may be spent on a named set of categories in a month or a quarter. Limits may overlap: one category can count towards several limits ([ADR-0022](../adr/0022-spending-limits-as-category-sets.md)). | a row of «Бюджет» |
+| `SpendingLimit` | How much may be spent on a named set of categories in a month or a quarter. Limits may overlap: one category can count towards several limits ([Expenses design decisions](expenses.md#spending-limits-are-named-overlapping-sets-of-categories-stored-in-the-module)). | a row of «Бюджет» |
 | `LimitPeriod` | `Month` or `Quarter`: the calendar month or calendar quarter a limit covers. | monthly and quarterly limits in «Бюджет» |
 | `BudgetSettings` | The one row of budget numbers not tied to categories: `MonthlyLimits` on all expenses of a month (by month, `0` means none in that month), the `SavingsGoal` for the jar (`0` means none), and `LimitsFrom`, the day limits start carrying overspend. | the overall limit, the jar goal and «Справочник!H2» of the sheet |
-| `AmountHistory` | A value object of steps `{ from, amount }`, oldest first: the amount of a period is the amount of the last step that starts on or before the period's first day (`Domain/Budget/Amounts/`, [ADR-0062](../adr/0062-limit-amounts-kept-by-month.md)). | none (the sheet had one amount per limit) |
+| `AmountHistory` | A value object of steps `{ from, amount }`, oldest first: the amount of a period is the amount of the last step that starts on or before the period's first day (`Domain/Budget/Amounts/`, [Expenses design decisions](expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)). | none (the sheet had one amount per limit) |
 | `LimitCarryOver` | The sheet's carry-over formula as a pure function (`Domain/Budget/`). | «Перенос с прошлого мес.» in «Бюджет» |
-| `MonthSummary` | A read model, never stored: one month's incomes, expenses, result, jar, limit usage with carry-over and the forecast ([ADR-0023](../adr/0023-month-summary-computed-on-read.md)). | «Сводка» and «Бюджет» |
-| `Version` | The row version, PostgreSQL `xmin`; changes on every save ([ADR-0020](../adr/0020-row-version-via-xmin-for-edits.md)). | none |
+| `MonthSummary` | A read model, never stored: one month's incomes, expenses, result, jar, limit usage with carry-over and the forecast ([Expenses design decisions](expenses.md#the-month-summary-is-computed-on-every-read-no-totals-are-stored)). | «Сводка» and «Бюджет» |
+| `Version` | The row version, PostgreSQL `xmin`; changes on every save ([ADR-0019](../adr/0019-row-version-via-xmin-for-edits.md)). | none |
 
 Rules (in `Expenses.Domain`, tested in `tests/UnitTests/Expenses`):
 
@@ -156,14 +156,14 @@ Budget rules (`Domain/Budget/`):
   (`expenses.budget_settings_invalid`). `LimitsFrom` is a day in 2000–2100 (`expenses.limits_from_out_of_range`),
   seeded 2026-11-01 like the sheet. There is exactly one settings row, created by the `Budget` migration.
 
-Carry-over rules (`LimitCarryOver`, [ADR-0030](../adr/0030-limit-carry-over-like-the-sheet.md)), exactly as
+Carry-over rules (`LimitCarryOver`, [Expenses design decisions](expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day)), exactly as
 the sheet's «Перенос с прошлого мес.»:
 
 - Periods are walked from the first counted one up to the period asked about: for a monthly limit the first month
   that starts on or after `LimitsFrom`, for a quarterly one the quarter that holds `LimitsFrom`. Earlier periods
   carry nothing, and their `carriedIn` and `carriesOut` are 0.
 - `carry(first) = 0`, `carry(k+1) = max(0, carry(k) + spent(k) − amount(k))`, where `amount(k)` is the amount of
-  period `k` itself ([ADR-0062](../adr/0062-limit-amounts-kept-by-month.md)); a period whose amount is 0 (the
+  period `k` itself ([Expenses design decisions](expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)); a period whose amount is 0 (the
   monthly limit off from some month) has no limit, so the carry is 0 after it. Unspent money never carries forward;
   it only pays off earlier overspend.
 - For the period asked about (with its own amount): `carriedIn = carry`, `left = amount − spent − carriedIn`,
@@ -173,7 +173,7 @@ the sheet's «Перенос с прошлого мес.»:
 - The monthly limit on all expenses carries the same way over months, with every expense the limits count; with no
   monthly limit both figures are 0.
 
-Planned expense rules (`Domain/Planning/`, [ADR-0031](../adr/0031-planned-expenses-for-the-forecast.md)):
+Planned expense rules (`Domain/Planning/`, [Expenses design decisions](expenses.md#planned-expenses-are-their-own-table-and-are-recorded-into-real-expenses)):
 
 - A plan belongs to a month (stored as its first day; `expenses.planned_month_invalid` otherwise), has a name
   (trimmed, 1–100 characters, `expenses.planned_name_required`, `expenses.planned_name_too_long`), an existing
@@ -230,7 +230,7 @@ Summary rules (`Features/Summary/`), as in «Сводка»:
   racing copy hits the primary key and is answered like a repeat. One table serves all kinds, instead of a key
   column on each.
 - **Edits** carry the version the person started from; a mismatch, or a row changed between reading and saving,
-  answers `409` `expenses.changed_meanwhile` ([ADR-0020](../adr/0020-row-version-via-xmin-for-edits.md)).
+  answers `409` `expenses.changed_meanwhile` ([ADR-0019](../adr/0019-row-version-via-xmin-for-edits.md)).
 - An unknown id answers `404` (`expenses.expense_not_found`, `expenses.income_not_found`,
   `expenses.savings_movement_not_found`, `expenses.limit_not_found`, `expenses.planned_expense_not_found`); an unknown category `404`
   `expenses.category_not_found`.
@@ -265,7 +265,7 @@ Schema `expenses`, migration history in `expenses.__ef_migrations_history`. Migr
 
 Enums are stored as their names (`Shared`, `Card`, `Quarter`) so the data reads without the code. Ids are UUID v7
 (the seeded limits and the settings row have fixed ids), typed in the code (`ExpenseId`, `CategoryId` …) and stored as
-plain `uuid` ([ADR-0077](../adr/0077-typed-ids-for-every-entity.md)). `Version` on expenses, incomes, savings movements, planned
+plain `uuid` ([ADR-0050](../adr/0050-typed-ids-for-every-entity.md)). `Version` on expenses, incomes, savings movements, planned
 expenses, spending limits and budget settings is PostgreSQL's system column `xmin`, mapped as the row version: it has no column of its
 own and costs no storage.
 
@@ -287,7 +287,7 @@ and the settings: monthly limit 50 000, savings goal 100 000. Later changes are 
 ## HTTP API
 
 All under `/api/expenses`, tag `Expenses`. Reads and writes need a signed-in member
-([ADR-0057](../adr/0057-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit (60
+([ADR-0037](../adr/0037-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit (60
 requests a minute per client address in `appsettings.json`) and can answer `429`.
 
 | Operation | Route | Notes |
@@ -378,3 +378,276 @@ and model changes.
 | Платежи | Платежи | planned (recurring mandatory payments) |
 | Баланс по месяцам | По месяцам | planned |
 | Справочник | Категории | planned (managing categories) |
+
+## Design decisions
+
+Choices that shape only this part of the system. Decisions that cross modules or are hard to reverse are
+[architecture decision records](../adr/README.md).
+
+### The Google Sheet is imported once through a keyed, idempotent command
+
+*Decided 2026-11-26; was ADR-0017 before the ADR log was trimmed on 2026-12-01.*
+
+About 250 expenses and 20 incomes from October 2026 live in the Google Sheet. They must reach the production database
+once and exactly, without a person typing them again and without putting the family's financial data into the
+repository. The database password lives only in the App Service and in a GitHub secret.
+
+**Options weighed:**
+
+- A. An `ImportSheet` command that reads the tabs as the Sheets API returns them, with an import key per row under a unique index; a hidden endpoint enabled only while a key is set (chosen): an extra endpoint while the sheet lives
+- B. Export to CSV, commit a seed migration: financial data in git history forever
+- C. Type the entries in on the site: typing mistakes
+- D. A SQL script written by hand: no tests of the conversion
+
+**Decision:**
+
+- `ImportSheet` reads both tabs as rows of cell text (header first), checks every cell and stores all rows or none.
+- Every row gets an import key (a hash of its values plus its position among identical rows) under a unique index; a
+  repeat skips what is stored; a racing repeat ends in 409.
+- `POST /api/expenses/imports/sheet`, hidden from OpenAPI, enabled only while the App Service setting
+  `Expenses__Import__Key` is set, compared in constant time with the `X-Import-Key` header, rate limited.
+- In practice the import runs against a local API and database; the stored rows are dumped with
+  `pg_dump --data-only --inserts --on-conflict-do-nothing` and the script is run against production in DBeaver, so the
+  production key stays unset. The «Копилка» tab is an optional third tab of the same endpoint.
+
+**Consequences:**
+
+- **Better:** the data never passes through git; the conversion is tested; the same command can catch up rows added
+  to the sheet while both are in use.
+- **Worse / accepted cost:** one more endpoint and an `Imports/` folder until the sheet is retired; then both can be
+  removed in one change, and the import keys stay as a record of origin.
+
+**Revisit when:**
+
+- The sheet is retired: remove the endpoint.
+
+### The savings jar is a log of signed movements; the balance is never stored
+
+*Decided 2026-11-26; was ADR-0021 before the ADR log was trimmed on 2026-12-01.*
+
+The sheet's «Копилка» tab tracks money put aside on one card: each row has a date, a person, an amount with a sign
+(plus put in, minus taken out) and a comment; the sheet sums them into a balance and monthly totals. It is the next tab
+to move after expenses and incomes. Volume: a few movements a month.
+
+**Options weighed:**
+
+- A. `SavingsMovement` with a signed amount; balance and totals summed in SQL on read (chosen): reads sum the whole table
+- B. Movements plus a stored running balance: balance drifts after an edit of an old row
+- C. Two tables, deposits and withdrawals: double code for one idea
+- D. Monthly snapshots: a job to keep snapshots right
+
+**Decision:**
+
+- The jar belongs to the Expenses module: `SavingsMovement`, its own aggregate in `Domain/Savings/`, table
+  `expenses.savings_movements`.
+- The amount is signed as in the sheet; zero is refused. `SavingsDirection` is derived from the sign and never stored.
+  Otherwise the rules of expenses and incomes apply (date range, kopecks, maximum, comment).
+- The current balance, a month's opening and closing balance and the monthly deposits and withdrawals are sums in SQL.
+- Creates, edits and deletes follow the module's other entries: `Idempotency-Key`, row version, import keys for rows
+  from the sheet.
+
+**Consequences:**
+
+- **Better:** no stored balance can drift.
+- **Worse / accepted cost:** each read sums the whole table; at a few rows a month that stays small for years. A
+  monthly snapshot table can be added behind the same API if it ever does not.
+- A second jar or account would need an account id on the movement: a later decision.
+
+**Revisit when:**
+
+- The jar table passes about 10 000 rows or the summary query shows up in PERF1; or a second jar is needed.
+
+### Spending limits are named, overlapping sets of categories stored in the module
+
+*Decided 2026-11-26; was ADR-0022 before the ADR log was trimmed on 2026-12-01.*
+
+The sheet's «Бюджет» tab sets how much may be spent, and «Сводка» compares it with what was spent. Its limits do not
+map one to one onto categories: «Еда и быт» is Продукты plus Быт; two limits («Уход и косметика», «Зоотовары») are per
+quarter; «Другое» counts ten categories, three of which also have a limit of their own. The sheet also has a limit on
+all expenses of a month and a goal for the savings jar. The family wants to change these numbers on the site.
+
+**Options weighed:**
+
+- A. `SpendingLimit` aggregate: name, period (`Month`/`Quarter`), amount, a set of category ids; limits may overlap (chosen): an array without a foreign key
+- B. A limit column on `Category`
+- C. A budget per month copied forward: a copy job and 12× the rows
+- D. A join table limit ↔ category: one more table for a set that is always read whole
+
+**Decision:**
+
+- The budget is in `Expenses/Domain/Budget/`. `SpendingLimit`: a name, a `LimitPeriod` (calendar `Month` or
+  `Quarter`), a positive amount and a set of at least one category id, each once. A category may count towards any
+  number of limits. Spent = the expenses in its categories over its period, whoever paid.
+- The category ids are a `uuid[]` column of `expenses.spending_limits`, read as a set, never joined on; handlers check
+  every id is a stored category on create and edit. Categories cannot be deleted today; when they can, the delete must
+  handle the limits that name them.
+- `BudgetSettings` is a singleton row with the monthly limit on all expenses and the savings goal (`0` = none).
+- Writes follow the module: `Idempotency-Key` on create, `xmin` in `If-Match` on edits, the `PublicWrite` rate limit.
+- The `Budget` migration seeds the sheet's limits and settings with SQL (EF seed data cannot hold the array without a
+  model change on every build).
+
+**Consequences:**
+
+- **Better:** every limit of the sheet is expressed without special cases; new combinations need no code.
+- **Worse / accepted cost:** the array can name a category that no longer exists; the write check and the absence of
+  category deletes keep it consistent for now.
+- **Changed later:** overspend carries over ([Expenses design decisions](expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day)); amounts are kept by
+  month ([Expenses design decisions](expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)).
+
+**Revisit when:**
+
+- Categories become deletable (then the delete updates the limits), or a limit needs more than a month or quarter.
+
+### The month summary is computed on every read; no totals are stored
+
+*Decided 2026-11-26; was ADR-0023 before the ADR log was trimmed on 2026-12-01.*
+
+The sheet's «Сводка» tab shows a month at a glance: incomes by person, expenses by payer, the result after the savings
+jar, the jar's balance and goal, each limit with what is left and the per-day allowance, the top categories. The home
+page needs the same. Every figure depends on expenses, incomes and jar movements of the month (and the quarter for
+quarterly limits), which can be added, edited or deleted at any time. Volume: about 100 expenses a month.
+
+**Options weighed:**
+
+- A. Compute on read: grouped sums in SQL, limit usage and top-5 in memory (chosen): cost grows with data
+- B. Stored monthly totals updated on each write: drift after a missed path
+- C. A cached summary invalidated on writes: cache rules; free tier has 1 GB RAM
+- D. A materialised view refreshed by the tick: stale figures
+
+**Decision:**
+
+- `GetMonthSummary` (`GET /api/expenses/summary?year&month`) computes on every request; nothing is stored or cached.
+- `result` = incomes − expenses − the jar's net movement of the month, as in the sheet.
+- A monthly limit is measured over the month, a quarterly one over the calendar quarter that holds the month.
+- "Today" (days left, per-day allowance) is the current date in `Europe/Kyiv` from the injected `TimeProvider`; the
+  per-day allowance is `null` for a period that is not running now.
+- The result was compared with the sheet for November 2026.
+
+**Consequences:**
+
+- **Better:** the summary can never disagree with the entries.
+- **Worse / accepted cost:** each request runs several grouped queries; the jar balance sums the whole jar table.
+  Measure before storing totals ([quality targets, notes](../architecture/quality-targets.md#notes)).
+- The answer depends on the day it is asked; tests set the day through a fake `TimeProvider`.
+
+**Revisit when:**
+
+- The summary's P95 exceeds 0.4 s in measurements; then add monthly totals behind the same endpoint.
+
+### Overspend carries over like the sheet, computed on read from a start day
+
+*Decided 2026-11-26; was ADR-0030 before the ADR log was trimmed on 2026-12-01.*
+
+The old «Бюджет» sheet does not forget overspend: its column «Перенос с прошлого мес.» takes what a limit went over in
+one month from the next month, starting at the day in «Справочник!H2» (2026-11-01). The site measured every period on
+its own ([Expenses design decisions](expenses.md#spending-limits-are-named-overlapping-sets-of-categories-stored-in-the-module) said overspend is not carried), so a big month looked fine
+again on the first of the next one. The family also makes rare, deliberate one-off spends (a fridge, a trip) that
+should show in the month's totals but not eat the limits or roll into later months.
+
+**Options weighed:**
+
+- A. Walk the sheet's carry formula in memory over one grouped query since `LimitsFrom`; an `OutsideLimits` flag on expenses (chosen): read grows with time
+- B. Store the carry per limit and month, updated on writes: every edit of an old month must recompute later rows
+- C. No carry (keep Expenses design decisions): overspend forgotten each month
+
+**Decision:**
+
+- Carry follows the sheet exactly: from the first counted period, `carry(next) = max(0, carry + spent − limit)`. For the
+  asked period: `carriedIn` = carry, `left = amount − spent − carriedIn`, `percent = round((spent + carriedIn) / amount × 100)`,
+  `carriesOut = max(0, spent + carriedIn − amount)`. Unspent money never carries forward.
+- Monthly limits step by month, quarterly by quarter. The first counted period is the first month starting on or after
+  `BudgetSettings.LimitsFrom` (or the quarter holding it); earlier periods carry nothing.
+- The monthly limit on all expenses («ИТОГО») carries the same way.
+- `LimitsFrom` is a column of the settings row, seeded with 2026-11-01, editable through `PUT /api/expenses/budget/settings`.
+- An expense can be marked `OutsideLimits` («Не в лимиты»): it counts in the month's totals, by payer, in top categories
+  and the result, but in no limit and no carry; the summary reports their count and sum.
+- Nothing new is stored: one grouped query per category and month from the quarter holding `LimitsFrom`, walked by the
+  pure function `LimitCarryOver` in `Domain/Budget`.
+
+**Consequences:**
+
+- **Better:** the site shows what the sheet showed; editing an old month updates every later carry.
+- **Worse / accepted cost:** the read spans all months since `LimitsFrom` (about 14 × 12 rows a year). Moving
+  `LimitsFrom` forward is the way to start over.
+- **Changed later:** past periods use the amount of their own month ([Expenses design decisions](expenses.md#limit-amounts-are-kept-by-the-period-they-start-in-so-a-change-never-rewrites-the-past)).
+
+**Revisit when:**
+
+- The summary's P95 nears 0.4 s, or the family wants unspent money to carry forward.
+
+### Planned expenses are their own table and are recorded into real expenses
+
+*Decided 2026-11-26; was ADR-0031 before the ADR log was trimmed on 2026-12-01.*
+
+The family wants to write down expenses they expect this month or later (a gift, an annual insurance) to see where the
+month and its limits are heading («Прогноз»). The sheet's «План / Факт / Прогноз» block did this with loose cells. A
+plan is not money spent: it must not show in the expense list or the month's totals, but it should count against its
+category's limits in the forecast. When the money is spent, the plan becomes a real expense. Volume: up to 30 plans a
+month.
+
+**Options weighed:**
+
+- A. A `PlannedExpense` aggregate and a `record` operation that creates the expense and deletes the plan in one save (chosen)
+- B. A `planned` flag on `Expense`: a forgotten filter mixes plans into totals
+- C. Forecast numbers typed into settings: no link to categories
+
+**Decision:**
+
+- `PlannedExpense` (`expenses.planned_expenses`): month (first day), name, category (foreign key), payer, amount,
+  creation time, `xmin` version. No «outside limits» flag: a plan always counts toward its limits in the forecast.
+- CRUD under `/api/expenses/planned`: `Idempotency-Key` on create, `If-Match` on edit, delete without a version,
+  `PublicWrite` limit.
+- `POST /api/expenses/planned/{id}/record` creates an expense with the plan's payer, category and amount on the given
+  date and deletes the plan in the same save, guarded by the plan's version. No `Idempotency-Key`: a repeat finds the
+  plan gone and answers 404, so nothing is recorded twice.
+- The summary gets a `forecast` (planned, expected expenses, expected result, expected room in the monthly limit) and
+  each limit a `planned` sum over its period. Plans never change the carry-over.
+
+**Consequences:**
+
+- **Better:** expectations and history stay apart; recording is one tap and happens once.
+- **Worse / accepted cost:** a retried «record» after a lost answer gets 404 and the client reloads. Recurring plans
+  (the sheet's «Платежи») are not modelled.
+
+**Revisit when:**
+
+- Recurring payments are wanted (built on this table).
+
+### Limit amounts are kept by the period they start in, so a change never rewrites the past
+
+*Decided 2026-11-27; was ADR-0062 before the ADR log was trimmed on 2026-12-01.*
+
+[Expenses design decisions](expenses.md#overspend-carries-over-like-the-sheet-computed-on-read-from-a-start-day) carried overspend like the sheet and used the current amount of a
+limit for past periods too. The family lowers limits from time to time; with one amount per limit every change
+rewrote the past: closed months suddenly showed more overspend and pushed a bigger carry into the current month. The
+owner asked that every month keeps its own limit.
+
+**Options weighed:**
+
+- A. A list of steps (amount + first day of its period) as a value object, stored as `jsonb` on the limit's row (chosen): not filterable in SQL (never needed)
+- B. A child table of amounts per limit: joins for every summary
+- C. Snapshot each month's amount by a job: a job on a host without jobs
+- D. Keep one amount: the problem stays
+
+**Decision:**
+
+- A category limit and the monthly limit keep steps: an amount and the first day of the month (or quarter) it starts in.
+  A period's amount is the last step starting on or before it.
+- A change applies from a chosen period on and replaces later steps; without a chosen period it applies from the
+  current one, and an amount already in force there changes nothing. A change of month ↔ quarter starts the history
+  again.
+- The carry-over walks the periods with each period's own amount; amount 0 resets the carry.
+- The steps are the value object `AmountHistory` (a `readonly record struct` since
+  [ADR-0051](../adr/0051-value-objects-and-checked-aggregate-roots.md)), stored as `jsonb`.
+- The migration turned each existing amount into one step from 2000-01-01 and only added columns; the old single-amount
+  columns were removed later (add first, remove later).
+
+**Consequences:**
+
+- **Better:** changing a limit no longer changes earlier months; the budget page can show earlier amounts.
+- **Worse / accepted cost:** choosing a past month as the start rewrites that month and later ones (on purpose). The
+  savings goal and `LimitsFrom` still have one value.
+
+**Revisit when:**
+
+- The savings goal needs the same history, or limits are filtered by amount in SQL.

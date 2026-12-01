@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · API contract |
-| **Related** | [ADR-0042](0042-typed-client-from-openapi.md), [ADR-0079](0079-one-documentation-folder.md), quality target MOD2 |
+| **Related** | [ADR-0029](0029-typed-client-from-openapi.md), [ADR-0052](0052-one-documentation-folder.md), quality target MOD2 |
 
 ## Context
 
@@ -34,7 +34,7 @@ the error shows only in production. The web app should get compile errors instea
 **Option A.** `Host.Api` writes `docs/contracts/openapi.json` on every build. Every endpoint declares `WithName`
 (unique camelCase operation id), `WithSummary`, `Produces<T>` for each body and `ProducesProblem`. The file is
 committed; the API workflow runs `git diff --exit-code` on it after the build. The web app generates its TypeScript
-types from it ([ADR-0042](0042-typed-client-from-openapi.md)). Merge order for a contract change: API, regenerate the
+types from it ([ADR-0029](0029-typed-client-from-openapi.md)). Merge order for a contract change: API, regenerate the
 web client, web.
 
 ## Consequences
@@ -59,5 +59,5 @@ CI drift check in `.github/workflows/api.yml`; `OpenApiDocumentTests` (`Every_Op
 | Date | Change |
 | --- | --- |
 | 2026-11-16 | Accepted (from the template). Was backend ADR 0008. |
-| 2026-11-30 | The document moved to the root `docs/contracts/` ([ADR-0079](0079-one-documentation-folder.md)). |
+| 2026-11-30 | The document moved to the root `docs/contracts/` ([ADR-0052](0052-one-documentation-folder.md)). |
 | 2026-12-01 | Rewritten in the full ADR template; renumbered. |

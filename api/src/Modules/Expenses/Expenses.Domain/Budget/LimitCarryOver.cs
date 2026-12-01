@@ -5,7 +5,7 @@ namespace Expenses.Domain.Budget;
 /// limit is taken from the next period, and what a period leaves unspent first pays that debt off. Starting with the
 /// first counted period, <c>carry(next) = max(0, carry + spent - limit)</c>, so the carry never goes below zero and
 /// savings are not carried forward. Monthly limits step by month, quarterly ones by quarter, and every period is measured
-/// against its own amount (ADR-0062); a period without a limit (amount 0) takes nothing in and passes nothing on, so
+/// against its own amount (Expenses design decisions); a period without a limit (amount 0) takes nothing in and passes nothing on, so
 /// the carry starts again from 0 after it.
 /// </summary>
 public static class LimitCarryOver

@@ -7,7 +7,7 @@
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [docs/specs/backend/identity/001-google-sign-in](../../../backend/identity/001-google-sign-in/README.md)
   (rules R-001…R-012, contract `signIn`, `signOut`, `getCurrentMember`)
-- **Decision:** [ADR-0068](../../../../adr/0068-sign-in-gate-with-google-button-and-bearer-token.md)
+- **Decision:** [ADR-0046](../../../../adr/0046-sign-in-gate-with-google-button-and-bearer-token.md)
 
 Only the family members may use the site. Before anything else the app shows a sign-in screen with the «Sign in with
 Google» button; after it, the site works as before, and every API call carries the session token. The session lasts

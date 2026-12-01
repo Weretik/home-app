@@ -1,7 +1,7 @@
 # Documentation
 
 All documentation of home-app, for the API and the web app alike, lives in this one folder
-([ADR-0079](adr/0079-one-documentation-folder.md)). The code stays in `api/` and `web/`.
+([ADR-0052](adr/0052-one-documentation-folder.md)). The code stays in `api/` and `web/`.
 
 | Folder | What it holds |
 | --- | --- |

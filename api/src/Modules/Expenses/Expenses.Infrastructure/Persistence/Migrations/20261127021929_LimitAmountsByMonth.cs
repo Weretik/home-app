@@ -5,9 +5,9 @@
 namespace Expenses.Infrastructure.Persistence.Migrations
 {
     /// <summary>
-    /// Limit amounts kept by the period they start in (ADR-0062, SDD 006): each current amount becomes one step from
+    /// Limit amounts kept by the period they start in (Expenses design decisions, SDD 006): each current amount becomes one step from
     /// 2000-01-01, so nothing about earlier months changes on release. Expand only, so the previous release keeps
-    /// working while this runs before the new code (rules.md "add first, remove later", ADR-0019): the old
+    /// working while this runs before the new code (rules.md "add first, remove later", ADR-0018): the old
     /// <c>amount</c> / <c>monthly_limit</c> columns stay (no longer mapped, given a default of 0 so the new code can
     /// insert), and the new columns keep the default <c>'[]'</c> so the previous release can still insert a limit (the
     /// new code reads <c>[]</c> as "no limit"). A follow-up migration after the release fills such rows from the old

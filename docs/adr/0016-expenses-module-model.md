@@ -6,7 +6,7 @@
 | **Date** | 2026-11-26 |
 | **Decided by** | the owner |
 | **Area** | backend · Expenses module, data |
-| **Related** | [module page](../modules/expenses.md), [spec expenses/001](../specs/backend/expenses/001-entries-and-sheet-import/README.md), [ADR-0005](0005-schema-per-module.md), [ADR-0017](0017-one-time-sheet-import.md) |
+| **Related** | [module page](../modules/expenses.md), [spec expenses/001](../specs/backend/expenses/001-entries-and-sheet-import/README.md), [ADR-0005](0005-schema-per-module.md), [Expenses design decisions](../modules/expenses.md#the-google-sheet-is-imported-once-through-a-keyed-idempotent-command) |
 
 ## Context
 
@@ -43,7 +43,7 @@ month, 14 categories that get renamed and merged now and then.
   reference them with a foreign key (same schema).
 - Money is `decimal` in code and `numeric(12,2)` in the database, in hryvnias; dates are `DateOnly`.
 - Bank cards are not modelled; their numbers stay in comments.
-- The sheet's other tabs became later use cases of this module (ADR-0021, ADR-0022, ADR-0023, ADR-0030, ADR-0031).
+- The sheet's other tabs became later use cases of this module (Expenses design decisions, Expenses design decisions, Expenses design decisions, Expenses design decisions, Expenses design decisions).
 
 ## Consequences
 

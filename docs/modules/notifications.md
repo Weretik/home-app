@@ -3,12 +3,12 @@
 The family Telegram bot of the site: a personal morning to-do digest for the family members, a common to-do message,
 a reminder to buy a gift two weeks before its date, the evening shopping list, and the weekly and monthly expenses
 summaries. It replaces the reminders of the old Apps Script bots. The module was added in
-[ADR-0036](../adr/0036-notifications-module-and-telegram-webhook.md) from the specification
+[ADR-0024](../adr/0024-notifications-module-and-telegram-webhook.md) from the specification
 [specs/notifications/001-telegram-bot](../specs/backend/notifications/001-telegram-bot/README.md); the scheduler is
-[ADR-0037](../adr/0037-scheduler-github-actions-cron.md) and, since GitHub skipped most runs,
-[ADR-0064](../adr/0064-external-cron-and-scheduler-heartbeat.md) (cron-job.org first, a heartbeat on the status), chats are linked as
-[ADR-0039](../adr/0039-telegram-chats-linked-from-telegram.md) describes. Since
-[ADR-0063](../adr/0063-web-push-next-to-telegram.md) ([specs/notifications/002-web-push](../specs/backend/notifications/002-web-push/README.md))
+[ADR-0025](../adr/0025-scheduler-github-actions-cron.md) and, since GitHub skipped most runs,
+[ADR-0043](../adr/0043-external-cron-and-scheduler-heartbeat.md) (cron-job.org first, a heartbeat on the status), chats are linked as
+[Notifications design decisions](notifications.md#telegram-chats-are-linked-from-telegram-with-one-tap-not-configured) describes. Since
+[ADR-0042](../adr/0042-web-push-next-to-telegram.md) ([specs/notifications/002-web-push](../specs/backend/notifications/002-web-push/README.md))
 every digest is also sent as standard Web Push to the devices where either member turned push on; Telegram stays.
 
 Code: [`src/Modules/Notifications`](../../api/src/Modules/Notifications). Schema: `notifications`.
@@ -65,7 +65,7 @@ sequenceDiagram
 - The module reads other modules only through their `Contracts`: `ITodosDigest`, `ITodoCompletion` (Todos),
   `IGiftsDigest` (Gifts), `IShoppingDigest` (Shopping), `IExpensesDigest` (Expenses); each owner implements its
   interface.
-- Texts are built by pure types in `Application/Digests/Texts` (HTML, Ukrainian, ADR-0058) and tested with fixed input and day.
+- Texts are built by pure types in `Application/Digests/Texts` (HTML, Ukrainian, ADR-0038) and tested with fixed input and day.
 - Push: `PushTexts` turns a planned message into `{ title, body, url, tag }` (plain text, links dropped); the
   `IWebPush` port is implemented in `Infrastructure/Push` with RFC 8291 encryption (`aes128gcm`) and an RFC 8292
   VAPID token, using only `System.Security.Cryptography`. A device the push service answers `404`/`410` for is deleted.
@@ -114,3 +114,43 @@ Machine (hidden from OpenAPI, no rate limit): `POST /api/notifications/telegram/
   updates, a tick that plans once, the gift ↔ to-do flow through the outbox; push devices per person, push planned once and sent by the outbox, gone
   devices removed, push without keys.
 - Architecture: the module is found by folder and checked like every other one.
+
+## Design decisions
+
+Choices that shape only this part of the system. Decisions that cross modules or are hard to reverse are
+[architecture decision records](../adr/README.md).
+
+### Telegram chats are linked from Telegram with one tap, not configured
+
+*Decided 2026-11-26; was ADR-0039 before the ADR log was trimmed on 2026-12-01.*
+
+The bot must know which chat is member A's, which is member B's and which is the family group. The old bots kept a
+`USERS` JSON with Telegram ids in Apps Script properties, which had to be found (`/id`) and typed by hand; one member's
+id was never filled in. The site had no sign-in yet.
+
+**Options weighed:**
+
+- A. `/start` in a private chat asks «Хто ви?»; a tap links a free audience slot; a group links as `Family` (chosen): whoever taps first takes a free slot
+- B. Chat ids in App Service settings: ids found and typed by hand
+- C. A link code shown on the site, sent to the bot: more steps; needed sign-in, which did not exist
+
+**Decision:**
+
+- `notifications.linked_chats` holds at most one chat per audience (member A, member B, `Family`), each chat once
+  (unique indexes).
+- In a private chat `/start` asks who you are with two buttons; a tap links the chat when that audience is free. Adding
+  the bot to a group, or `/start` there, links it as `Family` when free. A taken slot is refused with a pointer to the
+  site.
+- The site lists the linked chats and can unlink one («Відв'язати»).
+
+**Consequences:**
+
+- **Better:** no chat ids in settings; linking takes one tap.
+- **Worse / accepted cost:** whoever taps first takes a free slot. The family links right after the deploy and the site
+  shows every link, so a wrong one is visible; the site itself is closed to strangers since
+  [ADR-0037](../adr/0037-google-sign-in-with-server-sessions.md).
+
+**Revisit when:**
+
+- A third family member or a second group is needed (more audiences), or someone outside the family finds the bot and
+  takes a slot (then a link code from the signed-in site, option C).

@@ -6,7 +6,7 @@
 - **Status:** accepted for delivery
 - **Owner:** product owner
 - **Created:** 2026-11-27 · **Updated:** 2026-11-27
-- **Decisions:** [ADR-0063](../../../../adr/0063-web-push-next-to-telegram.md) (standard Web Push with VAPID, no
+- **Decisions:** [ADR-0042](../../../../adr/0042-web-push-next-to-telegram.md) (standard Web Push with VAPID, no
   Firebase; subscriptions per member; a delivery per channel)
 - **Frontend SDD:** [web platform/003 — installable app, offline data and queued writes](../../../web/platform/003-pwa-offline/README.md),
   [web notifications/002 — push settings](../../../web/notifications/002-push-settings/README.md)

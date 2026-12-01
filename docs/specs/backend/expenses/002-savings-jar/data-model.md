@@ -19,4 +19,4 @@ expenses.budget_settings    savings_goal numeric(12,2) ≥ 0 (owned by feature 0
 
 ## Invariants and integrity
 
-- Non-zero signed money: domain. Balance: computed, never stored ([ADR-0021](../../../../adr/0021-savings-jar-as-signed-movements.md)).
+- Non-zero signed money: domain. Balance: computed, never stored ([Expenses design decisions](../../../../modules/expenses.md#the-savings-jar-is-a-log-of-signed-movements-the-balance-is-never-stored)).

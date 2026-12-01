@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · error handling |
-| **Related** | [ADR-0009](0009-mediator-pipeline.md), [ADR-0032](0032-every-rule-checked-by-a-test.md), [docs/rules/backend.md](../rules/backend.md) |
+| **Related** | [ADR-0009](0009-mediator-pipeline.md), [ADR-0021](0021-every-rule-checked-by-a-test.md), [docs/rules/backend.md](../rules/backend.md) |
 
 ## Context
 

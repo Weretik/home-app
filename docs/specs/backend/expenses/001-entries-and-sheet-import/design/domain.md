@@ -5,7 +5,7 @@
 - `Expense` and `Income` (`Domain/Entries/`) are aggregates with private setters. `Create` and `Update` run
   `EntryRules.Check` (date range, amount > 0, ≤ 10 000 000, two decimals, comment ≤ 500, import key ≤ 100) and
   normalise the comment. `Update` keeps `ImportKey` and `CreatedAtUtc`. Ids are `Guid.CreateVersion7(now)`.
-- `Version` maps PostgreSQL `xmin` ([ADR-0020](../../../../../adr/0020-row-version-via-xmin-for-edits.md)).
+- `Version` maps PostgreSQL `xmin` ([ADR-0019](../../../../../adr/0019-row-version-via-xmin-for-edits.md)).
 - `Category` (`Domain/Categories/`) is data, not an enum; `Payer`, `Person`, `PaymentMethod` are enums stored as
   names ([ADR-0016](../../../../../adr/0016-expenses-module-model.md)).
 - Errors are typed `Result` errors with stable codes (`EntryErrors`, `CategoryErrors`,

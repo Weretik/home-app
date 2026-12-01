@@ -9,7 +9,7 @@ namespace IntegrationTests.Api.Identity;
 /// <summary>
 /// Closed by default: every read of the API needs a session, the deploy check key only reads, the scheduler key
 /// reads nothing, and the open endpoints
-/// stay open (spec identity/001, R-006, R-009, R-010; ADR-0057, ADR-0066).
+/// stay open (spec identity/001, R-006, R-009, R-010; ADR-0037, ADR-0045).
 /// </summary>
 [Collection(ApiCollection.Name)]
 public sealed class IdentityProtectionApiTests(ApiFactory api)

@@ -21,7 +21,7 @@ const hints: Record<LimitPeriod, string> = {
     'Сума діє з початку кварталу, у який входить цей місяць; попередні квартали зберігають свій ліміт',
 };
 
-/** «Діє з»: the month a new limit amount applies from (ADR-0071). */
+/** «Діє з»: the month a new limit amount applies from (web design decisions). */
 export function MonthField({
   value,
   onChange,

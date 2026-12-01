@@ -94,7 +94,7 @@ export function noLiteralColours(tree) {
 }
 
 /**
- * One interface language (docs/adr/0067-ukrainian-interface.md): no locale literal such as `'ru-RU'` or `'uk'`
+ * One interface language (docs/adr/0038-ukrainian-user-facing-texts.md): no locale literal such as `'ru-RU'` or `'uk'`
  * outside `src/platform/client/locale.ts`; `Intl` and `localeCompare` take `locale` from there. (`'en-CA'`, used only to
  * build ISO `YYYY-MM-DD` keys, is not an interface language and is allowed.)
  */

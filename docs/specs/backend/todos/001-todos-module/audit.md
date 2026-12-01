@@ -12,7 +12,7 @@
 - `api/tests/UnitTests/Todos/**`, `api/tests/IntegrationTests/Api/Todos/**`, the architecture tests as they apply to
   the module.
 - `.github/workflows/api.yml` (the `todos` migrations bundle).
-- Docs: `docs/modules/todos.md`, `docs/adr/0033-todos-module-model.md`, `docs/architecture/c4.md`,
+- Docs: `docs/modules/todos.md`, `docs/adr/0022-todos-module-model.md`, `docs/architecture/c4.md`,
   `docs/architecture/backend.md`, `api/README.md`, this SDD.
 - The import script `home-app/import/todos-import.sql` in the project files (R-016, SC-008).
 - Not in scope: `web/` (audited separately).
@@ -42,7 +42,7 @@ not caused by this module).
 
 | Id | Severity | Rule | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| AF-TD-001 | High | R-010 «step changes do not need the version, so ticking steps quickly never conflicts»; ADR-0033 claimed «the web retries it» | Every step change writes the task row (`TodoTask.cs:156,170,181` set `UpdatedAtUtc`), so two step changes of one task sent together race on its `xmin`; the step handlers caught `DbUpdateConcurrencyException` and answered `409 todos.changed_meanwhile`. Reproduced: 8 parallel ticks of one task gave 7 × `409`. The web does not retry step `409`s (`web/src/features/todos/writes/failures-api.ts` only maps them to a message). | **Fixed.** `Todos.Application/Features/Steps/StepChanges.cs` reads the task again after a lost race and reapplies the change (at most 10 attempts; each loss means another change committed, so up to 10 simultaneous changes of one task all land). The three step handlers use it; `ITodosDbContext` exposes `ChangeTracker` to forget the stale read. Test `TodosStepsApiTests.Ticking_Steps_AtTheSameTime_NeverConflicts` (red before, green 4 runs in a row). ADR-0033, module page and design updated. |
+| AF-TD-001 | High | R-010 «step changes do not need the version, so ticking steps quickly never conflicts»; ADR-0022 claimed «the web retries it» | Every step change writes the task row (`TodoTask.cs:156,170,181` set `UpdatedAtUtc`), so two step changes of one task sent together race on its `xmin`; the step handlers caught `DbUpdateConcurrencyException` and answered `409 todos.changed_meanwhile`. Reproduced: 8 parallel ticks of one task gave 7 × `409`. The web does not retry step `409`s (`web/src/features/todos/writes/failures-api.ts` only maps them to a message). | **Fixed.** `Todos.Application/Features/Steps/StepChanges.cs` reads the task again after a lost race and reapplies the change (at most 10 attempts; each loss means another change committed, so up to 10 simultaneous changes of one task all land). The three step handlers use it; `ITodosDbContext` exposes `ChangeTracker` to forget the stale read. Test `TodosStepsApiTests.Ticking_Steps_AtTheSameTime_NeverConflicts` (red before, green 4 runs in a row). ADR-0022, module page and design updated. |
 | AF-TD-002 | Medium | Rules, Data: «reads … page in SQL (page size at most 100)»; no whole set loaded to filter or page in memory | `GetTodoSummaryHandler.cs` loaded every active overdue, due-today and urgent task (with steps and notes) and ordered and cut it to 8 in memory (`SummaryFocus.Pick`). An overdue backlog grows without bound. | **Fixed.** The query applies the `SummaryFocus` order in SQL and takes `SummaryFocus.MaxTasks` rows (`GetTodoSummaryHandler.cs:40-50`); `Pick` still sorts the ≤ 8 rows (unit tested). Test `TodosSummaryApiTests.The_Focus_HoldsAtMostEight_TheOldestOverdueFirst`. |
 | AF-TD-003 | Medium | tasks.md TS-006 covers R-012 at integration level; R-012 «Archive order: completion time, newest first» | Only the active order had an integration test (`TodosTasksApiTests.The_Active_List_IsOrdered_…`); nothing checked the archive order. | **Fixed.** Test `TodosTasksApiTests.The_Archive_IsOrdered_ByCompletion_NewestFirst` (archived in an order that differs from creation, one of them `Cancelled`). |
 | AF-TD-004 | High (project) | Audit step 0: a quality targets file with P95/P99, peak, availability, RPO/RTO, monthly cost | No such file in the repository. | **Accepted for this module**: project-wide gap that predates Todos; route to the owner as a separate task (proposed, to confirm: P95 < 300 ms for lists and summary, P95 < 500 ms for writes on the F1 plan after warm-up; RPO 24 h from the provider's daily backup; cost 0 extra per month). |
@@ -51,9 +51,9 @@ not caused by this module).
 | AF-TD-007 | Low | Validators check shape | `CreateTodoTaskValidator.cs:12` (and update, step, category validators) check `MaximumLength` on the untrimmed text, so a 200-character title padded with spaces is refused although the domain would trim it to a valid one. | **Accepted.** Errs on the safe side, matches Expenses; the web trims before sending. |
 | AF-TD-008 | Low | Rules, Data: indexes for filtered lists | `ix_tasks_status_due_date` (`TodoTaskConfiguration.cs:102`): the active list filters `status NOT IN ('Done','Cancelled')`, which a leading `status` column does not serve well; the priority rank is a `CASE`, so the active order is a sort. | **Accepted.** Hundreds of active rows; revisit with `EXPLAIN ANALYZE` if the list ever shows up slow. |
 | AF-TD-009 | Low | DDD: root ids typed, not bare `Guid` | `TodoTask.Id`, `TodoCategory.Id`, `CategoryId` are `Guid`. | **Accepted.** One technique per repository: Expenses uses `Guid` ids too. |
-| AF-TD-010 | Low | Idempotency on every create | Category and step creates take no `Idempotency-Key`. | **Accepted.** Recorded in ADR-0033: a repeated category hits the unique name (`409`), a duplicated step is visible and removed with one tap; no money, stock or outside message. |
-| AF-TD-011 | Info | Concurrency | Deleting a category rewrites `category_id` of its tasks (`ON DELETE SET NULL`), which moves their `xmin`; an open task form then answers `409` once. | **Accepted.** Recorded in ADR-0033, Consequences. |
-| AF-TD-012 | Info | Security checklist (permissions, owner checks, personal data) | Every endpoint is anonymous; task titles and notes are household data. | **Accepted.** ADR-0018 (open until Identity) covers the module; every write is rate limited. The logging behaviour logs only the message name and error code, never titles or notes. |
+| AF-TD-010 | Low | Idempotency on every create | Category and step creates take no `Idempotency-Key`. | **Accepted.** Recorded in ADR-0022: a repeated category hits the unique name (`409`), a duplicated step is visible and removed with one tap; no money, stock or outside message. |
+| AF-TD-011 | Info | Concurrency | Deleting a category rewrites `category_id` of its tasks (`ON DELETE SET NULL`), which moves their `xmin`; an open task form then answers `409` once. | **Accepted.** Recorded in ADR-0022, Consequences. |
+| AF-TD-012 | Info | Security checklist (permissions, owner checks, personal data) | Every endpoint is anonymous; task titles and notes are household data. | **Accepted.** ADR-0017 (open until Identity) covers the module; every write is rate limited. The logging behaviour logs only the message name and error code, never titles or notes. |
 
 ## Checked and in order
 
@@ -98,7 +98,7 @@ not caused by this module).
   previous release ignores the new schema.
 - **Import (R-016, SC-008):** the script run twice leaves 13 rows, 4 of them archived with a completion time, 12 with
   a matched category.
-- **Docs:** module page, ADR-0033, C4 (context and containers), architecture module table and README match the code
+- **Docs:** module page, ADR-0022, C4 (context and containers), architecture module table and README match the code
   after the fixes above.
 
 ## Verification (2026-11-26, after the fixes)

@@ -225,7 +225,7 @@ test('deletes a note after asking', async () => {
   expect(writes()[0]!.headers.get('If-Match')).toBe('4');
 });
 
-test('a delete answered 409 reloads the form, so a save then keeps the other change in view (ADR-0046)', async () => {
+test('a delete answered 409 reloads the form, so a save then keeps the other change in view (ADR-0032)', async () => {
   let current = juice;
   const { writes } = renderPage((s) => {
     if (s.method === 'DELETE') {

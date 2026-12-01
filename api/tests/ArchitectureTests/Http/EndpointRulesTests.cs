@@ -14,8 +14,8 @@ public sealed partial class EndpointRulesTests
     private static readonly Dictionary<string, string> UnlimitedWrites = new()
     {
         ["OutboxTickEndpoint.cs"] = "called by the scheduler with a secret key, hidden from OpenAPI (ADR-0006)",
-        ["NotificationsTickEndpoint.cs"] = "called by the scheduler with a secret key, hidden from OpenAPI (ADR-0037)",
-        ["TelegramWebhookEndpoint.cs"] = "called only by Telegram with the secret header, hidden from OpenAPI (ADR-0036)",
+        ["NotificationsTickEndpoint.cs"] = "called by the scheduler with a secret key, hidden from OpenAPI (ADR-0025)",
+        ["TelegramWebhookEndpoint.cs"] = "called only by Telegram with the secret header, hidden from OpenAPI (ADR-0024)",
     };
 
     private static IEnumerable<(string File, string Text)> EndpointFiles() =>

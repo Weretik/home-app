@@ -19,13 +19,13 @@ summary for the home page, see [docs/modules/gifts.md](docs/modules/gifts.md)) a
 with steps, statuses, priorities, editable categories, an archive and a home page summary, replacing the «✅ Список
 дел» sheet, see [docs/modules/todos.md](docs/modules/todos.md)); gifts with a giver and a buy-by date become
 to-dos and close themselves when the to-do is done; and the Notifications module, the family Telegram bot (morning
-to-dos, gift reminders, the evening shopping list, weekly and monthly expenses summaries, run by the cron-job.org scheduler with a GitHub Actions cron as backup ([ADR-0064](docs/adr/0064-external-cron-and-scheduler-heartbeat.md)),
+to-dos, gift reminders, the evening shopping list, weekly and monthly expenses summaries, run by the cron-job.org scheduler with a GitHub Actions cron as backup ([ADR-0043](docs/adr/0043-external-cron-and-scheduler-heartbeat.md)),
 also sent as Web Push to the devices where push is on,
 see [docs/modules/notifications.md](docs/modules/notifications.md)); the Notes module (what the family members
 like, dislike and should know about each other, by category, with who wrote each note taken from the session, see
 [docs/modules/notes.md](docs/modules/notes.md)); the Identity module: Google sign-in for the family members only (an e-mail allowlist), server sessions, and every
-endpoint closed by default ([ADR-0057](docs/adr/0057-google-sign-in-with-server-sessions.md), see
-[docs/modules/identity.md](docs/modules/identity.md)). Not indexed, no SEO. UI text is Ukrainian ([ADR-0067](docs/adr/0067-ukrainian-interface.md)); everything else (docs, comments, commits)
+endpoint closed by default ([ADR-0037](docs/adr/0037-google-sign-in-with-server-sessions.md), see
+[docs/modules/identity.md](docs/modules/identity.md)). Not indexed, no SEO. UI text is Ukrainian ([ADR-0038](docs/adr/0038-ukrainian-user-facing-texts.md)); everything else (docs, comments, commits)
 is English.
 
 home-app is also the owner's pet project for architecture practice and AI features (an MCP server first): improvements
@@ -35,7 +35,7 @@ follow an architecture review against the quality targets, one pull request per 
 
 The repository follows [fullstack-modular-template](https://github.com/Weretik/fullstack-modular-template) in full; do
 not simplify it because the project is small. One deviation: all documentation of both halves lives in the root
-[docs/](docs/README.md), sorted by kind ([ADR-0079](docs/adr/0079-one-documentation-folder.md)).
+[docs/](docs/README.md), sorted by kind ([ADR-0052](docs/adr/0052-one-documentation-folder.md)).
 
 - API: [README](api/README.md) (commands, adding a use case or a module), [architecture](docs/architecture/backend.md),
   [C4](docs/architecture/c4.md), modules ([Identity](docs/modules/identity.md), [Expenses](docs/modules/expenses.md), [Shopping](docs/modules/shopping.md), [Gifts](docs/modules/gifts.md),
@@ -49,9 +49,11 @@ not simplify it because the project is small. One deviation: all documentation o
   [architecture analysis](docs/architecture-review/README.md) (method, fixes, case study; the latest review: [2026-11-29, after](docs/architecture-review/2026-11-29-review-after.md), the baseline [2026-11-27, before](docs/architecture-review/2026-11-27-review-before.md)).
 
 A new lasting decision (a module, an external system, a way of running work, hosting, authentication, a state or
-transport approach) gets an ADR in the same change: the next number in [docs/adr](docs/adr/README.md), written from
-[the template](docs/adr/template.md) with every section filled ([ADR-0080](docs/adr/0080-one-adr-series-in-the-full-template.md)),
-plus a C4 update for the backend.
+transport approach, or a rule CI enforces) gets an ADR in the same change: the next number in
+[docs/adr](docs/adr/README.md), written from [the template](docs/adr/template.md) with every section filled
+([ADR-0053](docs/adr/0053-one-adr-series-in-the-full-template.md)), plus a C4 update for the backend. A choice inside
+one module or one screen is not an ADR: it goes to the «Design decisions» section of the module page or of
+`docs/architecture/web.md` / `docs/rules/design.md`.
 
 ## Context search order
 
@@ -87,7 +89,7 @@ Every feature, above all a new one, goes in this order ([ADR-0015](docs/adr/0015
 ## Branch names
 
 Every feature or fix gets a new branch from `main` named by Conventional Branch
-([ADR-0055](docs/adr/0055-conventional-branch-names.md)): `<type>/<short-kebab-case-description>`, English,
+([ADR-0036](docs/adr/0036-conventional-branch-names.md)): `<type>/<short-kebab-case-description>`, English,
 lowercase letters, digits and hyphens, 3 to 6 words in the description.
 
 - Types: `feat` (new feature), `fix` (bug), `hotfix` (urgent production fix), `refactor`, `perf`, `docs`, `test`,
@@ -100,7 +102,7 @@ lowercase letters, digits and hyphens, 3 to 6 words in the description.
 ## Commits and pull requests
 
 Commit messages and pull request titles follow Conventional Commits
-([ADR-0056](docs/adr/0056-conventional-commit-pr-titles.md)): `<type>(<optional scope>): <description>`, English.
+([ADR-0036](docs/adr/0036-conventional-branch-names.md)): `<type>(<optional scope>): <description>`, English.
 Pull requests are squash-merged, so the title becomes the commit on `main`.
 
 - Types: the branch types above plus `build`, `ci`, `style`, `revert`; the scope is optional, lowercase kebab-case
@@ -120,7 +122,7 @@ Pull requests are squash-merged, so the title becomes the commit on `main`.
 | Implementing an accepted backend specification | `backend-feature-delivery` | [API README](api/README.md#add-a-use-case) |
 | New or changed web feature: specification / implementation | `frontend-feature-spec` / `frontend-feature-delivery` | [Web rules](docs/rules/web.md) |
 | One feature across API and web | `full-stack-feature-orchestrator` (only on explicit request for several agents) | both halves' rules |
-| HTTP contract change | `backend-api-contract-sync`, then `frontend-api-contract-sync` | [ADR-0008](docs/adr/0008-openapi-generated-from-code.md), [ADR-0042](docs/adr/0042-typed-client-from-openapi.md) |
+| HTTP contract change | `backend-api-contract-sync`, then `frontend-api-contract-sync` | [ADR-0008](docs/adr/0008-openapi-generated-from-code.md), [ADR-0029](docs/adr/0029-typed-client-from-openapi.md) |
 | Schema, migrations, seed data | `backend-database-change` | [API rules, Data](docs/rules/backend.md#data), [deployment](docs/deploy.md#database) |
 | Code audit / remediation plan | `backend-code-audit`, `frontend-code-audit` / `*-remediation-plan` | architecture and rules |
 | Verification before review / PR text | `backend-change-verification`, `frontend-change-verification` / `*-pr-handoff` | rules, Tests sections |
@@ -141,7 +143,7 @@ most 200 (tests and generated code exempt); a longer file is split by responsibi
 
 **Modules:** a module uses another one only through its `Contracts`; `Domain` knows no EF Core or ASP.NET Core; one
 schema per module, no foreign keys across schemas. Every entity has its own typed id (`readonly record struct NoteId(Guid Value)`) and the
-Domain holds no bare `Guid`; commands, contracts and HTTP records keep `Guid` ([ADR-0077](docs/adr/0077-typed-ids-for-every-entity.md)). Value objects are `readonly record struct`; aggregate roots carry `IAggregateRoot`, only they get a `DbSet`, and parts change through their root ([ADR-0078](docs/adr/0078-value-objects-and-checked-aggregate-roots.md)). **Web features** never import each other and reach the API only
+Domain holds no bare `Guid`; commands, contracts and HTTP records keep `Guid` ([ADR-0050](docs/adr/0050-typed-ids-for-every-entity.md)). Value objects are `readonly record struct`; aggregate roots carry `IAggregateRoot`, only they get a `DbSet`, and parts change through their root ([ADR-0051](docs/adr/0051-value-objects-and-checked-aggregate-roots.md)). **Web features** never import each other and reach the API only
 through `src/platform/client/api.ts` from their `*-api.ts`.
 
 **Repeats and side effects:** creates that must not run twice take an `Idempotency-Key`; side effects outside the

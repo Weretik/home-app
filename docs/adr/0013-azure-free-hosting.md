@@ -6,7 +6,7 @@
 | **Date** | 2026-11-26 |
 | **Decided by** | the owner |
 | **Area** | repository · hosting |
-| **Related** | [ADR-0014](0014-postgres-at-hosting-provider.md), [ADR-0006](0006-outbox-with-scheduled-tick.md), [ADR-0064](0064-external-cron-and-scheduler-heartbeat.md), [deploy.md](../deploy.md), quality targets COST1, PERF2 |
+| **Related** | [ADR-0014](0014-postgres-at-hosting-provider.md), [ADR-0006](0006-outbox-with-scheduled-tick.md), [ADR-0043](0043-external-cron-and-scheduler-heartbeat.md), [deploy.md](../deploy.md), quality targets COST1, PERF2 |
 
 ## Context
 
@@ -45,14 +45,14 @@ static build.
 - Secrets: App Service settings and GitHub Actions secrets; locally `dotnet user-secrets`.
 
 A meets the cost driver that B fails; C would also work, but the owner chose Azure to learn it. The cold start of A is
-accepted and measured ([ADR-0065](0065-telemetry-in-application-insights.md)).
+accepted and measured ([ADR-0044](0044-telemetry-in-application-insights.md)).
 
 ## Consequences
 
 - **Better:** nothing to pay; deploy without stored passwords.
 - **Worse / accepted cost:** a cold start after idle; a daily CPU limit (60 minutes); no deployment slots, so a deploy
   restarts the app; no always-on, so background work needs an outside clock ([ADR-0006](0006-outbox-with-scheduled-tick.md),
-  [ADR-0064](0064-external-cron-and-scheduler-heartbeat.md)). The scheduler pings every 15 minutes keep it warm during
+  [ADR-0043](0043-external-cron-and-scheduler-heartbeat.md)). The scheduler pings every 15 minutes keep it warm during
   most of the day.
 - **Portable:** the web app uses nothing Azure-specific except `staticwebapp.config.json`.
 

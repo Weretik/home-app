@@ -1,5 +1,5 @@
 # Monthly dependency updates, minor and patch grouped into one pull request per ecosystem.
-# Titles start with a Conventional Commits prefix, so the `PR title` check passes (docs/adr/0056-conventional-commit-pr-titles.md).
+# Titles start with a Conventional Commits prefix, so the `PR title` check passes (docs/adr/0036-conventional-branch-names.md).
 version: 2
 updates:
   - package-ecosystem: nuget

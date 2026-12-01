@@ -2,7 +2,7 @@ import type { ColorSystemOptions } from '@mui/material/styles';
 
 /**
  * «Синий плащ»: royal blue, steel and silver, with crimson as the second colour.
- * Inspired by the mood of a game character, colours only (ADR-0044).
+ * Inspired by the mood of a game character, colours only (design rules).
  */
 export const lightScheme: ColorSystemOptions = {
   palette: {

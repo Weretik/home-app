@@ -2,7 +2,7 @@ using Identity.Domain.Sessions;
 
 namespace UnitTests.Identity;
 
-/// <summary>Spec identity/001: R-004, R-005, R-007, R-012; ADR-0076 (90 days at most).</summary>
+/// <summary>Spec identity/001: R-004, R-005, R-007, R-012; ADR-0049 (90 days at most).</summary>
 public sealed class SessionTests
 {
     private static readonly DateTimeOffset Start = new(2026, 11, 27, 9, 0, 0, TimeSpan.Zero);

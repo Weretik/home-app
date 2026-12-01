@@ -6,7 +6,7 @@
 | **Date** | 2026-11-26 |
 | **Decided by** | the owner |
 | **Area** | repository · structure |
-| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0040](0040-single-vite-app-without-nx.md), [ADR-0079](0079-one-documentation-folder.md), quality targets MOD1, MOD3 |
+| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0027](0027-single-vite-app-without-nx.md), [ADR-0052](0052-one-documentation-folder.md), quality targets MOD1, MOD3 |
 
 ## Context
 
@@ -39,10 +39,10 @@ repository simplified it (one API project, no layers); growth would then have me
 - `api/` keeps the template's backend structure: `BuildingBlocks`, `Host.Api`, modules of five projects, Mediator
   with a validation pipeline, `Result` errors, outbox, a schema per module, architecture tests.
 - `web/` keeps the template's front-end structure (`app`, `platform`, `features`, a client generated from OpenAPI,
-  React Query, Material UI) as one Vite app without Nx ([ADR-0040](0040-single-vite-app-without-nx.md)).
+  React Query, Material UI) as one Vite app without Nx ([ADR-0027](0027-single-vite-app-without-nx.md)).
 - The halves know nothing about each other except `docs/contracts/openapi.json`.
 - Each half has its own workflow with path filters (`.github/workflows/api.yml`, `web.yml`).
-- All documentation lives in the root `docs/` ([ADR-0079](0079-one-documentation-folder.md)).
+- All documentation lives in the root `docs/` ([ADR-0052](0052-one-documentation-folder.md)).
 
 ## Consequences
 
