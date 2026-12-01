@@ -1,6 +1,6 @@
 # Architecture analysis
 
-How the owner analysed the architecture of home-app, step by step, and what came of it. Read the files in this order:
+How I analysed the architecture of home-app, step by step, and what came of it. Read the files in this order:
 
 | # | File | What it shows |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ How the owner analysed the architecture of home-app, step by step, and what came
 
 ## The method
 
-The same steps every time (obsidian `Architecture/ArchitectPlan/analysis-by-steps.md`):
+The same six steps every time:
 
 1. **Context.** What the system is, who uses it, what data is most valuable, and the order of importance
    (here: security → offline use → cost → ease of change → speed).

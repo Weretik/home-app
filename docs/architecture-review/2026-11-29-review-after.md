@@ -1,7 +1,7 @@
 # Architecture review, 2026-11-29: after
 
 The repeat of the [baseline review of 2026-11-27](2026-11-27-review-before.md) after the improvement work, for a
-before → after comparison. Same level (Quick), same method (obsidian `Architecture/ArchitectPlan/analysis-by-steps.md`),
+before → after comparison. Same level (Quick), same [method](README.md#the-method),
 same [quality targets](../architecture/quality-targets.md). Code at `main` `0155433`. Every mark below was
 checked again in the code, the tests or the deployment docs; nothing is carried over from the first review unchecked.
 

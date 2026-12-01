@@ -1,4 +1,4 @@
-# Architecture
+# Backend architecture
 
 The backend is a **modular monolith**, built exactly like
 [fullstack-modular-template](https://github.com/Weretik/fullstack-modular-template): one process, one database,

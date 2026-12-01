@@ -1,8 +1,7 @@
 # Architecture review, 2026-11-27: before
 
 The baseline review of home-app (API and web) before the improvement work. Level: Quick (questions whose failure
-costs data, money or downtime, plus a pass over every quality target). Code at `main` `6f4a02e`. Method: obsidian
-`Architecture/ArchitectPlan/analysis-by-steps.md` (context → targets in numbers → boundaries → internal structure →
+costs data, money or downtime, plus a pass over every quality target). Code at `main` `6f4a02e`. Method: [six steps](README.md#the-method) (context → targets in numbers → boundaries → internal structure →
 check against targets → priorities and decisions). The same review is repeated after the fixes for a before → after
 comparison.
 

@@ -451,9 +451,9 @@ notifications/
   data/   notifications-api.ts (GET /api/notifications/status under ['notifications']), notification-writes-api.ts
           (unlink invalidates the prefix; the test is sent at once, no key), labels.ts (audiences, delivery titles,
           Kyiv time)
-  page/   NotificationsPage, InfoCard, BotCard (not configured / @username and «Открыть бота» / Telegram unreachable,
+  page/   NotificationsPage, InfoCard, BotCard (not configured / @username and «Відкрити бота» / Telegram unreachable,
           the link steps), ScheduleCard, DeliveriesCard
-  chats/  ChatsCard (Виталий, Маша, Семейная группа; «Тест», «Отвязать» with UnlinkDialog and a snackbar), ChatRow
+  chats/  ChatsCard (member A, member B, the family group; «Тест», «Відв’язати» with UnlinkDialog and a snackbar), ChatRow
 ```
 
 Chats are linked in Telegram (`/start`, «Я учасник Б / Я учасник А», the bot added to the group); the page never asks for a
