@@ -6,7 +6,7 @@ import type { Month } from '../data/month';
 
 export type PlannedExpenseItem = Schema<'PlannedExpenseItem'>;
 
-/** The query of `usePlannedExpenses`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `usePlannedExpenses`, also used to load it ahead for offline use (ADR-0048). */
 export const plannedExpensesQuery = (month: Month) =>
   queryOptions({
     queryKey: [...moduleKeys.expenses, 'planned', month],

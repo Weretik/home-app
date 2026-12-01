@@ -18,12 +18,12 @@ export interface QueuedWriteOptions<Input, Output, Context> {
   onMutate?: (input: Input) => Promise<Context> | Context;
   onError?: (error: Error, input: Input, context: Context | undefined) => void;
   onSuccess?: (data: Output | undefined, input: Input) => void;
-  /** Replaces the default, which refreshes the request's module (ADR-0048). */
+  /** Replaces the default, which refreshes the request's module (ADR-0033). */
   onSettled?: (input: Input) => Promise<unknown> | void;
 }
 
 /**
- * A write that waits for the network (ADR-0075): the feature calls `mutate(input)` with its own input; the
+ * A write that waits for the network (ADR-0048): the feature calls `mutate(input)` with its own input; the
  * mutation is persisted with the serialisable request `toRequest(input)` so it is sent also after a restart. Offline
  * it pauses; `isSaving` is false then, so the screen does not wait on it. A refusal of a write made offline is also
  * recorded for the top bar's snackbar.

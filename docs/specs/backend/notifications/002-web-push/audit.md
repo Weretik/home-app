@@ -12,7 +12,7 @@
 ## Boundaries and layers
 
 - [x] Application references only its own Domain/Contracts, `BuildingBlocks.Application`, the Contracts it already
-  used and `Identity.Contracts` (for `ICurrentMember`, ADR-0061). `ModuleBoundaryTests`, `LayerDependencyTests` pass.
+  used and `Identity.Contracts` (for `ICurrentMember`, ADR-0041). `ModuleBoundaryTests`, `LayerDependencyTests` pass.
 - [x] Domain knows no EF Core or HTTP; the protocol (encryption, VAPID, HTTP) lives only in `Infrastructure/Push`
   behind `IWebPush`.
 - [x] No `throw` in Domain or Application (`HandlerRulesTests`); the "retry when every device failed" signal is
@@ -46,7 +46,7 @@
 | ID | Severity | Status | Finding | Decision |
 | --- | --- | --- | --- | --- |
 | BF-01 | low | accepted | Two first saves of the same endpoint at the same instant: the second hits the unique index and answers 500. | Needs the same browser to save twice within milliseconds; the page saves again at its next start. A catch would need a second save in the handler (rule `A_Command_SavesOnce`). |
-| BF-02 | low | accepted | A partial failure (one device accepted, another refused for a transient reason) is not retried for the refused device. | Retrying would push the accepted device twice; recorded in ADR-0063 and R-108. |
+| BF-02 | low | accepted | A partial failure (one device accepted, another refused for a transient reason) is not retried for the refused device. | Retrying would push the accepted device twice; recorded in ADR-0042 and R-108. |
 | BF-03 | info | accepted | The sender posts to devices one after another. | Family members, a handful of devices; parallel sends add nothing measurable on F1. |
 
 ## Evidence

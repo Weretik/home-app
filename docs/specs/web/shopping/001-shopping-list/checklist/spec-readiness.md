@@ -6,5 +6,5 @@
 - [x] Planned file map respects ≤6 files per folder, files-or-subfolders, no dump names, line limits.
 - [x] Every API call named by operation and path; repeat protection stated for every mutation.
 - [x] States (loading, empty, error, offline) designed for every page.
-- [x] Lasting decision planned as an ADR (ADR-0051).
+- [x] Lasting decision planned as an ADR (ADR-0034).
 - [x] No open `[NEEDS CLARIFICATION]`. The contract names come from the brief and are confirmed by EN-2.

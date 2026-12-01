@@ -27,7 +27,7 @@ wish out of the list once it is gifted, and check the other person's sizes («н
 - Paging or search: at most a few hundred wishes.
 - Reminders or notifications about occasions.
 - Images or price tracking of links.
-- Sign-in and per-person access (the site is intentionally open, ADR-0018).
+- Sign-in and per-person access (the site is intentionally open, ADR-0017).
 
 ## Actors and external systems
 
@@ -38,9 +38,9 @@ wish out of the list once it is gifted, and check the other person's sizes («н
 ## Constraints
 
 - UI text in Russian; phone first (360–400px), then computer; light and dark schemes ([design rules](../../../../../rules/design.md)).
-- Server state only through the typed client generated from the contract ([ADR-0042](../../../../../adr/0042-typed-client-from-openapi.md)).
+- Server state only through the typed client generated from the contract ([ADR-0029](../../../../../adr/0029-typed-client-from-openapi.md)).
 - Writes are rate limited like Expenses; a create carries an `Idempotency-Key`, an edit the row's version in
-  `If-Match` ([ADR-0046](../../../../../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md)).
+  `If-Match` ([ADR-0032](../../../../../adr/0032-editing-in-dialogs-with-idempotency-and-versions.md)).
 - At most 20 variants per gift; the server replaces the whole variant list on every edit.
 
 ## Non-functional requirements

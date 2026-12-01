@@ -25,7 +25,7 @@ export function useReturnItem() {
       urgent: false,
     };
     if (!isOnline()) {
-      // Queued (ADR-0075): nothing to wait for on this button.
+      // Queued (ADR-0048): nothing to wait for on this button.
       setNotice(`Повернеться до списку, коли з’явиться мережа: ${item.name}`);
       add.mutate({ body, idempotencyKey: idempotency.keyFor(body) });
       idempotency.renew();

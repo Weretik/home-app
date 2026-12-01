@@ -49,7 +49,7 @@ public sealed partial class HandlerRulesTests
     private static readonly Dictionary<string, string> CommandsWithATransaction = new()
     {
         ["DeleteDepartmentHandler.cs"] =
-            "moves thousands of history rows with set-based UPDATEs, then deletes, all in one transaction (ADR-0034)",
+            "moves thousands of history rows with set-based UPDATEs, then deletes, all in one transaction (ADR-0023)",
     };
 
     [Fact]

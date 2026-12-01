@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Routing;
 
 namespace Identity.Api.Endpoints;
 
-/// <summary><c>POST /api/identity/sign-out-everywhere</c>: ends every session of the signed-in member (ADR-0076).</summary>
+/// <summary><c>POST /api/identity/sign-out-everywhere</c>: ends every session of the signed-in member (ADR-0049).</summary>
 internal static class SignOutEverywhereEndpoint
 {
     public static RouteGroupBuilder MapSignOutEverywhere(this RouteGroupBuilder group)

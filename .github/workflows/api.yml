@@ -170,10 +170,10 @@ jobs:
 
       # /health only proves the app and the database are up. Every section page reads one of these endpoints, so a 500
       # in any module (a bad setting, a missing migration, an outside call that throws) fails the deploy instead of
-      # showing «Не удалось загрузить» on the site (docs/adr/0053-post-deploy-smoke-reads-every-section.md).
-      # Every section needs a signed-in member since ADR-0057 (docs/adr); the deploy reads them with its own deploy check
+      # showing «Не удалось загрузить» on the site (docs/adr/0035-post-deploy-smoke-reads-every-section.md).
+      # Every section needs a signed-in member since ADR-0037 (docs/adr); the deploy reads them with its own deploy check
       # key, which a GET accepts as the read-only service «deploy-check». The scheduler key only runs the ticks and
-      # must read nothing (docs/adr/0066-separate-deploy-check-key.md).
+      # must read nothing (docs/adr/0045-separate-deploy-check-key.md).
       - name: Smoke test the read endpoint of every section
         env:
           DEPLOY_CHECK_KEY: ${{ secrets.DEPLOY_CHECK_KEY }}
@@ -211,7 +211,7 @@ jobs:
 
       # Digests only go out when an outside scheduler calls the tick (cron-job.org, GitHub cron as a backup). GitHub
       # skipped most */15 runs on the night of 27.11 and nobody noticed, so the deploy says when the scheduler is silent.
-      # A warning, not a failure: right after a first deploy no tick has come yet (docs/adr/0064-external-cron-and-scheduler-heartbeat.md).
+      # A warning, not a failure: right after a first deploy no tick has come yet (docs/adr/0043-external-cron-and-scheduler-heartbeat.md).
       - name: Scheduler heartbeat
         env:
           DEPLOY_CHECK_KEY: ${{ secrets.DEPLOY_CHECK_KEY }}

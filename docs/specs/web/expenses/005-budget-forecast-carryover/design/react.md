@@ -12,7 +12,7 @@
 - Router: React Router nested route; no lazy loading (small app).
 - Forms in MUI dialogs; focus goes to the first field; Enter submits; the submit is disabled while pending.
 - Lists: MUI `List` below `md`, `Table` from `md` (`useMediaQuery`), like «Расходы».
-- Theme: «Синий плащ» ([ADR-0044](../../../../../adr/0044-blue-coat-theme-and-berry-style-shell.md)), both schemes.
+- Theme: «Синий плащ» ([Design rules](../../../../../rules/design.md#the-синій-плащ-theme-with-light-dark-and-system-modes-in-a-berry-style-dashboard-frame)), both schemes.
 - States: loading, empty («Планов на этот месяц нет»-style empty state with the add button), error with retry.
 
 ## State and API

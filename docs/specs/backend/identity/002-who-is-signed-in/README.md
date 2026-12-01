@@ -5,7 +5,7 @@
   [identity 001](../001-google-sign-in/README.md)
 - **Status:** accepted for delivery
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
-- **Decision:** [ADR-0059](../../../../adr/0059-allowlist-position-says-who-the-member-is.md)
+- **Decision:** [ADR-0039](../../../../adr/0039-allowlist-position-says-who-the-member-is.md)
 - **Frontend SDD:** [docs/specs/web/identity/002-signed-in-person-and-profile](../../../web/identity/002-signed-in-person-and-profile/README.md)
 
 the owner (2026-11-27): «на каждой странице автоматом выбирай пользователя который вошел» (Shopping «Я», the to-do and

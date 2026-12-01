@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Routing;
 
 namespace Identity.Api.Endpoints;
 
-/// <summary><c>GET /api/identity/me</c>: who the session belongs to, from the claims the session handler set, and who they are in the home by their place on the allowlist (ADR-0059).</summary>
+/// <summary><c>GET /api/identity/me</c>: who the session belongs to, from the claims the session handler set, and who they are in the home by their place on the allowlist (ADR-0039).</summary>
 internal static class GetCurrentMemberEndpoint
 {
     public static RouteGroupBuilder MapGetCurrentMember(this RouteGroupBuilder group)

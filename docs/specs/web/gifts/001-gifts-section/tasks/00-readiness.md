@@ -12,7 +12,7 @@ Done in this specification: `R-001…R-012`, `SC-001…SC-023`, the architecture
 - **Depends on:** the backend Gifts endpoints in `docs/contracts/openapi.json` (API half, in progress)
 - **Exact paths:** `web/src/api-client/generated/api.ts` (generated); `docs/specs/web/gifts/001-gifts-section/contracts/api-contract.md`
 - **Test level:** generation check
-- **Baseline:** [ADR-0042](../../../../../adr/0042-typed-client-from-openapi.md); AGENTS.md merge order (API → client → web)
+- **Baseline:** [ADR-0029](../../../../../adr/0029-typed-client-from-openapi.md); AGENTS.md merge order (API → client → web)
 
 ### Work
 

@@ -8,7 +8,7 @@
 - **Exact paths:** `web/src/features/gifts/section/{GiftsSection.tsx,SectionTabs.tsx,gifts-pages.ts}`;
   `web/src/app/root/App.tsx`; cases in `active-page/GiftsPage.test.tsx` (tabs keep `recipient`/`category`, gear drops them)
 - **Test level:** page
-- **Baseline:** ADR-0045; design.md «Sections with several pages» (gear, not a tab)
+- **Baseline:** ADR-0031; design.md «Sections with several pages» (gear, not a tab)
 
 ### Work
 
@@ -41,7 +41,7 @@ The tab cases pass and `/gifts` no longer shows «Раздел скоро поя
   `web/src/features/home/page/summary-sections.ts`; tests `data/money.test.ts`, `overview/GiftsSummary.test.tsx`,
   `web/src/features/home/page/HomePage.test.tsx`
 - **Test level:** unit + page
-- **Baseline:** [ADR-0047](../../../../../adr/0047-home-page-as-a-registry-of-section-summaries.md) (own labels,
+- **Baseline:** [Web design decisions](../../../../../architecture/web.md#the-home-page-shows-one-section-summary-at-a-time-picked-from-a-registry) (own labels,
   no import from `features/gifts`); design.md figure cards and summaries
 
 ### Work

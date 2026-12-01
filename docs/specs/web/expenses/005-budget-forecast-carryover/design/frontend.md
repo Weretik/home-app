@@ -2,7 +2,7 @@
 
 ## Clients and boundaries
 
-- Client: `web/` (one Vite React SPA, [ADR-0040](../../../../../adr/0040-single-vite-app-without-nx.md)).
+- Client: `web/` (one Vite React SPA, [ADR-0027](../../../../../adr/0027-single-vite-app-without-nx.md)).
 - Variant: React Web, see [react.md](react.md).
 - Features touched: `src/features/expenses` (section, list, dialogs, new forecast tab), `src/features/home` (expenses
   summary), `src/app/shell/sections.ts` and `src/app/root/App.tsx` (name and route).
@@ -17,8 +17,8 @@
 | Feature isolation | `npm run architecture:structure`           | [web rules, Structure](../../../../../rules/web.md#structure)                                         | `home` and `expenses` do not import each other                                                                   | —                                                                                 |
 | Folder size       | same check                                 | ≤ 6 production files a folder, files or subfolders not both                                    | new folders `planned-data/`, `planned-editing/`, `forecast-page/`; home `limits/` split from `view/` and `data/` | —                                                                                 |
 | API access        | `src/platform/api.ts`                      | [web rules, API](../../../../../rules/web.md#api)                                                     | only `*-api.ts` call the client                                                                                  | —                                                                                 |
-| Server state      | React Query                                | [ADR-0041](../../../../../adr/0041-react-spa-mui-react-query.md)                        | every write invalidates its module's prefix                                                                      | [ADR-0048](../../../../../adr/0048-writes-refresh-their-backend-module.md) |
-| Writes            | `useSave`/`useRemove`, `useIdempotencyKey` | [ADR-0046](../../../../../adr/0046-editing-in-dialogs-with-idempotency-and-versions.md) | plans follow the same writer pattern                                                                             | —                                                                                 |
+| Server state      | React Query                                | [ADR-0028](../../../../../adr/0028-react-spa-mui-react-query.md)                        | every write invalidates its module's prefix                                                                      | [ADR-0033](../../../../../adr/0033-writes-refresh-their-backend-module.md) |
+| Writes            | `useSave`/`useRemove`, `useIdempotencyKey` | [ADR-0032](../../../../../adr/0032-editing-in-dialogs-with-idempotency-and-versions.md) | plans follow the same writer pattern                                                                             | —                                                                                 |
 
 ## Audit of existing code that the feature changes
 
@@ -55,7 +55,7 @@
   `record-form.ts`; amounts typed as text and parsed by the shared entry rules.
 - Loading, empty, error and retry states reuse `month-view/ListStatus.tsx`.
 - Invalidation: every write (plans, record, expenses, budget) invalidates the module prefix `['expenses']`, the
-  summary included ([ADR-0048](../../../../../adr/0048-writes-refresh-their-backend-module.md); audit AF-01).
+  summary included ([ADR-0033](../../../../../adr/0033-writes-refresh-their-backend-module.md); audit AF-01).
   Record and the budget settings use `useChange` (no create or delete).
 
 ## Navigation and deep links

@@ -11,7 +11,7 @@
 
 Order: Red → Green → Refactor → Regression → evidence.
 
-- [ ] ADR: carry-over replaces "overspending is not carried" of ADR-0022; planned expenses as their own aggregate; `LimitsFrom`.
+- [ ] ADR: carry-over replaces "overspending is not carried" of Expenses design decisions; planned expenses as their own aggregate; `LimitsFrom`.
 - [ ] Module page: model, rules, use cases, tables, HTTP table, pages (Бюджет / Прогноз).
 - [ ] C4: no new container; check and note.
 - [ ] Status of this SDD and traceability updated.

@@ -7,7 +7,7 @@ import { shoppingKey } from '../data/shopping-api';
 export type ShoppingSettings = Schema<'ShoppingSettingsView'>;
 export type ShoppingSettingsRequest = Schema<'UpdateShoppingSettingsRequest'>;
 
-/** The query of `useShoppingSettings`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useShoppingSettings`, also used to load it ahead for offline use (ADR-0048). */
 export const shoppingSettingsQuery = () =>
   queryOptions({
     queryKey: [...shoppingKey, 'settings'],

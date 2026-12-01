@@ -7,7 +7,7 @@ import Tooltip from '@mui/material/Tooltip';
 import { Link, useLocation } from 'react-router-dom';
 import { pageUrl, settingsPath, shoppingPages } from './shopping-pages';
 
-/** Список / Історія tabs and the «Налаштування» gear at their end (ADR-0045). */
+/** Список / Історія tabs and the «Налаштування» gear at their end (ADR-0031). */
 export function SectionTabs() {
   const { pathname } = useLocation();
   const current = pathname.replace(/\/$/, '');

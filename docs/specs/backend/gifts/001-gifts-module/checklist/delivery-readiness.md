@@ -12,7 +12,7 @@
 - [x] `EN-*` exceptions name their substitute check.
 - [x] Narrowest checks run: build, unit, architecture, integration (36/36 on local PostgreSQL; Docker missing here, CI
   runs Testcontainers).
-- [x] Documentation, contract, code and test names agree (module page, ADR-0024–ADR-0029, C4, READMEs, AGENTS.md, deploy).
+- [x] Documentation, contract, code and test names agree (module page, ADR-0020–Gifts design decisions, C4, READMEs, AGENTS.md, deploy).
 - [x] New files have coherent roles and folders; the planned map was compared with the tree (README file map).
 - [x] Module page with diagram, tree and "Tests" section; specs index row; C4 and the architecture module table updated.
 - [x] A FluentValidation validator for every command and query with input; architecture docs updated for the new module.

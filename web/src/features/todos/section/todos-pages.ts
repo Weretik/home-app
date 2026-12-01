@@ -1,4 +1,4 @@
-/** The pages of the Todos section, shown as tabs (ADR-0045); «Налаштування» is reached from the gear, not a tab. */
+/** The pages of the Todos section, shown as tabs (ADR-0031); «Налаштування» is reached from the gear, not a tab. */
 export interface TodosPage {
   /** Path under /todos; '' is the index page. */
   path: string;

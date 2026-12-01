@@ -5,7 +5,7 @@
 - **Depends on:** none
 - **Exact paths:** `src/Modules/Expenses/Expenses.Infrastructure/Persistence/Entries/{ExpenseConfiguration,PlannedExpenseConfiguration}.cs`, `.../Persistence/Reference/BudgetSettingsConfiguration.cs`, `.../Persistence/Migrations/<ts>_ForecastAndCarryOver.cs`, `.../ExpensesDbContext.cs`, `src/Modules/Expenses/Expenses.Application/IExpensesDbContext.cs` (relative to `api/`)
 - **Test level:** integration (schema through the API); enabler: no behavioral Red before the columns exist
-- **Architecture basis:** [API rules, Data](../../../../../../rules/backend.md#data), [ADR-0019](../../../../../../adr/0019-migrations-as-bundles-in-deploy.md)
+- **Architecture basis:** [API rules, Data](../../../../../../rules/backend.md#data), [ADR-0018](../../../../../../adr/0018-migrations-as-bundles-in-deploy.md)
 
 ## Work
 

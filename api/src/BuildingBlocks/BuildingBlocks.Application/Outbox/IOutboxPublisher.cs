@@ -2,7 +2,7 @@ namespace BuildingBlocks.Application.Outbox;
 
 /// <summary>
 /// Part of a module's DbContext port: <see cref="Publish"/> stores a message for another module (or for an outside
-/// system) in the module's outbox, so it is saved by the same <c>SaveChangesAsync</c> as the data (ADR-0038).
+/// system) in the module's outbox, so it is saved by the same <c>SaveChangesAsync</c> as the data (ADR-0026).
 /// </summary>
 public interface IOutboxPublisher
 {

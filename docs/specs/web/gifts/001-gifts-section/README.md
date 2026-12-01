@@ -1,7 +1,7 @@
 # 001 — Gifts section («Подарки»)
 
 - **App type:** React Web (variant `react`)
-- **App / client:** `web/` (one Vite React SPA, [ADR-0040](../../../../adr/0040-single-vite-app-without-nx.md))
+- **App / client:** `web/` (one Vite React SPA, [ADR-0027](../../../../adr/0027-single-vite-app-without-nx.md))
 - **Project architecture source:** [docs/architecture/web.md](../../../../architecture/web.md),
   [docs/rules/web.md](../../../../rules/web.md), [docs/rules/design.md](../../../../rules/design.md),
   [docs/adr](../../../../adr/README.md), root [AGENTS.md](../../../../../AGENTS.md)

@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · use cases |
-| **Related** | [ADR-0003](0003-result-and-typed-errors.md), [ADR-0058](0058-ukrainian-user-facing-texts.md), [ADR-0065](0065-telemetry-in-application-insights.md) |
+| **Related** | [ADR-0003](0003-result-and-typed-errors.md), [ADR-0038](0038-ukrainian-user-facing-texts.md), [ADR-0044](0044-telemetry-in-application-insights.md) |
 
 ## Context
 
@@ -34,7 +34,7 @@ each handler. The popular MediatR library became commercial in 2025 and uses ref
 **Option A.** Endpoints send commands and queries through `Mediator` 3 (`Mediator.SourceGenerator`). Two pipeline
 behaviors in `BuildingBlocks.Application/Pipeline` wrap every handler: `LoggingBehavior` (name, duration, outcome),
 then `ValidationBehavior` (FluentValidation; a failure returns a `Validation` result with field messages before the
-handler runs). Every use case with input has a validator; messages are Ukrainian ([ADR-0058](0058-ukrainian-user-facing-texts.md)).
+handler runs). Every use case with input has a validator; messages are Ukrainian ([ADR-0038](0038-ukrainian-user-facing-texts.md)).
 
 ## Consequences
 
@@ -54,5 +54,5 @@ handler runs). Every use case with input has a validator; messages are Ukrainian
 
 | Date | Change |
 | --- | --- |
-| 2026-11-16 | Accepted (from the template). Was backend ADR 0010 (number 0009 was reserved and then decided in ADR-0057). |
+| 2026-11-16 | Accepted (from the template). Was backend ADR 0010 (number 0009 was reserved and then decided in ADR-0037). |
 | 2026-12-01 | Rewritten in the full ADR template; renumbered. |

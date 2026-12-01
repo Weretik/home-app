@@ -14,7 +14,7 @@ export type FocusTask = Schema<'TodoTaskItem'>;
 export type Assignee = Schema<'Assignee'>;
 export type TodoPriority = Schema<'TodoPriority'>;
 
-/** The query of `useTodoSummary`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useTodoSummary`, also used to load it ahead for offline use (ADR-0048). */
 export const todoSummaryQuery = () =>
   queryOptions({
     queryKey: [...moduleKeys.todos, 'summary'],

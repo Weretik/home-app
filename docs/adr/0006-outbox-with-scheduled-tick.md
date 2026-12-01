@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted; the scheduler is chosen in [ADR-0037](0037-scheduler-github-actions-cron.md) and [ADR-0064](0064-external-cron-and-scheduler-heartbeat.md) |
+| **Status** | Accepted; the scheduler is chosen in [ADR-0025](0025-scheduler-github-actions-cron.md) and [ADR-0043](0043-external-cron-and-scheduler-heartbeat.md) |
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · background work |
-| **Related** | [ADR-0013](0013-azure-free-hosting.md), [ADR-0038](0038-integration-events-through-the-outbox.md), [ADR-0036](0036-notifications-module-and-telegram-webhook.md), quality target COST1 |
+| **Related** | [ADR-0013](0013-azure-free-hosting.md), [ADR-0026](0026-integration-events-through-the-outbox.md), [ADR-0024](0024-notifications-module-and-telegram-webhook.md), quality target COST1 |
 
 ## Context
 
@@ -49,7 +49,7 @@ A is the only option that meets all four drivers at this load (about 5 messages 
 
 - **Better:** nothing is lost on a crash; no broker; the API can sleep.
 - **Worse / accepted cost:** delivery waits up to one tick (15 minutes); every handler must be idempotent; the
-  scheduler is an outside dependency, watched by a heartbeat ([ADR-0064](0064-external-cron-and-scheduler-heartbeat.md)).
+  scheduler is an outside dependency, watched by a heartbeat ([ADR-0043](0043-external-cron-and-scheduler-heartbeat.md)).
 - **Follow-up:** moving to a broker later changes only the delivery step, not the writers.
 
 ## How it is checked

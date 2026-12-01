@@ -17,7 +17,7 @@
 ## Migration and deployment
 
 Migrations `Initial` (categories with 14 seeded rows, expenses, incomes, create requests) and `Savings`, applied as EF
-bundles in the deploy job ([ADR-0019](../../../../../adr/0019-migrations-as-bundles-in-deploy.md)). Production
+bundles in the deploy job ([ADR-0018](../../../../../adr/0018-migrations-as-bundles-in-deploy.md)). Production
 data was loaded by running the import locally and moving rows with `pg_dump --inserts --on-conflict-do-nothing`
-([ADR-0017](../../../../../adr/0017-one-time-sheet-import.md)); `Expenses__Import__Key` stays unset in production,
+([Expenses design decisions](../../../../../modules/expenses.md#the-google-sheet-is-imported-once-through-a-keyed-idempotent-command)); `Expenses__Import__Key` stays unset in production,
 so the endpoint answers 404 there.

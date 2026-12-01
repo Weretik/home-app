@@ -25,7 +25,7 @@ export const mainSections: Section[] = [
 
 /**
  * More sections under the main five: only in the side menu on a computer; on a phone the home page links to them
- * (ADR-0070).
+ * (web design decisions).
  */
 export const moreSections: Section[] = [
   { path: '/notes', label: 'Про нас', icon: FavoriteBorderOutlinedIcon },
@@ -48,7 +48,7 @@ export const profileSection: Section = {
   icon: AccountCircleOutlinedIcon,
 };
 
-/** What the phone's «Ще» sheet lists: every page that is not in the bottom bar (ADR-0072). */
+/** What the phone's «Ще» sheet lists: every page that is not in the bottom bar (design rules). */
 export const phoneMoreSections: Section[] = [
   ...moreSections,
   ...serviceSections,

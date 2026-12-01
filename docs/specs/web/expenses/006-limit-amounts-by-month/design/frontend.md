@@ -1,7 +1,7 @@
 # Frontend design
 
 - Data: no new queries. `useBudget()` returns the new fields; the existing writes (`useSaveSpendingLimit`,
-  `useSaveBudgetSettings`) send them and still refresh the module prefix (ADR-0048), so the home summary and the
+  `useSaveBudgetSettings`) send them and still refresh the module prefix (ADR-0033), so the home summary and the
   budget page pick up the new amounts.
 - Forms: the month is kept as `YYYY-MM` text in the form values (what `<input type="month">` gives) and turned into
   `YYYY-MM-01` in the `to*Request` functions. Those mappers also decide whether the month is sent at all: only when the

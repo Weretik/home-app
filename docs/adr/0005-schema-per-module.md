@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · data |
-| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0014](0014-postgres-at-hosting-provider.md), [ADR-0019](0019-migrations-as-bundles-in-deploy.md), [ADR-0038](0038-integration-events-through-the-outbox.md), quality target COST1 |
+| **Related** | [ADR-0001](0001-modular-monolith.md), [ADR-0014](0014-postgres-at-hosting-provider.md), [ADR-0018](0018-migrations-as-bundles-in-deploy.md), [ADR-0026](0026-integration-events-through-the-outbox.md), quality target COST1 |
 
 ## Context
 
@@ -36,7 +36,7 @@ expenses a year, a few hundred notes and gifts.
 **Option A.** All modules share one database. Each has its own schema (`identity`, `expenses`, `shopping`, `todos`,
 `gifts`, `notes`, `notifications`), its own `DbContext`, its own migrations and its own `__EFMigrationsHistory` table in
 its schema. A module keeps another module's ids as plain values; there are no foreign keys between schemas. Changes
-that must reach another module travel as integration events ([ADR-0038](0038-integration-events-through-the-outbox.md)).
+that must reach another module travel as integration events ([ADR-0026](0026-integration-events-through-the-outbox.md)).
 
 ## Consequences
 

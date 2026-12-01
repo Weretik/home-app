@@ -22,7 +22,7 @@ that nobody else can see or change our expenses, gifts, to-dos and shopping list
 - Roles or per-person permissions: both members may do everything.
 - Recording who created or changed a row in other modules (possible later through the member's claims).
 - Other providers (Apple, password), two-factor, a member list editable on the site.
-- Signing the Telegram bot's users in (chats are linked from Telegram, [ADR-0039](../../../../adr/0039-telegram-chats-linked-from-telegram.md)).
+- Signing the Telegram bot's users in (chats are linked from Telegram, [Notifications design decisions](../../../../modules/notifications.md#telegram-chats-are-linked-from-telegram-with-one-tap-not-configured)).
 
 ## Actors
 
@@ -65,7 +65,7 @@ that nobody else can see or change our expenses, gifts, to-dos and shopping list
 
 | Requirement | Value | Check |
 | --- | --- | --- |
-| Free | no paid service: Google Identity Services and Azure free tiers only | ADR-0057 |
+| Free | no paid service: Google Identity Services and Azure free tiers only | ADR-0037 |
 | Secrets | no client secret; tokens stored only as hashes; nothing secret in `web/` (the client id is public) | `ConfigurationRulesTests`, design |
 | Secure by default | fallback policy requires a member; anonymous endpoints listed with a reason | `AuthorizationRulesTests` (architecture), `IdentityProtectionApiTests` (integration) |
 | Cost per request | one indexed lookup of the session by hash; at most one write an hour per session | design |

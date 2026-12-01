@@ -3,7 +3,7 @@
 ## Context
 
 All data belongs to the `Gifts` module and lives in the PostgreSQL schema `gifts`. Table and column names are fixed by
-the product brief because the one-time import SQL inserts into them ([ADR-0029](../../../../adr/0029-gifts-import-as-sql-script.md)).
+the product brief because the one-time import SQL inserts into them ([Gifts design decisions](../../../../modules/gifts.md#the-gifts-sheet-is-imported-once-by-a-hand-run-sql-script-with-no-import-code-in-the-module)).
 
 ## Model
 

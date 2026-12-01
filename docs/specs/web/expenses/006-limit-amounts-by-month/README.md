@@ -8,7 +8,7 @@
 - **Owner:** product owner
 - **Created:** 2026-11-27
 - **Backend counterpart:** [api 006](../../../backend/expenses/006-limit-amounts-by-month/README.md)
-- **Decision:** [ADR-0071](../../../../adr/0071-limit-change-applies-from-a-month.md)
+- **Decision:** [Web design decisions](../../../../architecture/web.md#a-limit-change-says-from-which-month-it-applies)
 
 Changing a limit's amount now says from which month it applies, and the settings page shows what the amount was
 before. Past months keep their own limit; all the arithmetic stays on the server, the page only sends the month and

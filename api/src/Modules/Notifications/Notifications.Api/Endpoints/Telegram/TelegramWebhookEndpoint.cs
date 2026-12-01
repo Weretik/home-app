@@ -9,7 +9,7 @@ using Notifications.Infrastructure.Telegram;
 namespace Notifications.Api.Endpoints.Telegram;
 
 /// <summary>
-/// <c>POST /api/notifications/telegram/webhook</c>: Telegram delivers the bot's updates here (ADR-0036). Only calls
+/// <c>POST /api/notifications/telegram/webhook</c>: Telegram delivers the bot's updates here (ADR-0024). Only calls
 /// with the secret header derived from the token get in; every accepted call answers 200, so Telegram never resends
 /// an update the bot has seen (R-016). Hidden from OpenAPI; no rate limit, since Telegram is the only caller.
 /// </summary>

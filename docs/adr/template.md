@@ -1,5 +1,10 @@
 # ADR-NNNN: <the decision in one line, as a statement>
 
+<!-- Write an ADR only for a decision that is hard to reverse, crosses modules or both halves, or sets a module, an
+external system, hosting, security, the system's data model, a way of running work, or a rule CI enforces. A choice
+inside one module or one screen goes to the «Design decisions» section of its module page or of the web docs
+(see README.md). -->
+
 | | |
 | --- | --- |
 | **Status** | Proposed / Accepted / Superseded by [ADR-NNNN](NNNN-....md) / Deprecated |

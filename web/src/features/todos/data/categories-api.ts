@@ -7,7 +7,7 @@ export type TodoCategoryItem = Schema<'TodoCategoryItem'>;
 
 export const categoriesKey = [...moduleKeys.todos, 'categories'] as const;
 
-/** The query of `useCategories`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useCategories`, also used to load it ahead for offline use (ADR-0048). */
 export const categoriesQuery = () =>
   queryOptions({
     queryKey: categoriesKey,

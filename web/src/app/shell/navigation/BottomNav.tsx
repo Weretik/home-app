@@ -34,7 +34,7 @@ const actionSx = (theme: Theme) => ({
 });
 
 /**
- * The phone's bottom bar: the five main sections and «Ще», which opens a sheet with the rest (ADR-0072);
+ * The phone's bottom bar: the five main sections and «Ще», which opens a sheet with the rest (design rules);
  * hidden on a computer.
  */
 export function BottomNav() {
@@ -52,7 +52,7 @@ export function BottomNav() {
       sx={(theme) => ({
         display: { xs: 'block', md: 'none' },
         // While a text field has focus the keyboard is open: the bar steps aside so the field and the page keep the
-        // room above the keyboard (ADR-0073).
+        // room above the keyboard (design rules).
         [`body:has(${TYPING}) &`]: { display: 'none' },
         position: 'fixed',
         left: 0,

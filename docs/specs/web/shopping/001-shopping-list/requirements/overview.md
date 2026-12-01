@@ -7,7 +7,7 @@ faster than the sheet and the bot: type «молоко, хлеб, яйца 10»,
 
 ## Users and surfaces
 
-- Both owners, mostly on a phone (360–400 px) in a shop, sometimes on a computer. No sign-in (ADR-0018).
+- Both owners, mostly on a phone (360–400 px) in a shop, sometimes on a computer. No sign-in (ADR-0017).
 - Surfaces: `/shopping` (Список), `/shopping/history` (История), `/shopping/settings` (Настройки, the gear), and the
   «Покупки» summary on `/` (`?s=shopping`).
 
@@ -37,7 +37,7 @@ faster than the sheet and the bot: type «молоко, хлеб, яйца 10»,
 ## Architecture questions
 
 - Business goal as Given/When/Then: see [behavior](behavior.md).
-- Access rights: ➖ no identity yet (ADR-0018); writes are open and rate limited by the backend.
+- Access rights: ➖ no identity yet (ADR-0017); writes are open and rate limited by the backend.
 - End-to-end test: ➖ the project has no e2e runner; the main path (add → check → clear) is covered by page tests.
 - Double submit: every mutation disables its trigger while pending; the add sends an `Idempotency-Key`.
 - Personal data in logs: ➖ the app has no analytics or logging.

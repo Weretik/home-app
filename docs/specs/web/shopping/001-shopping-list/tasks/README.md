@@ -12,7 +12,7 @@
 | TS-6  | Item edit dialog and delete                                                                                     | TS-5       | `item-form.test.ts`, `ListPage.test.tsx` | done   |
 | TS-7  | История page                                                                                                    | TS-3       | `HistoryPage.test.tsx`                   | done   |
 | TS-8  | Настройки: departments, keywords, list settings                                                                 | TS-3       | `SettingsPage.test.tsx`                  | done   |
-| TS-9  | Routes in `App.tsx`; docs: architecture.md, ADR-0051, decisions README                                          | TS-5       | `AppLayout.test.tsx`                     | done   |
+| TS-9  | Routes in `App.tsx`; docs: architecture.md, ADR-0034, decisions README                                          | TS-5       | `AppLayout.test.tsx`                     | done   |
 | TS-10 | Home summary `home/shopping-summary` + registry entry                                                           | EN-2       | `ShoppingSummary.test.tsx`               | done   |
 | TS-11 | Verification and code audit                                                                                     | all        | all checks                               | done   |
 

@@ -7,7 +7,7 @@ const visible = () =>
   typeof document === 'undefined' || document.visibilityState === 'visible';
 
 /**
- * Runs `sync` now and whenever the kept data may be old (ADR-0075): when the network comes back, when the app is
+ * Runs `sync` now and whenever the kept data may be old (ADR-0048): when the network comes back, when the app is
  * shown again, and every {@link SYNC_INTERVAL_MS} while it is open. Nothing runs offline or in a hidden tab. Returns
  * the stop function.
  */

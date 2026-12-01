@@ -20,7 +20,7 @@ export interface KeywordFilter {
   search?: string;
 }
 
-/** The query of `useKeywords`, also used to load it ahead for offline use (ADR-0075). */
+/** The query of `useKeywords`, also used to load it ahead for offline use (ADR-0048). */
 export const keywordsQuery = (filter: KeywordFilter) =>
   queryOptions({
     queryKey: [...shoppingKey, 'keywords', filter],

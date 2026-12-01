@@ -19,8 +19,8 @@ function createClient() {
 }
 
 /**
- * React Query with its cache kept in IndexedDB (ADR-0075): the data last seen shows offline, and the queued writes
- * restored after a restart are sent again. A new session forgets the kept cache, like the in-memory one (ADR-0068).
+ * React Query with its cache kept in IndexedDB (ADR-0048): the data last seen shows offline, and the queued writes
+ * restored after a restart are sent again. A new session forgets the kept cache, like the in-memory one (ADR-0046).
  */
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createClient);

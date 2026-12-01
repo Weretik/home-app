@@ -43,7 +43,7 @@
 - **Exact paths:** `web/src/features/gifts/url-state/use-gift-filters.ts`; `web/src/features/gifts/url-state/gift-filters.ts`;
   test `web/src/features/gifts/url-state/gift-filters.test.ts`
 - **Test level:** unit (pure); the hook is covered by the page test (TS-008)
-- **Baseline:** [ADR-0045](../../../../../adr/0045-section-pages-as-tabs-with-state-in-the-url.md)
+- **Baseline:** [ADR-0031](../../../../../adr/0031-section-pages-as-tabs-with-state-in-the-url.md)
 
 ### Work
 

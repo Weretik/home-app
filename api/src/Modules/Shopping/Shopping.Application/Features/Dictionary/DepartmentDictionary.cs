@@ -26,7 +26,7 @@ public sealed class DepartmentDictionary
         var keywords = await db.Keywords.AsNoTracking()
             .Select(k => new KeywordRule(k.Keyword, k.DepartmentId))
             .ToListAsync(cancellationToken);
-        // Exactly one fallback is a schema invariant seeded by the first migration (ADR-0034), not a business rule,
+        // Exactly one fallback is a schema invariant seeded by the first migration (ADR-0023), not a business rule,
         // so a missing one fails like the other seeded reads (DeleteDepartment's SingleAsync).
         var fallback = departments.Values.Single(d => d.IsFallback);
 

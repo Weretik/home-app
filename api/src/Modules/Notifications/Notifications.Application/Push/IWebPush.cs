@@ -1,7 +1,7 @@
 namespace Notifications.Application.Push;
 
 /// <summary>
-/// Standard Web Push with VAPID as the module needs it (ADR-0063); Infrastructure encrypts and posts to the browsers'
+/// Standard Web Push with VAPID as the module needs it (ADR-0042); Infrastructure encrypts and posts to the browsers'
 /// push services. Configured when both VAPID keys are set (R-104).
 /// </summary>
 public interface IWebPush

@@ -22,7 +22,7 @@ place that is easier than the Google Sheet.
 ## Out of scope
 
 - Sign-in and per-person permissions: the site is open until member B starts sign-in
-  ([ADR-0018](../../../../adr/0018-expenses-open-until-identity.md) applies to this module too).
+  ([ADR-0017](../../../../adr/0017-expenses-open-until-identity.md) applies to this module too).
 - Notifications and the morning digest (the Telegram bot keeps doing that until it is retired).
 - Repeating tasks, reminders at a time of day, attachments, comments by several people, a board view.
 

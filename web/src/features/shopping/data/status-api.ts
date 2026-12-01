@@ -9,7 +9,7 @@ import {
   type ShoppingList,
 } from './shopping-api';
 
-/** The request of a tick: plain data, so it waits offline and is sent after a restart too (ADR-0075). */
+/** The request of a tick: plain data, so it waits offline and is sent after a restart too (ADR-0048). */
 export const statusRequest = ({ id, status, by }: StatusChange) => ({
   method: 'put' as const,
   path: `/api/shopping/items/${encodeURIComponent(id)}/status`,
@@ -19,9 +19,9 @@ export const statusRequest = ({ id, status, by }: StatusChange) => ({
 });
 
 /**
- * Ticks or unticks an item at once (ADR-0051): the cached list changes before the request, goes back when the
+ * Ticks or unticks an item at once (ADR-0034): the cached list changes before the request, goes back when the
  * request fails, and reloads either way. The API makes a repeat harmless, so the checkbox is never locked. Offline the
- * tick waits in the queue and stays on the screen (ADR-0075).
+ * tick waits in the queue and stays on the screen (ADR-0048).
  */
 export function useSetItemStatus() {
   const queryClient = useQueryClient();

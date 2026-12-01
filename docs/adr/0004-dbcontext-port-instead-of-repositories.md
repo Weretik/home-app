@@ -6,7 +6,7 @@
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · data access |
-| **Related** | [ADR-0002](0002-module-projects-and-contracts.md), [ADR-0005](0005-schema-per-module.md), [ADR-0078](0078-value-objects-and-checked-aggregate-roots.md), quality target PERF1 |
+| **Related** | [ADR-0002](0002-module-projects-and-contracts.md), [ADR-0005](0005-schema-per-module.md), [ADR-0051](0051-value-objects-and-checked-aggregate-roots.md), quality target PERF1 |
 
 ## Context
 
@@ -44,7 +44,7 @@ the layer rule.
 - **Better:** queries are visible where they are used and easy to tune; no forwarding layer.
 - **Worse / accepted cost:** `Application` depends on `Microsoft.EntityFrameworkCore` abstractions; handlers are
   tested in integration tests against real PostgreSQL (Testcontainers) instead of with mocks.
-- **Follow-up:** only aggregate roots get a `DbSet` ([ADR-0078](0078-value-objects-and-checked-aggregate-roots.md)).
+- **Follow-up:** only aggregate roots get a `DbSet` ([ADR-0051](0051-value-objects-and-checked-aggregate-roots.md)).
 
 ## How it is checked
 

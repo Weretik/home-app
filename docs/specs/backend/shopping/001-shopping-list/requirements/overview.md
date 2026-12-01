@@ -23,7 +23,7 @@ Sheet and its Telegram bot.
 ## Out of scope
 
 - Sign-in and per-user rights: the site is open and rate limited until the Identity module (as Expenses,
-  [ADR-0018](../../../../../adr/0018-expenses-open-until-identity.md)). «Кто я» is chosen on the device and sent
+  [ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)). «Кто я» is chosen on the device and sent
   as `addedBy` / `by`.
 - The Telegram bot and «-молоко» text removal (the site has a delete button), undo as an endpoint (the web undoes an
   add by deleting the added rows).

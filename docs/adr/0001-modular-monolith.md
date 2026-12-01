@@ -60,7 +60,7 @@ and checked, not only folders.
 `Todos`, `Gifts`, `Notes`, `Notifications`) and four shared `BuildingBlocks` projects. Each module owns its use cases,
 its domain and its database schema and exposes only its `Contracts`. Modules run in one process and share one
 PostgreSQL database, but behave as if they could not see each other: side effects across modules go through
-integration events in the outbox ([ADR-0038](0038-integration-events-through-the-outbox.md)).
+integration events in the outbox ([ADR-0026](0026-integration-events-through-the-outbox.md)).
 
 A and C both cost nothing; A wins on drivers 2, 3 and 5, which C cannot meet. B and D fail the cost and one-developer
 drivers at this load.
@@ -71,7 +71,7 @@ drivers at this load.
   [api/README.md](../../api/README.md#add-a-module) (7 modules so far, each added the same way).
 - **Worse / accepted cost:** 40 projects in the solution; the rules must be enforced by tests, otherwise they erode.
 - **Follow-up work:** the architecture tests ([ADR-0010](0010-folder-rules-enforced-by-tests.md),
-  [ADR-0032](0032-every-rule-checked-by-a-test.md)) are part of this decision.
+  [ADR-0021](0021-every-rule-checked-by-a-test.md)) are part of this decision.
 
 ## How it is checked
 
