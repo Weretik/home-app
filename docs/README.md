@@ -5,7 +5,7 @@ All documentation of home-app, for the API and the web app alike, lives in this 
 
 | Folder | What it holds |
 | --- | --- |
-| [architecture/](architecture/) | [backend](architecture/backend.md) and [web](architecture/web.md) architecture, [C4 diagrams](architecture/c4.md), [quality targets](architecture/quality-targets.md) |
+| [architecture/](architecture/) | [backend](architecture/backend.md) and [web](architecture/web.md) architecture, [C4 diagrams](architecture/c4.md), [quality targets](architecture/quality-targets.md), [MCP server plan](architecture/mcp-server-plan.md) |
 | [architecture-review/](architecture-review/README.md) | the architecture analysis: the review before, the decisions, the fixes, the review after and the case study |
 | [rules/](rules/) | [backend rules](rules/backend.md), [web rules](rules/web.md), [design rules](rules/design.md) |
 | [adr/](adr/README.md) | architecture decision records: one numbered series for the API, the web app and the repository, each in the [full template](adr/template.md) |

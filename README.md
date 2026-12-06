@@ -150,7 +150,8 @@ and the [case study](docs/architecture-review/case-study.md).
 
 ## Roadmap
 
-- [ ] **MCP server**: manage the home from Claude (add an expense, read the month summary, update the shopping list).
+- [ ] **MCP server**: manage the home from Claude (add an expense, read the month summary, update the shopping list), later with small interactive views inside the chat (MCP Apps)
+  ([plan](docs/architecture/mcp-server-plan.md)).
 - [ ] **Telegram bot webhooks**: more commands to add and change records right from the chat.
 - [x] **Architecture review before and after**, one pull request per finding
   ([case study](docs/architecture-review/case-study.md)).
