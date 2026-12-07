@@ -15,11 +15,12 @@ namespace IntegrationTests.TestHost;
 /// Starts the real API on a throwaway PostgreSQL container, with every module migrated. Without
 /// Docker the tests are skipped, not failed. Google is replaced by <see cref="FakeGoogleVerifier"/>; the clients it
 /// hands out are signed in as <see cref="Vitaliy"/> through the real sign-in endpoint, unless a test asks for an
-/// anonymous one (ADR 0037).
+/// anonymous one (ADR-0037).
 /// </summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string TickKey = "integration-tick-key";
+    public const string DeployCheckKey = "integration-deploy-check-key";
     public const string ImportKey = "integration-import-key";
     public const string WebOrigin = "https://web.example";
     public const string GoogleClientId = "integration-client-id";
@@ -93,6 +94,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("ConnectionStrings:Database", _database!.GetConnectionString());
         builder.UseSetting("Database:InitializeOnStartup", "true");
         builder.UseSetting("OutboxTick:Key", TickKey);
+        builder.UseSetting("DeployCheck:Key", DeployCheckKey);
         builder.UseSetting("Expenses:Import:Key", ImportKey);
         builder.UseSetting("Cors:Origins:0", WebOrigin);
         // The shared host runs many requests from one address.

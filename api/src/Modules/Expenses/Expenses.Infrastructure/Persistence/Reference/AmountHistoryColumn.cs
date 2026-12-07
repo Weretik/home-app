@@ -8,7 +8,7 @@ namespace Expenses.Infrastructure.Persistence.Reference;
 
 /// <summary>
 /// An <see cref="AmountHistory"/> as a <c>jsonb</c> column of its row: <c>[{"from":"2000-01-01","amount":7000.00}]</c>,
-/// oldest first. The steps are always read with the row and never queried by SQL (ADR 0041). The stored shape is its
+/// oldest first. The steps are always read with the row and never queried by SQL (Expenses design decisions). The stored shape is its
 /// own record with fixed property names, so renaming the domain type changes neither stored rows nor the HTTP contract.
 /// </summary>
 internal static class AmountHistoryColumn
@@ -22,7 +22,7 @@ internal static class AmountHistoryColumn
         json => Read(json));
 
     public static readonly ValueComparer<AmountHistory> Comparer = new(
-        (a, b) => a == null ? b == null : a.Equals(b),
+        (a, b) => a.Equals(b),
         history => history.GetHashCode(),
         history => history);
 

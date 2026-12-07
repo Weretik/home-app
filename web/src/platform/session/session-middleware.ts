@@ -4,7 +4,7 @@ import { session } from './session';
 type Middleware = Parameters<ApiClient['use']>[0];
 
 /**
- * Every call carries the session token (web ADR 0015, FR-005). A 401 to a call that carried the stored token means
+ * Every call carries the session token (ADR-0046, FR-005). A 401 to a call that carried the stored token means
  * the session is over: the token is forgotten and the sign-in screen says so. A 401 to an older token is ignored, so
  * a late answer never ends a newer session; a 401 without a token (a refused sign-in) changes nothing.
  */

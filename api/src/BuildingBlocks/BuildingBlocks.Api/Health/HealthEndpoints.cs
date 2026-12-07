@@ -12,7 +12,7 @@ namespace BuildingBlocks.Api.Health;
 /// <summary>
 /// Two views of the same health checks: <c>GET /health</c> for probes and the deploy smoke test, and
 /// <c>GET /api/system/status</c>, a documented operation the web app reads through the typed client. Both are
-/// anonymous: they hold no family data and the deploy checks call them (ADR 0037).
+/// anonymous: they hold no family data and the deploy checks call them (ADR-0037).
 /// </summary>
 public static class HealthEndpoints
 {

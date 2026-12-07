@@ -19,7 +19,7 @@ interface DeleteDialogProps {
   onClose: () => void;
 }
 
-/** Asks before an item is deleted for good (docs/design.md, «Editing entries»). */
+/** Asks before an item is deleted for good (docs/rules/design.md, «Editing entries»). */
 export function DeleteDialog({
   title,
   summary,

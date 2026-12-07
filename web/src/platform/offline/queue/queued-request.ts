@@ -1,7 +1,7 @@
 import type { moduleKeys } from '../../client/query-client';
 
 /**
- * A write that waits for the network (web ADR 0022): plain data, so it is kept in IndexedDB with the paused mutation
+ * A write that waits for the network (ADR-0048): plain data, so it is kept in IndexedDB with the paused mutation
  * and sent after a restart without the screen that made it.
  */
 export interface QueuedRequest {
@@ -11,7 +11,7 @@ export interface QueuedRequest {
   body?: unknown;
   /** Extra headers: an `Idempotency-Key` of a create, the `If-Match` version of an edit. */
   headers?: Record<string, string>;
-  /** The backend module whose queries refresh after the write (ADR 0009). */
+  /** The backend module whose queries refresh after the write (ADR-0033). */
   module: keyof typeof moduleKeys;
   /** What the write does, in Ukrainian, for «Не вдалося зберегти: …». */
   label: string;

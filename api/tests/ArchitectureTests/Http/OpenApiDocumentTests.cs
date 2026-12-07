@@ -11,7 +11,7 @@ namespace ArchitectureTests.Http;
 public sealed partial class OpenApiDocumentTests
 {
     private static readonly JsonElement Document =
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "docs/contracts/openapi.json"))).RootElement;
+        JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "..", "docs", "contracts", "openapi.json"))).RootElement;
 
     private static IEnumerable<(string Route, JsonElement Operation)> Operations() =>
         from path in Document.GetProperty("paths").EnumerateObject()
@@ -40,20 +40,20 @@ public sealed partial class OpenApiDocumentTests
     /// <summary>Creates that are protected otherwise, with the reason.</summary>
     private static readonly Dictionary<string, string> CreatesWithoutIdempotencyKey = new()
     {
-        ["recordPlannedExpense"] = "guarded by the plan's version; a repeat finds the plan gone (ADR 0028)",
-        ["createTodoCategory"] = "a repeat hits the unique name and answers 409 (ADR 0030)",
-        ["createNoteCategory"] = "a repeat hits the unique name and answers 409 (ADR 0039)",
-        ["addTodoTaskStep"] = "a duplicated step is visible in the task and removed with one tap (ADR 0030)",
+        ["recordPlannedExpense"] = "guarded by the plan's version; a repeat finds the plan gone (Expenses design decisions)",
+        ["createTodoCategory"] = "a repeat hits the unique name and answers 409 (ADR-0022)",
+        ["createNoteCategory"] = "a repeat hits the unique name and answers 409 (ADR-0040)",
+        ["addTodoTaskStep"] = "a duplicated step is visible in the task and removed with one tap (ADR-0022)",
     };
 
     /// <summary>Edits that carry no version, with the reason.</summary>
     private static readonly Dictionary<string, string> EditsWithoutVersion = new()
     {
-        ["renameGiftCategory"] = "a rename is a target value and a category has no other field to lose (ADR 0024)",
-        ["setShoppingItemStatus"] = "a tick is a target value, so two people ticking the same item cannot undo each other (ADR 0031)",
-        ["updateTodoTaskStep"] = "a step tick or rename is a target value; quick ticks must never conflict (ADR 0030, R-010)",
-        ["savePushSubscription"] = "an upsert by the browser's endpoint: saving the same subscription again is the point (ADR 0042, R-102)",
-        ["reorderShoppingDepartments"] = "the whole order is a target value; a concurrent save still meets the row version (ADR 0031)",
+        ["renameGiftCategory"] = "a rename is a target value and a category has no other field to lose (Gifts design decisions)",
+        ["setShoppingItemStatus"] = "a tick is a target value, so two people ticking the same item cannot undo each other (ADR-0023)",
+        ["updateTodoTaskStep"] = "a step tick or rename is a target value; quick ticks must never conflict (ADR-0022, R-010)",
+        ["savePushSubscription"] = "an upsert by the browser's endpoint: saving the same subscription again is the point (ADR-0042, R-102)",
+        ["reorderShoppingDepartments"] = "the whole order is a target value; a concurrent save still meets the row version (ADR-0023)",
     };
 
     private static IEnumerable<string> ResponseCodes(JsonElement operation) =>

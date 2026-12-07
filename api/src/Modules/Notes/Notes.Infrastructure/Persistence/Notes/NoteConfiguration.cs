@@ -33,6 +33,6 @@ internal sealed class NoteConfiguration : IEntityTypeConfiguration<Note>
 
         builder.HasIndex(n => new { n.About, n.Kind }).HasDatabaseName("ix_notes_about_kind");
         builder.HasIndex(n => n.CategoryId).HasDatabaseName("ix_notes_category_id");
-        // No trigram index for the search: the host forbids pg_trgm and the table holds hundreds of rows (ADR 0039).
+        // No trigram index for the search: the host forbids pg_trgm and the table holds hundreds of rows (ADR-0040).
     }
 }

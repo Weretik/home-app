@@ -38,7 +38,7 @@ public sealed class ModuleBoundaryTests
 
     /// <summary>
     /// Who is signed in is an Identity detail: other modules ask <c>Identity.Contracts.ICurrentMember</c> and never
-    /// read claims or <c>HttpContext.User</c> themselves (ADR 0040).
+    /// read claims or <c>HttpContext.User</c> themselves (ADR-0041).
     /// </summary>
     [Fact]
     public void Only_TheIdentityModule_ReadsClaims()

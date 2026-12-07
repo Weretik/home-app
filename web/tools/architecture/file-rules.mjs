@@ -1,4 +1,4 @@
-// File rules (docs/rules.md, "Structure", "Tests and checks" and docs/design.md). Each rule takes the tree and
+// File rules (docs/rules/web.md, "Structure", "Tests and checks" and docs/rules/design.md). Each rule takes the tree and
 // returns problem lines. Tests and generated code are exempt unless a rule says otherwise.
 import { isGenerated, isTest } from './source-tree.mjs';
 
@@ -80,7 +80,7 @@ export function hookFileNames(tree) {
     );
 }
 
-/** Literal colours belong to the theme only (docs/design.md: theme tokens only). */
+/** Literal colours belong to the theme only (docs/rules/design.md: theme tokens only). */
 export function noLiteralColours(tree) {
   const literal =
     /['"`](?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\(\s*\d)[^'"`]*['"`]/;
@@ -89,12 +89,12 @@ export function noLiteralColours(tree) {
     .filter((file) => literal.test(file.text))
     .map(
       (file) =>
-        `${file.path}: a literal colour; use a theme token (docs/design.md)`,
+        `${file.path}: a literal colour; use a theme token (docs/rules/design.md)`,
     );
 }
 
 /**
- * One interface language (docs/decisions/0014-ukrainian-interface.md): no locale literal such as `'ru-RU'` or `'uk'`
+ * One interface language (docs/adr/0038-ukrainian-user-facing-texts.md): no locale literal such as `'ru-RU'` or `'uk'`
  * outside `src/platform/client/locale.ts`; `Intl` and `localeCompare` take `locale` from there. (`'en-CA'`, used only to
  * build ISO `YYYY-MM-DD` keys, is not an interface language and is allowed.)
  */
@@ -110,7 +110,7 @@ export function oneLocale(tree) {
 }
 
 /**
- * Logic is tested first (docs/rules.md, "Tests and checks"): a feature module with pure logic — a `.ts` file that is
+ * Logic is tested first (docs/rules/web.md, "Tests and checks"): a feature module with pure logic — a `.ts` file that is
  * not a hook (`use-*.ts`), not data access (`*-api.ts`) and exports a function — has a test next to it.
  */
 export function logicHasTests(tree) {

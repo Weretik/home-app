@@ -15,7 +15,7 @@ interface CompactRowProps {
 }
 
 /**
- * One row of a phone list (docs/design.md, «Sections with several pages and month lists»): the title, the amount and
+ * One row of a phone list (docs/rules/design.md, «Sections with several pages and month lists»): the title, the amount and
  * «⋮» on the first line, then the details across the whole row, so a comment is never squeezed into a narrow column
  * next to the amount (spec platform/002, R-M-002).
  */

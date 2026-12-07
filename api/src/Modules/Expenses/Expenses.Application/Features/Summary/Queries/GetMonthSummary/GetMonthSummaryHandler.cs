@@ -11,7 +11,7 @@ namespace Expenses.Application.Features.Summary.Queries.GetMonthSummary;
 /// holds the month. Limits and the monthly total carry overspend from the periods since
 /// <see cref="Domain.Budget.BudgetSettings.LimitsFrom"/> (<see cref="LimitCarryOver"/>): one grouped read gives the
 /// limit-counted spending per category and month for that whole stretch, and the carry is iterated in memory, each
-/// period against its own amount (ADR 0041); the month is reported with the amounts in force in it.
+/// period against its own amount (Expenses design decisions); the month is reported with the amounts in force in it.
 /// Expenses marked «Не в лимиты» count in the totals only. "Today" is the household's day in Kyiv, so the per-day
 /// figures change at local midnight.
 /// </summary>
@@ -91,7 +91,7 @@ public sealed class GetMonthSummaryHandler(IExpensesDbContext db, TimeProvider c
         var top = monthByCategory
             .OrderByDescending(x => x.Value)
             .Take(TopCategoryCount)
-            .Select(x => new CategoryAmount(x.Key, names.GetValueOrDefault(x.Key, string.Empty), x.Value))
+            .Select(x => new CategoryAmount(x.Key.Value, names.GetValueOrDefault(x.Key, string.Empty), x.Value))
             .ToList();
 
         var usages = limits

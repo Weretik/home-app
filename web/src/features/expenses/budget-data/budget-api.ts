@@ -6,12 +6,12 @@ import { moduleKeys } from '../../../platform/client/query-client';
 export type BudgetView = Schema<'BudgetView'>;
 export type SpendingLimitItem = Schema<'SpendingLimitItem'>;
 export type LimitPeriod = Schema<'LimitPeriod'>;
-export type AmountStep = Schema<'AmountStep'>;
+export type AmountStep = Schema<'AmountStepItem'>;
 
 /** The budget's query key, under the module's prefix (every write refreshes it). */
 const budgetKey = [...moduleKeys.expenses, 'budget'] as const;
 
-/** The query of `useBudget`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useBudget`, also used to load it ahead for offline use (ADR-0048). */
 export const budgetQuery = () =>
   queryOptions({
     queryKey: budgetKey,

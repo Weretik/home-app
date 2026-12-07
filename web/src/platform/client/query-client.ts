@@ -2,7 +2,7 @@ import { ApiError, NetworkError } from '../../api-client';
 import { MutationCache, QueryClient } from '@tanstack/react-query';
 import { markOffline } from './connectivity';
 
-/** How long unused data stays in memory: as long as it is kept for offline use (web ADR 0022). */
+/** How long unused data stays in memory: as long as it is kept for offline use (ADR-0048). */
 export const QUERY_GC_TIME = 7 * 24 * 60 * 60 * 1000;
 
 /**
@@ -43,7 +43,7 @@ export function createQueryClient(): QueryClient {
 /**
  * The query key prefix of each backend module. Every read of a module's API starts its key with the prefix, and every
  * write to the module invalidates the whole prefix, so each page and summary that shows the module's data refreshes,
- * whichever feature shows it (features never import each other; docs/architecture.md, "App").
+ * whichever feature shows it (features never import each other; docs/architecture/web.md, "App").
  */
 export const moduleKeys = {
   expenses: ['expenses'],

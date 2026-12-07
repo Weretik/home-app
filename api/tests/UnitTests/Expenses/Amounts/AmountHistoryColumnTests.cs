@@ -4,7 +4,7 @@ using Expenses.Infrastructure.Persistence.Reference;
 
 namespace UnitTests.Expenses.Amounts;
 
-/// <summary>The <c>jsonb</c> shape of a limit's amounts (ADR 0041, SDD 006 data model, audit 2026-11-27 AF-004).</summary>
+/// <summary>The <c>jsonb</c> shape of a limit's amounts (Expenses design decisions, SDD 006 data model, audit 2026-11-27 AF-004).</summary>
 public sealed class AmountHistoryColumnTests
 {
     private static readonly DateOnly December = new(2026, 12, 1);

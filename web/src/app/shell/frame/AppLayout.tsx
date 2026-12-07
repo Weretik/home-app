@@ -27,7 +27,7 @@ function saveCollapsed(value: boolean) {
 }
 
 /**
- * The app frame (docs/design.md, "Layout"). Header on top across the whole width; below it, on a computer,
+ * The app frame (docs/rules/design.md, "Layout"). Header on top across the whole width; below it, on a computer,
  * the side menu and the page on a tinted rounded panel. On a phone: header, page, bottom bar.
  * A new section is added in sections.ts and in the routes.
  */

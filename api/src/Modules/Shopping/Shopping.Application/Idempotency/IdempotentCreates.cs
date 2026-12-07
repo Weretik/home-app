@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Shopping.Application.Idempotency;
 
 /// <summary>
-/// The repeat rules of ADR 0007 for the module's creates: the same key with the same data returns the first outcome,
+/// The repeat rules of ADR-0007 for the module's creates: the same key with the same data returns the first outcome,
 /// the same key with other data is a conflict.
 /// </summary>
 public static class IdempotentCreates

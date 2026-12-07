@@ -11,7 +11,7 @@ namespace Notifications.Application.Features.Telegram.Commands.HandleTelegramUpd
 
 /// <summary>
 /// The bot's answers: linking chats, <c>/today</c>, <c>/help</c> and the «✅» buttons. Answers go out at once and best
-/// effort (ADR 0033); a failed answer is logged by the adapter and the person asks again. Always succeeds, so the
+/// effort (ADR-0024); a failed answer is logged by the adapter and the person asks again. Always succeeds, so the
 /// webhook answers 200 and Telegram does not resend the update.
 /// </summary>
 public sealed class HandleTelegramUpdateHandler(

@@ -2,7 +2,7 @@ namespace Expenses.Application.Idempotency;
 
 /// <summary>
 /// A create that has already happened: its <c>Idempotency-Key</c>, a fingerprint of what was sent, and the id it
-/// produced. Saved in the same transaction as the new row, under a unique key (ADR 0007).
+/// produced. Saved in the same transaction as the new row, under a unique key (ADR-0007).
 /// </summary>
 public sealed class CreateRequest
 {

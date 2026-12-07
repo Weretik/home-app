@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/identity/sign-out-everywhere": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ends every session of the signed-in member on every device, this one included. */
+        post: operations["signOutEverywhere"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/identity/me": {
         parameters: {
             query?: never;
@@ -1111,7 +1128,7 @@ export interface components {
          * @description One step of a limit's amounts: the amount that applies from From (the first day of a month, or
          *     of a quarter for a quarterly limit) until the next step.
          */
-        AmountStep: {
+        AmountStepItem: {
             /** Format: date */
             from: string;
             /** Format: double */
@@ -1156,7 +1173,7 @@ export interface components {
             version: number;
             /** Format: double */
             monthlyLimit: number;
-            monthlyLimits: components["schemas"]["AmountStep"][];
+            monthlyLimits: components["schemas"]["AmountStepItem"][];
             /** Format: double */
             savingsGoal: number;
             /** Format: date */
@@ -2077,7 +2094,7 @@ export interface components {
             period: components["schemas"]["LimitPeriod"];
             /** Format: double */
             amount: number;
-            amounts: components["schemas"]["AmountStep"][];
+            amounts: components["schemas"]["AmountStepItem"][];
             categoryIds: string[];
         };
         SpendingLimitRequest: {
@@ -2388,6 +2405,42 @@ export interface operations {
         };
     };
     signOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    signOutEverywhere: {
         parameters: {
             query?: never;
             header?: never;

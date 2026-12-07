@@ -11,7 +11,7 @@ using Notes.Infrastructure;
 namespace Notes.Api;
 
 /// <summary>
-/// The Notes module: what Masha and Vitaliy like, dislike and should know about each other, by category (ADR 0039).
+/// The Notes module: what the family members like, dislike and should know about each other, by category (ADR-0040).
 /// The host calls <see cref="AddNotesModule"/> and <see cref="MapNotesModule"/>; nothing else of the module is
 /// visible to it.
 /// </summary>

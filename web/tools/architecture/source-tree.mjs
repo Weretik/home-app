@@ -1,6 +1,6 @@
 // Reads src/ into plain data the rules check: every folder with its files and subfolders, every code file with its
 // text and relative imports. Generated code (a folder named `generated`) is read for imports but exempt from the
-// folder and file rules (docs/rules.md, "Structure").
+// folder and file rules (docs/rules/web.md, "Structure").
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, posix, relative, sep } from 'node:path';
 

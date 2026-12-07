@@ -1,4 +1,4 @@
-// App rules (docs/rules.md, "App"): the app is never indexed. Each rule takes the web root's files and returns
+// App rules (docs/rules/web.md, "App"): the app is never indexed. Each rule takes the web root's files and returns
 // problem lines.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

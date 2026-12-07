@@ -5,7 +5,7 @@ namespace Notifications.Infrastructure.Telegram;
 
 /// <summary>
 /// The <c>secret_token</c> Telegram sends with every webhook call, derived from the bot token so there is no second
-/// secret to keep (ADR 0033): the first 32 hex characters of SHA-256 of <c>webhook:&lt;token&gt;</c>.
+/// secret to keep (ADR-0024): the first 32 hex characters of SHA-256 of <c>webhook:&lt;token&gt;</c>.
 /// </summary>
 public static class TelegramWebhookSecret
 {

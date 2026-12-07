@@ -1,6 +1,6 @@
 import type { SummaryItem } from './shopping-summary-api';
 
-/** The summary's own copy of the person names (features never import each other, web ADR 0008). */
+/** The summary's own copy of the person names (features never import each other, web design decisions). */
 const people: Record<string, string> = { Vitaliy: 'Віталій', Maria: 'Маша' };
 
 export const personName = (person: string) => people[person] ?? person;

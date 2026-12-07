@@ -22,7 +22,8 @@ Settings → Secrets and variables → Actions:
 | `AZURE_STATIC_WEB_APPS_API_TOKEN` | secret | portal: Static Web App `home-web` → Overview → Manage deployment token |
 | `VITE_API_URL` | variable, optional | the API address; when not set, the address above is used |
 | `DATABASE_CONNECTION_STRING` | secret of the `production` environment | the same string as the App Service's `ConnectionStrings__Database`; the deploy job applies migrations with it |
-| `SCHEDULER_KEY` | secret | a long random value, the same as the App Service's `OutboxTick__Key`; the `scheduler.yml` cron sends it every 15 minutes. Until it is set the cron only prints a notice ([ADR 0034](../api/docs/decisions/0034-scheduler-github-actions-cron.md)). The deploy also reads every section with it ([ADR 0037](../api/docs/decisions/0037-google-sign-in-with-server-sessions.md)), so the deploy fails without it |
+| `SCHEDULER_KEY` | secret | a long random value, the same as the App Service's `OutboxTick__Key`; the `scheduler.yml` cron sends it every 15 minutes. Until it is set the cron only prints a notice ([ADR-0025](adr/0025-scheduler-github-actions-cron.md)). It runs the ticks only and reads nothing ([ADR-0045](adr/0045-separate-deploy-check-key.md)) |
+| `DEPLOY_CHECK_KEY` | secret | another long random value (`openssl rand -hex 32`), the same as the App Service's `DeployCheck__Key`, never given to cron-job.org; the deploy reads every section with it, so the deploy fails without it ([ADR-0045](adr/0045-separate-deploy-check-key.md)) |
 | `VITE_GOOGLE_CLIENT_ID` | variable | the Google OAuth client id ([below](#sign-in-with-google)); public, it ends up in the JS |
 
 The API deploys through OIDC: GitHub gets a short-lived Azure token, with no passwords or publish profile (basic auth on
@@ -59,12 +60,14 @@ Portal: App Service `vitaliy-home-api` → Settings → Environment variables:
 | --- | --- | --- |
 | `Cors__Origins__0` | `https://ambitious-beach-0b1d13b10.6.azurestaticapps.net` | now, otherwise the front cannot reach the API |
 | `ConnectionStrings__Database` | PostgreSQL connection string | once the database is chosen |
-| `Expenses__Import__Key` | long random value | normally never: the sheet is imported on a local API and the rows reach production as a SQL script; set it only for a direct import, then delete it ([module page](../api/docs/modules/expenses.md#the-one-time-import-from-the-sheet)) |
+| `Expenses__Import__Key` | long random value | normally never: the sheet is imported on a local API and the rows reach production as a SQL script; set it only for a direct import, then delete it ([module page](modules/expenses.md#the-one-time-import-from-the-sheet)) |
 | `OutboxTick__Key` | long random value, equal to the GitHub secret `SCHEDULER_KEY` | for the outbox and the Telegram bot; without it both ticks answer `404` |
+| `DeployCheck__Key` | long random value, equal to the GitHub secret `DEPLOY_CHECK_KEY`, different from `OutboxTick__Key` | always; the deploy's read checks use it, and without it the deploy fails |
 | `Telegram__BotToken` | the token from @BotFather | for the Telegram bot; empty means the bot is off and the webhook answers `404` |
 | `WebPush__PublicKey`, `WebPush__PrivateKey` | the VAPID key pair ([below](#push-notifications)) | for push notifications; without them push is off and the «Сповіщення» page says so |
 | `Identity__Google__ClientId` | the Google OAuth client id ([below](#sign-in-with-google)) | always; without it nobody can sign in and the site stays closed |
-| `Identity__AllowedEmails__0`, `Identity__AllowedEmails__1` | Vitaliy's (`__0`) and Masha's (`__1`) Google e-mails | always; only these may sign in, and the index says who is who (pages start on that person, API ADR 0038). Removing one locks that person out at once |
+| `Identity__AllowedEmails__0`, `Identity__AllowedEmails__1` | The owner's (`__0`) and member A's (`__1`) Google e-mails | always; only these may sign in, and the index says who is who (pages start on that person, ADR-0039). Removing one locks that person out at once |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | written by Azure when Application Insights is attached ([below](#telemetry-and-alerts)) | for telemetry; empty means the API sends none |
 
 Or with one command:
 
@@ -79,8 +82,8 @@ The startup command (`dotnet Host.Api.dll`) is set by the workflow itself. Turn 
 
 The API reads one connection string, `ConnectionStrings:Database`, in the Npgsql key/value format. When it is set,
 `/health` also checks the database. Each backend module keeps its tables in its own schema (`shopping`, `todos`, ...;
-see [ADR 0003](decisions/0003-postgres-at-hosting-provider.md) and the backend's
-[schema-per-module ADR](../api/docs/decisions/0005-schema-per-module.md)).
+see [ADR-0014](adr/0014-postgres-at-hosting-provider.md) and the backend's
+[schema-per-module ADR](adr/0005-schema-per-module.md)).
 
 ### Main option: a separate database at the hosting provider (adm.tools)
 
@@ -112,12 +115,12 @@ deploy job, runs them against the `DATABASE_CONNECTION_STRING` secret
 before the new version is deployed. Without that secret the deploy stops with an error, and the running version stays.
 Add it once: Settings → Environments → `production` → Environment secrets → `DATABASE_CONNECTION_STRING` (the GitHub
 runner reaches the database because the server accepts remote connections). See
-[ADR 0016](../api/docs/decisions/0016-migrations-as-bundles-in-deploy.md).
+[ADR-0018](adr/0018-migrations-as-bundles-in-deploy.md).
 
 **Gifts import.** After the first deploy that creates the schema `gifts`, the gift wishlist from the old sheet is
 loaded once by running its SQL script by hand (DBeaver) against the production database; every insert is
 `ON CONFLICT DO NOTHING`, so a second run changes nothing
-([ADR 0026](../api/docs/decisions/0026-gifts-import-as-sql-script.md)).
+([Gifts design decisions](modules/gifts.md#the-gifts-sheet-is-imported-once-by-a-hand-run-sql-script-with-no-import-code-in-the-module)).
 
 ### Alternative: Neon
 
@@ -140,7 +143,7 @@ Locally keep using the Docker database from `api/compose.yaml`, or point at a re
 ## Sign in with Google
 
 Only the e-mails in `Identity__AllowedEmails__*` may use the site
-([ADR 0037](../api/docs/decisions/0037-google-sign-in-with-server-sessions.md)). Free, no client secret.
+([ADR-0037](adr/0037-google-sign-in-with-server-sessions.md)). Free, no client secret.
 
 1. [Google Cloud Console](https://console.cloud.google.com) → any project (or a new one) → APIs & Services → OAuth
    consent screen: External, app name «Дом», add both e-mails as test users (or publish the app; the basic
@@ -149,7 +152,7 @@ Only the e-mails in `Identity__AllowedEmails__*` may use the site
    origins: `https://ambitious-beach-0b1d13b10.6.azurestaticapps.net` and `http://localhost:5173`. No redirect URIs:
    the web app uses the Google button, not a redirect.
 3. App Service variables: `Identity__Google__ClientId` = the client id, `Identity__AllowedEmails__0` and `__1` = the
-   two e-mails (`__0` Vitaliy, `__1` Masha). GitHub repository variable `VITE_GOOGLE_CLIENT_ID` = the same client id
+   two e-mails (`__0` member B, `__1` member A). GitHub repository variable `VITE_GOOGLE_CLIENT_ID` = the same client id
    (Settings → Secrets and variables → Actions → **Variables**; a secret of the same name works too). It is baked into
    the web build, so a change needs a new web deploy (re-run the latest «Web» workflow).
 4. Set them before merging the sign-in change. The API deploy fails its sign-in smoke step while the API client id is
@@ -161,8 +164,8 @@ Locally: `dotnet user-secrets set "Identity:Google:ClientId" "<id>"` (and `Ident
 
 ## Telegram bot
 
-Once ([ADR 0033](../api/docs/decisions/0033-notifications-module-and-telegram-webhook.md),
-[module page](../api/docs/modules/notifications.md)):
+Once ([ADR-0024](adr/0024-notifications-module-and-telegram-webhook.md),
+[module page](modules/notifications.md)):
 
 1. In Telegram, @BotFather → `/newbot` → copy the token. Never commit it.
 2. Generate a key: `openssl rand -hex 32`. Put it into the App Service as `OutboxTick__Key` and into GitHub as the
@@ -170,7 +173,7 @@ Once ([ADR 0033](../api/docs/decisions/0033-notifications-module-and-telegram-we
 3. Put the token into the App Service as `Telegram__BotToken` and restart it.
 4. The next scheduler tick registers the webhook itself (`setWebhook` with the secret derived from the token). To do it
    at once, run the `Scheduler` workflow by hand (Actions → Scheduler → Run workflow).
-5. On the site, «Уведомления»: open the bot link, press Start in each private chat and choose «Я Виталий» / «Я Маша»;
+5. On the site, «Уведомления»: open the bot link, press Start in each private chat and choose «Я учасник Б» / «Я учасник А»;
    add the bot to the family group (it becomes the group chat). «Проверить» sends a test message.
 
 A new token changes the webhook secret; the next tick sets the webhook again.
@@ -178,7 +181,7 @@ A new token changes the webhook secret; the next tick sets the webhook again.
 ### Scheduler
 
 GitHub runs the `scheduler.yml` cron late or not at all under load (on 27.11 it ran once overnight), so the main
-scheduler is cron-job.org ([ADR 0043](../api/docs/decisions/0043-external-cron-and-scheduler-heartbeat.md)); the
+scheduler is cron-job.org ([ADR-0043](adr/0043-external-cron-and-scheduler-heartbeat.md)); the
 GitHub cron stays as a backup. Once, at [cron-job.org](https://cron-job.org) (free account), create two jobs:
 
 | Job | URL | Schedule | Request |
@@ -192,11 +195,49 @@ deploy prints a warning when no tick came for over an hour.
 
 ## Push notifications
 
-Once ([API ADR 0042](../api/docs/decisions/0042-web-push-next-to-telegram.md)): generate a VAPID key pair and put it
+Once ([ADR-0042](adr/0042-web-push-next-to-telegram.md)): generate a VAPID key pair and put it
 into the App Service as `WebPush__PublicKey` and `WebPush__PrivateKey` (the private key is a secret; never commit it).
 Any tool that makes a P-256 key pair in base64url works, for example `npx web-push generate-vapid-keys`. A new pair
 makes every saved subscription useless: each device has to turn push on again. Then on each phone or computer:
 «Сповіщення» → «Сповіщення на цьому пристрої» (on an iPhone first add «Дім» to the home screen and open it from there).
+
+## Telemetry and alerts
+
+Once ([ADR-0044](adr/0044-telemetry-in-application-insights.md)); everything here is free.
+
+1. **Application Insights.** App Service `vitaliy-home-api` → Monitoring → Application Insights → **Turn on** →
+   create a new resource in the same region (workspace-based). Azure adds `APPLICATIONINSIGHTS_CONNECTION_STRING` to
+   the environment variables and restarts the app. Leave the agent-based "auto-instrumentation" collection level
+   **off** (the API brings its own OpenTelemetry; both together would double the data).
+2. **Daily cap.** The Application Insights resource → Configure → Usage and estimated costs → **Daily cap** →
+   `0.1` GB, with the e-mail on reaching it. Family members send a few MB a day; the cap only guards against a bug that
+   floods logs.
+3. **Uptime.** In cron-job.org add a job `home health`: `GET <API url>/health`, every 15 minutes, no headers;
+   notifications on *the job fails* (notify after 2 failures, so a restart during a deploy does not alarm) and on
+   *the job succeeds again*. An outage reaches you within about 30 minutes. Done on 2026-11-28.
+4. **Optional, not set up: smart detection e-mails.** The Application Insights resource → Alerts → *Failure
+   Anomalies* is there by default; to get its e-mails, add your e-mail to the action group *Application Insights
+   Smart Detection*. It reports a rise in errors while the site is still up. Skipped on 2026-11-28: the errors are in
+   Application Insights anyway, and the uptime job covers outages.
+
+**Reading the speed targets** (Application Insights → Logs), for the quality targets PERF1 and PERF2:
+
+```kusto
+// PERF1: P95 of API requests on a warm instance, last 7 days
+requests
+| where timestamp > ago(7d) and name !startswith "GET /health"
+| summarize p95_ms = percentile(duration, 95), count() by bin(timestamp, 1d)
+
+// PERF2: the first request after a sleep (no request in the 20 minutes before it)
+requests
+| where timestamp > ago(7d)
+| order by timestamp asc
+| extend gap_min = datetime_diff("minute", timestamp, prev(timestamp))
+| where gap_min > 20
+| summarize p95_ms = percentile(duration, 95), max_ms = max(duration), count()
+```
+
+Write the result into [quality-targets.md](architecture/quality-targets.md) with the date.
 
 ## F1 limits
 
@@ -204,10 +245,10 @@ makes every saved subscription useless: each device has to turn push on again. T
   for that.
 - After `/health` shows the new commit, the smoke test also reads the first endpoint of every section (system status,
   expenses summary and budget, shopping, gifts and todos summaries, the notes and their categories, Telegram and push status) and fails the deploy on anything
-  but 200 ([ADR 0005](decisions/0005-post-deploy-smoke-reads-every-section.md)). A new section adds its endpoint there.
+  but 200 ([ADR-0035](adr/0035-post-deploy-smoke-reads-every-section.md)). A new section adds its endpoint there.
 - The web deploy checks that the site serves the new build with the Google client id, and the real service worker
-  (`/service-worker.js`, `Cache-Control: no-cache`) and manifest (web ADR 0021), not the SPA fallback page.
-- 60 CPU minutes per day. Plenty for two people, including the scheduler's 96 short calls a day (it also keeps the
+  (`/service-worker.js`, `Cache-Control: no-cache`) and manifest (ADR-0047), not the SPA fallback page.
+- 60 CPU minutes per day. Plenty for a family, including the scheduler's 96 short calls a day (it also keeps the
   app warm).
 - No deployment slots: a deployment goes straight to production; roll back by re-running the workflow on an older
   commit.
