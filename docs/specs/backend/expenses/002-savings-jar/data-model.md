@@ -14,9 +14,9 @@ expenses.budget_settings    savings_goal numeric(12,2) ≥ 0 (owned by feature 0
 | Object | ID / key | Where created | Public id? | Reason |
 | --- | --- | --- | --- | --- |
 | `SavingsMovement` | `uuid` v7 | domain `Create` | yes | module strategy |
-| create request | `Idempotency-Key`, kind `savings` | client | no | ADR 0007 |
+| create request | `Idempotency-Key`, kind `savings` | client | no | ADR-0007 |
 | import key | `sheet:savings:…` | import | no | repeatable import |
 
 ## Invariants and integrity
 
-- Non-zero signed money: domain. Balance: computed, never stored ([ADR 0018](../../../../decisions/backend/0018-savings-jar-as-signed-movements.md)).
+- Non-zero signed money: domain. Balance: computed, never stored ([Expenses design decisions](../../../../modules/expenses.md#the-savings-jar-is-a-log-of-signed-movements-the-balance-is-never-stored)).

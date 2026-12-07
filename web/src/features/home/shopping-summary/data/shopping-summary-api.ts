@@ -6,7 +6,7 @@ import { moduleKeys } from '../../../../platform/client/query-client';
 export type ShoppingSummary = Schema<'ShoppingSummary'>;
 export type SummaryItem = ShoppingSummary['nextItems'][number];
 
-/** The query of `useShoppingSummary`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useShoppingSummary`, also used to load it ahead for offline use (ADR-0048). */
 export const shoppingSummaryQuery = () =>
   queryOptions({
     queryKey: [...moduleKeys.shopping, 'summary'],
@@ -16,7 +16,7 @@ export const shoppingSummaryQuery = () =>
 
 /**
  * The shopping list at a glance (GET /api/shopping/summary), under the Shopping prefix (`moduleKeys.shopping`) that
- * every Shopping write refreshes (web ADR 0009).
+ * every Shopping write refreshes (ADR-0033).
  */
 export function useShoppingSummary() {
   return useQuery({ ...shoppingSummaryQuery() });

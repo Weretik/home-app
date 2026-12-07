@@ -2,7 +2,7 @@
 
 ## Clients and boundaries
 
-- Client: `web/` only (React 19 SPA, Vite, MUI, React Query, React Router 6), [web ADR 0001](../../../../../decisions/web/0001-single-vite-app-without-nx.md), [0002](../../../../../decisions/web/0002-react-spa-mui-react-query.md).
+- Client: `web/` only (React 19 SPA, Vite, MUI, React Query, React Router 6), [ADR-0027](../../../../../adr/0027-single-vite-app-without-nx.md), [0041](../../../../../adr/0028-react-spa-mui-react-query.md).
 - Variant: React Web, see [react.md](react.md).
 - Code: new feature `web/src/features/gifts/`; new home summary `web/src/features/home/gifts-summary/`; one entry in
   `web/src/features/home/page/summary-sections.ts`; routes in `web/src/app/root/App.tsx`. Nothing in `src/app/shell`
@@ -17,7 +17,7 @@
 | ------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | Folders                               | `web/tools/check-structure.mjs`                                             | [rules, Structure](../../../../../rules/web.md#structure): ≤6 production files per folder, files or subfolders not both, no single-file folder, no dump names | every new folder 2–6 production files, tests beside them                                                                                                                                                                                                            | —              |
 | File size (new user rule, 2026-11-26) | to be added to `check-structure.mjs` by a separate change                   | a **component file ≤150 lines**, a **hook or module file ≤200 lines**; split by responsibility, never by line count alone                              | every planned file below has one responsibility sized to fit; a file that grows past the limit is split along the seams named in the map                                                                                                                            | —              |
-| Feature boundaries                    | `check-structure.mjs` (feature → feature imports fail)                      | [rules](../../../../../rules/web.md#structure), [AGENTS.md, Boundaries](../../../../../../AGENTS.md)                                                          | `features/gifts` and `features/home/gifts-summary` import nothing from `features/expenses` or each other; the few labels/formatters they need exist in each (as [web ADR 0008](../../../../../decisions/web/0008-home-page-as-a-registry-of-section-summaries.md) accepts) | AF-001 (below) |
+| Feature boundaries                    | `check-structure.mjs` (feature → feature imports fail)                      | [rules](../../../../../rules/web.md#structure), [AGENTS.md, Boundaries](../../../../../../AGENTS.md)                                                          | `features/gifts` and `features/home/gifts-summary` import nothing from `features/expenses` or each other; the few labels/formatters they need exist in each (as [Web design decisions](../../../../../architecture/web.md#the-home-page-shows-one-section-summary-at-a-time-picked-from-a-registry) accepts) | AF-001 (below) |
 | API access                            | `check-structure.mjs` (only `platform/` and `*-api.ts` import `api-client`) | [rules, API](../../../../../rules/web.md#api)                                                                                                                 | only `gifts/data/gifts-api.ts`, `gifts/data/writes-api.ts`, `home/gifts-summary/data/summary-api.ts` import the client                                                                                                                                              | —              |
 | Data/tests tools                      | `web/package.json` (Vitest, Testing Library, React Query 5, openapi-fetch)  | [rules, Tests](../../../../../rules/web.md#tests-and-checks)                                                                                                  | React Query for server state; URL params for page state; fetch stubbed in page tests                                                                                                                                                                                | —              |
 
@@ -93,7 +93,7 @@ Changes against the first plan:
 - Non-functional target: up to ~300 wishes per tab without paging, one request per tab, filtering in memory
   ([overview, NFR](../requirements/overview.md#non-functional-requirements)); the project has no other quality targets
   for web pages (system default).
-- Access rights: ➖ the app has no identity yet (API ADR 0015); writes are rate limited by the API like Expenses.
+- Access rights: ➖ the app has no identity yet (ADR-0017); writes are rate limited by the API like Expenses.
 - Main path end to end: ➖ no browser stand; covered by page tests (see Test design).
 - Double submit: every submit disabled while pending; creates carry an `Idempotency-Key`; edits carry `If-Match`.
 - Personal data in logs or analytics: ➖ the app has no analytics or client logging; sizes and wishes stay in API
@@ -101,16 +101,16 @@ Changes against the first plan:
 
 ## State and data
 
-- Server state: React Query only ([web ADR 0002](../../../../../decisions/web/0002-react-spa-mui-react-query.md)). Keys:
+- Server state: React Query only ([ADR-0028](../../../../../adr/0028-react-spa-mui-react-query.md)). Keys:
   `['gifts', 'items', { archived }]`, `['gifts', 'categories']`, `['gifts', 'details']`, home `['gifts', 'summary']`.
-- Page state: the tab is the route; `recipient` and `category` are URL params ([web ADR 0006](../../../../../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)).
+- Page state: the tab is the route; `recipient` and `category` are URL params ([ADR-0031](../../../../../adr/0031-section-pages-as-tabs-with-state-in-the-url.md)).
   Filtering and grouping are client-side over the one list (the API has no filter params; ≤ a few hundred rows), so
   a filter change sends no request.
 - Dialog state: `use-editor-state` in the page controller (component state, not server data). Form values in
   `use-edit-form`. No global store.
 - Invalidation (every success, and a stale 404/conflict error): every Gifts write (gift create / update / delete /
   status, category create / rename / delete, detail create / update / delete) invalidates the whole Gifts prefix
-  `moduleKeys.gifts` (`['gifts']`), per web ADR 0009. Delivered first with narrower keys per write; aligned with the
+  `moduleKeys.gifts` (`['gifts']`), per ADR-0033. Delivered first with narrower keys per write; aligned with the
   ADR when the branches merged (same data shown, a few more refetches after a write).
 
 - Loading, empty, error: `list-view/ListStatus.tsx` per tab; cards in settings show their own spinner/error; home
@@ -131,7 +131,7 @@ Changes against the first plan:
   Filter changes use `replace` (like Expenses), tab links push history.
 - Switching between «Список» and «Подаренные» keeps both params; the gear drops them.
 - Unknown sub-paths fall to the app's catch-all redirect to `/`.
-- No access checks (the app has no identity yet; API ADR 0015).
+- No access checks (the app has no identity yet; ADR-0017).
 
 ## Visual system and responsiveness
 
@@ -199,7 +199,7 @@ Verification: tests beside each file, TS-016.
 
 ## Chosen approach and significant tools
 
-No new packages or approaches. Everything follows existing web ADRs 0002, 0003, 0006, 0007 and 0008; no new web ADR
+No new packages or approaches. Everything follows existing ADR-0028, ADR-0029, ADR-0031, ADR-0032 and web design decisions; no new web ADR
 is needed. The only new rule applied is the user's file-size limit (component ≤150, hook/module ≤200 lines), which a
 separate change adds to the structure check.
 
@@ -209,7 +209,7 @@ Decided without asking; each is cheap to change.
 
 1. **URL scheme** follows the repo, not the brief's `?tab=`: tabs are nested routes (`/gifts`, `/gifts/archive`) and
    settings is the gear page `/gifts/settings` ([design rules](../../../../../rules/design.md#sections-with-several-pages-and-month-lists)).
-2. **Edit conflict** is `409` with code `gifts.changed_meanwhile` (API ADR 0017 convention, confirmed in the backend's
+2. **Edit conflict** is `409` with code `gifts.changed_meanwhile` (ADR-0019 convention, confirmed in the backend's
    `GiftErrors.cs`), not `412`; the client also treats a `412` as the same stale state, defensively.
 3. **Other codes**: `gifts.idempotency_key_reused` (409, renew the key), `gifts.category_in_use` (409 on category
    delete), `gifts.category_name_taken` (409, shown under the name field), unknown ids `404` (`gifts.gift_not_found`,

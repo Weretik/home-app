@@ -20,7 +20,7 @@ export const PAGE_SIZE = 50;
 
 /**
  * Everything the Todos screens read sits under the module prefix (`moduleKeys.todos`), so one invalidation refreshes
- * them all, the home summary too (web ADR 0009).
+ * them all, the home summary too (ADR-0033).
  */
 export const todosKey = moduleKeys.todos;
 export const tasksKey = [...moduleKeys.todos, 'tasks'] as const;
@@ -46,7 +46,7 @@ export const nextPage = (last: TodoTaskList) =>
 
 /**
  * Active tasks or the archive, page by page («Показати ще»), in the API's order (R-012); also loaded ahead for
- * offline use (web ADR 0022).
+ * offline use (ADR-0048).
  */
 export const tasksQuery = (view: TaskView, query: TaskQuery) =>
   infiniteQueryOptions({

@@ -11,7 +11,7 @@ namespace Identity.Api.Authentication;
 
 /// <summary>
 /// The <see cref="IdentitySchemes.DeployCheckKey"/> scheme: a <c>GET</c> or <c>HEAD</c> with the deploy check key is
-/// the read-only service <c>deploy-check</c>, so the post-deploy checks can read every section (R-010, ADR 0045). The
+/// the read-only service <c>deploy-check</c>, so the post-deploy checks can read every section (R-010, ADR-0045). The
 /// key is its own: the scheduler key runs the ticks and reads nothing. Any other method gets no identity from the key;
 /// without a configured key the header is ignored.
 /// </summary>

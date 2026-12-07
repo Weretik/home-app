@@ -16,7 +16,7 @@ instead of typing it, and see at once when it is already in the list.
 ## Out of scope
 
 - Fuzzy or typo-tolerant search, trigram indexes or any database extension: the production server refuses
-  `CREATE EXTENSION pg_trgm` for this module ([ADR 0031](../../../../decisions/backend/0031-shopping-module-model.md), the
+  `CREATE EXTENSION pg_trgm` for this module ([ADR-0023](../../../../adr/0023-shopping-module-model.md), the
   module page's Database section).
 - Suggestions from the department keywords: they are word starts («зубн паст»), not names.
 - Remembering what was suggested or chosen; a new table or column.
@@ -34,7 +34,7 @@ instead of typing it, and see at once when it is already in the list.
 | R-206 | `timesBought` is the number of its rows with status `Bought` (cart and history); `lastAddedAtUtc` is the latest `added_at_utc`. |
 | R-207 | `inList` is true when one of its rows is in the list now (needed, or in the cart, by `CartWindow` and the settings' `CartKeepHours`). |
 | R-208 | Order: names that start with the query first, then the most bought, then the most recently added, then alphabetically; at most `limit` suggestions. |
-| R-209 | A read without side effects: no `Idempotency-Key`, no rate limit of writes, open like the rest of the module ([ADR 0015](../../../../decisions/backend/0015-expenses-open-until-identity.md)). |
+| R-209 | A read without side effects: no `Idempotency-Key`, no rate limit of writes, open like the rest of the module ([ADR-0017](../../../../adr/0017-expenses-open-until-identity.md)). |
 
 ## Scenarios
 

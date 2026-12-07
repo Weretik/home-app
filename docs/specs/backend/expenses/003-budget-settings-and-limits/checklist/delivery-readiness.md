@@ -6,4 +6,4 @@
 - [x] Migration and seed are exercised by the integration host.
 - [x] API matches the contract; OpenAPI generated and checked.
 - [x] Every piece of shared state has a named race guard — `SortOrder`: unique index (GAP-009 resolved 2026-11-26).
-- [x] Documentation (module page, ADR 0019) agrees with the code at `8378e4a`.
+- [x] Documentation (module page, Expenses design decisions) agrees with the code at `8378e4a`.

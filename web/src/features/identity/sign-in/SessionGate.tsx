@@ -7,7 +7,7 @@ import { SignInPage } from './SignInPage';
 
 /**
  * Shows the app only with a session token, otherwise the sign-in screen at the same URL, so the page opened is the
- * page shown after sign-in (FR-001, web ADR 0015). Every change of the session (sign-in, sign-out, expiry, another
+ * page shown after sign-in (FR-001, ADR-0046). Every change of the session (sign-in, sign-out, expiry, another
  * tab) clears the whole query cache, so no data of one session shows in the next.
  */
 export function SessionGate({ children }: { children: ReactNode }) {

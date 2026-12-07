@@ -6,8 +6,8 @@
 - **Status:** accepted for delivery
 - **Owner:** product owner
 - **Created:** 2026-11-27 · **Updated:** 2026-11-27
-- **Decisions:** [ADR 0039](../../../../decisions/backend/0039-notes-module-model.md) (the module and its model),
-  [ADR 0040](../../../../decisions/backend/0040-current-member-through-identity-contracts.md) (who is signed in, for other modules)
+- **Decisions:** [ADR-0040](../../../../adr/0040-notes-module-model.md) (the module and its model),
+  [ADR-0041](../../../../adr/0041-current-member-through-identity-contracts.md) (who is signed in, for other modules)
 - **Frontend SDD:** [docs/specs/web/notes/001-notes-section](../../../web/notes/001-notes-section/README.md)
 
 On 2026-11-27 the owner asked for a place where he and member A keep facts and preferences about each other: «учасник А любит

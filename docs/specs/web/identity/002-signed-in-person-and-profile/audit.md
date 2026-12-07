@@ -18,8 +18,8 @@
 
 | ID    | Severity | Status   | Finding                                                                               | Decision                                                                                      |
 | ----- | -------- | -------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| AF-01 | low      | accepted | The identity feature reads the notifications endpoint for the profile's Telegram row. | Web ADR 0016: a read under the notifications key, so the «Телеграм» page's writes refresh it. |
+| AF-01 | low      | accepted | The identity feature reads the notifications endpoint for the profile's Telegram row. | web design decisions: a read under the notifications key, so the «Телеграм» page's writes refresh it. |
 | AF-02 | low      | accepted | The old `localStorage` key `home.shopping.me` stays on devices that used it.          | One short word per device; not worth a migration.                                             |
-| AF-03 | info     | fixed    | `platform/` would hold seven files with `member-api.ts`.                              | `query-keys.ts` merged into `query-client.ts`; docs and ADR 0009 updated.                     |
+| AF-03 | info     | fixed    | `platform/` would hold seven files with `member-api.ts`.                              | `query-keys.ts` merged into `query-client.ts`; docs and ADR-0033 updated.                     |
 
 No open findings.

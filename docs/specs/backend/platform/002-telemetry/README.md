@@ -4,7 +4,7 @@
 - **Architecture source:** [architecture](../../../../architecture/backend.md), [quality targets](../../../../architecture/quality-targets.md)
 - **Status:** accepted for delivery
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
-- **Decision:** [ADR 0044](../../../../decisions/backend/0044-telemetry-in-application-insights.md)
+- **Decision:** [ADR-0044](../../../../adr/0044-telemetry-in-application-insights.md)
 - **Review finding:** F1 of the [2026-11-27 review](../../../../architecture-review/2026-11-27-review-before.md)
 
 The speed targets PERF1 and PERF2 cannot be measured and nobody is told when the site is down. Written from the backend

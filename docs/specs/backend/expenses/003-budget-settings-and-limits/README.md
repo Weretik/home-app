@@ -10,7 +10,7 @@
 
 The budget of the sheet's «Бюджет» tab: named spending limits over sets of categories for a month or a quarter
 (limits may overlap), the monthly limit on all expenses and the savings goal
-([ADR 0019](../../../../decisions/backend/0019-spending-limits-as-category-sets.md)). The `Budget` migration seeded the sheet's
+([Expenses design decisions](../../../../modules/expenses.md#spending-limits-are-named-overlapping-sets-of-categories-stored-in-the-module)). The `Budget` migration seeded the sheet's
 seven limits, a monthly limit of 50 000 and a savings goal of 100 000.
 
 Retroactive: no behavior change; gaps are in [overview](requirements/overview.md).

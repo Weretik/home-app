@@ -11,7 +11,7 @@ module ≤200 lines; split along the seams in [frontend.md](../design/frontend.m
 - **Exact paths:** `web/src/features/gifts/editing/{EditDialog.tsx,DeleteDialog.tsx,RowActions.tsx,use-edit-form.ts,use-editor-state.ts,field-checks.ts}`;
   test `web/src/features/gifts/editing/field-checks.test.ts`
 - **Test level:** unit (checks) + page (dialogs, via TS-009/TS-012)
-- **Baseline:** ADR 0007; design.md «Editing entries»; AF-001
+- **Baseline:** ADR-0032; design.md «Editing entries»; AF-001
 
 ### Work
 
@@ -75,7 +75,7 @@ Both component tests and the page tests pass; no literal colours (person colours
 - **Exact paths:** `web/src/features/gifts/list-view/{GiftFilters.tsx,GiftRows.tsx,ListStatus.tsx}`;
   `web/src/features/gifts/active-page/{GiftsPage.tsx,use-gift-list.ts}`; test `web/src/features/gifts/active-page/GiftsPage.test.tsx`
 - **Test level:** page
-- **Baseline:** ADR 0006; design.md lists and empty states; controller hook per page
+- **Baseline:** ADR-0031; design.md lists and empty states; controller hook per page
 
 ### Work
 
@@ -106,7 +106,7 @@ Both component tests and the page tests pass; no literal colours (person colours
   `web/src/features/gifts/variant-editing/{VariantsEditor.tsx,VariantRow.tsx,PriceField.tsx}`; tests
   `web/src/features/gifts/gift-editing/gift-form.test.ts`, cases in `active-page/GiftsPage.test.tsx`
 - **Test level:** unit (form) + page
-- **Baseline:** ADR 0007; design.md «Editing entries»
+- **Baseline:** ADR-0032; design.md «Editing entries»
 
 ### Work
 
@@ -160,7 +160,7 @@ The SC-013, SC-014, SC-023 page cases pass.
 - **Exact paths:** `web/src/features/gifts/archive-page/{ArchivePage.tsx,use-archive-list.ts}`; test
   `web/src/features/gifts/archive-page/ArchivePage.test.tsx`
 - **Test level:** page
-- **Baseline:** ADR 0006, 0007
+- **Baseline:** ADR-0031, ADR-0032
 
 ### Work
 
@@ -187,7 +187,7 @@ The SC-013, SC-014, SC-023 page cases pass.
   `web/src/features/gifts/detail-editing/{DetailEditor.tsx,DetailDialog.tsx,detail-form.ts}`; tests
   `detail-editing/detail-form.test.ts`, `settings-page/GiftSettingsPage.test.tsx`
 - **Test level:** unit + page
-- **Baseline:** ADR 0007; design.md settings page
+- **Baseline:** ADR-0032; design.md settings page
 
 ### Work
 
@@ -214,7 +214,7 @@ The «Нюансы» cases in `GiftSettingsPage.test.tsx` and `detail-form.test.
   `web/src/features/gifts/category-editing/{CategoryEditor.tsx,CategoryDialog.tsx,category-form.ts}`; tests
   `category-editing/category-form.test.ts`, cases in `settings-page/GiftSettingsPage.test.tsx`
 - **Test level:** unit + page
-- **Baseline:** ADR 0007
+- **Baseline:** ADR-0032
 
 ### Work
 

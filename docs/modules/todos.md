@@ -3,7 +3,7 @@
 The family's to-do list: the family members give tasks to themselves, to each other or to both, break them into steps,
 change their status and priority, sort them by categories and find finished ones in an archive. It replaces the Google
 Sheet «✅ Список дел» (sheet «Все дела») and its Telegram bot. The module was added in
-[ADR 0030](../decisions/backend/0030-todos-module-model.md) from the specification [specs/todos/001-todos-module](../specs/backend/todos/001-todos-module/README.md).
+[ADR-0022](../adr/0022-todos-module-model.md) from the specification [specs/todos/001-todos-module](../specs/backend/todos/001-todos-module/README.md).
 
 Code: [`src/Modules/Todos`](../../api/src/Modules/Todos). Schema: `todos`.
 
@@ -67,7 +67,7 @@ classDiagram
 | A category name is trimmed, 1–50 characters, unique without regard to case; an optional emoji is at most 8 characters. A new category goes to the end (last `SortOrder` + 10). | `400` `todos.category_name_invalid`, `todos.category_emoji_too_long`; `409` `todos.category_name_taken` |
 | A task create takes an `Idempotency-Key`: the same key and body return the first id, another body answers `409`. Category and step creates take none. | `409` `todos.idempotency_key_reused` |
 | Unknown task or step. | `404` `todos.task_not_found`, `todos.step_not_found` |
-| A task created from another module keeps its source (`source_kind`, `source_id`, unique together; today only `gift`). Gifts' `GiftPurchasePlanned` creates or updates it, `GiftPurchaseClosed` closes it; a person moving a sourced task to `Done` publishes `TodoTaskCompleted` through the outbox ([gifts/002](../specs/backend/gifts/002-gift-purchase-todo/README.md), [ADR 0035](../decisions/backend/0035-integration-events-through-the-outbox.md)). | — |
+| A task created from another module keeps its source (`source_kind`, `source_id`, unique together; today only `gift`). Gifts' `GiftPurchasePlanned` creates or updates it, `GiftPurchaseClosed` closes it; a person moving a sourced task to `Done` publishes `TodoTaskCompleted` through the outbox ([gifts/002](../specs/backend/gifts/002-gift-purchase-todo/README.md), [ADR-0026](../adr/0026-integration-events-through-the-outbox.md)). | — |
 
 Lists (R-012): active tasks by priority (Urgent first), then due date (earliest first, none last), then creation
 (oldest first); the archive by completion time, newest first. Search splits the input into words; each word is an
@@ -133,11 +133,11 @@ Seeded categories (fixed ids, `CategorySeed`):
 | `0193b6a0-0000-7000-8000-000000000080` | 🌴 | Отдых | 80 |
 
 The deploy workflow builds a `todos` migrations bundle next to the Expenses one and runs both before the new
-version starts ([ADR 0016](../decisions/backend/0016-migrations-as-bundles-in-deploy.md)).
+version starts ([ADR-0018](../adr/0018-migrations-as-bundles-in-deploy.md)).
 
 ## HTTP API
 
-Group `/api/todos`, tag `Todos`. Every endpoint needs a signed-in member (ADR 0037); every write uses the `PublicWrite` rate limit and lists `429`.
+Group `/api/todos`, tag `Todos`. Every endpoint needs a signed-in member (ADR-0037); every write uses the `PublicWrite` rate limit and lists `429`.
 
 | Operation | Method and path | Request | Response |
 | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ header is a `400`.
 
 ## Import from the sheet
 
-There is no import endpoint ([ADR 0030](../decisions/backend/0030-todos-module-model.md)). The 13 rows of «Все дела» go in
+There is no import endpoint ([ADR-0022](../adr/0022-todos-module-model.md)). The 13 rows of «Все дела» go in
 once through the SQL script `todos-import.sql`, kept with the other import scripts in the project files
 (`home-app/import/`), which the owner runs in DBeaver against the database after the `Initial` migration:
 

@@ -7,12 +7,12 @@
 - **Owner:** product owner · **Created:** 2026-11-27 · **Updated:** 2026-11-27
 - **Backend SDD:** [docs/specs/backend/identity/001-google-sign-in](../../../backend/identity/001-google-sign-in/README.md)
   (rules R-001…R-012, contract `signIn`, `signOut`, `getCurrentMember`)
-- **Decision:** [web ADR 0015](../../../../decisions/web/0015-sign-in-gate-with-google-button-and-bearer-token.md)
+- **Decision:** [ADR-0046](../../../../adr/0046-sign-in-gate-with-google-button-and-bearer-token.md)
 
 Only the family members may use the site. Before anything else the app shows a sign-in screen with the «Sign in with
 Google» button; after it, the site works as before, and every API call carries the session token. The session lasts
 30 days after the last visit, so in practice each device signs in once. The header gets the member's avatar with
-«Вийти». Interface text is Ukrainian, like the rest of the site ([web ADR 0014](../../../../decisions/web/README.md)).
+«Вийти». Interface text is Ukrainian, like the rest of the site ([web ADR 0014](../../../../adr/README.md)).
 Written from the frontend SDD template (Weretik/obsidian `Templates/frontend-sdd`), React variant, condensed.
 
 ## State

@@ -3,9 +3,9 @@ using BuildingBlocks.Domain.Modeling;
 namespace Identity.Domain.Sessions;
 
 /// <summary>
-/// One signed-in device of a family member (ADR 0037). The token itself is never stored, only its hash. A session
+/// One signed-in device of a family member (ADR-0037). The token itself is never stored, only its hash. A session
 /// lives <see cref="Lifetime"/> after its last use; using it slides the expiry, writing at most once per
-/// <see cref="TouchInterval"/>, but never past <see cref="MaxAge"/> after the sign-in (ADR 0046), so a stolen token in
+/// <see cref="TouchInterval"/>, but never past <see cref="MaxAge"/> after the sign-in (ADR-0049), so a stolen token in
 /// regular use still ends. Sign-out revokes it; «sign out everywhere» revokes every session of the member.
 /// </summary>
 public sealed class Session : Entity<SessionId>, IAggregateRoot
@@ -18,7 +18,7 @@ public sealed class Session : Entity<SessionId>, IAggregateRoot
     public static readonly TimeSpan Lifetime = TimeSpan.FromDays(30);
     public static readonly TimeSpan TouchInterval = TimeSpan.FromHours(1);
 
-    /// <summary>The longest a session lives, counted from the sign-in, however often it is used (ADR 0046).</summary>
+    /// <summary>The longest a session lives, counted from the sign-in, however often it is used (ADR-0049).</summary>
     public static readonly TimeSpan MaxAge = TimeSpan.FromDays(90);
 
     /// <summary>How long an ended session is kept before a sign-in of its member deletes it (R-012).</summary>

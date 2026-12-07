@@ -20,7 +20,7 @@ const personLabels: Record<FamilyPerson, string> = {
 
 /**
  * «Профіль» (identity 002 FR-004): the Google picture and name, the e-mail, who the member is in the home, the
- * Telegram chat, the link to «Про нас» (notes 001 FR-008), «Вийти» and «Вийти на всіх пристроях» (ADR 0046). Links to other sections go after Telegram.
+ * Telegram chat, the link to «Про нас» (notes 001 FR-008), «Вийти» and «Вийти на всіх пристроях» (ADR-0049). Links to other sections go after Telegram.
  */
 export function ProfilePage() {
   const { data: member } = useCurrentMember();

@@ -2,8 +2,8 @@
 
 Follows the module layout of [Expenses](../../../../modules/expenses.md): five projects, a `TodosDbContext` with schema
 `todos`, use cases as `Commands/` and `Queries/` folders, minimal API endpoints, `Result` errors, row versions from
-`xmin` ([ADR 0017](../../../../decisions/backend/0017-row-version-via-xmin-for-edits.md)), `Idempotency-Key` on creates
-([ADR 0007](../../../../decisions/backend/0007-idempotency-key-for-creates.md)).
+`xmin` ([ADR-0019](../../../../adr/0019-row-version-via-xmin-for-edits.md)), `Idempotency-Key` on creates
+([ADR-0007](../../../../adr/0007-idempotency-key-for-creates.md)).
 
 ## Model
 
@@ -67,7 +67,7 @@ classDiagram
 Seeded categories (fixed ids in `CategorySeed`, sort 10, 20, …): 🏠 Дом, 🔨 Ремонт, 🩺 Здоровье, 💼 Работа,
 💳 Финансы, 📄 Документы, 🛍️ Покупки, 🌴 Отдых. Migration `Initial` creates the schema, the tables, the
 `pg_trgm` extension if missing, and the seed. The deploy workflow gets a `Todos` migrations bundle
-([ADR 0016](../../../../decisions/backend/0016-migrations-as-bundles-in-deploy.md)).
+([ADR-0018](../../../../adr/0018-migrations-as-bundles-in-deploy.md)).
 
 ## Contract (`/api/todos`, tag `Todos`)
 
@@ -111,12 +111,12 @@ as done after a retry. Recorded in the module ADR.
   `lower(title)` (BuildingBlocks `SearchPattern`).
 - Every command saves once; a unique index violation on the category name becomes `409`. Step commands that lose
   the race on the task's `xmin` to another write read the task again and reapply (one commit in the end, see
-  [ADR 0030](../../../../decisions/backend/0030-todos-module-model.md)).
+  [ADR-0022](../../../../adr/0022-todos-module-model.md)).
 - The summary focus is ordered and capped at 8 rows in SQL.
 
 ## Import (SQL, not an endpoint)
 
-Unlike Expenses ([ADR 0014](../../../../decisions/backend/0014-one-time-sheet-import.md)) there is no import endpoint: the sheet is
+Unlike Expenses ([Expenses design decisions](../../../../modules/expenses.md#the-google-sheet-is-imported-once-through-a-keyed-idempotent-command)) there is no import endpoint: the sheet is
 13 rows, so the import is a plain idempotent SQL script `todos-import.sql` the owner runs in DBeaver
 (`INSERT … ON CONFLICT (import_key) DO NOTHING`), kept with the other import scripts in the project files and
 described on the module page. Mapping: Чьё учасник А/учасник Б/Общее → `Maria`/`Vitaliy`/`Shared`; Статус empty or Ждёт →

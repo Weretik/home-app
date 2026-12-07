@@ -4,8 +4,8 @@ The shared shopping list of the family members. It replaces the Google Sheet «�
 («молоко, хлеб, яйца 10» in a chat) and keeps everything the bot did: quick add from text with automatic
 departments, ticking items off in the shop, a cart that empties itself, history and «⭐ Частые». On top it has notes,
 «Срочно», editable departments and keywords, a history page and a summary for the home page. The module was added in
-[ADR 0031](../decisions/backend/0031-shopping-module-model.md); text parsing and department matching are
-[ADR 0032](../decisions/backend/0032-text-parsing-and-department-matching.md). Specifications:
+[ADR-0023](../adr/0023-shopping-module-model.md); text parsing and department matching are
+[Shopping design decisions](shopping.md#text-parsing-and-department-matching-are-pure-domain-services-ported-from-the-bot-with-learned-keywords). Specifications:
 [specs/shopping/001-shopping-list](../specs/backend/shopping/001-shopping-list/README.md),
 [002-name-suggestions](../specs/backend/shopping/002-name-suggestions/README.md) (names suggested while typing).
 
@@ -66,7 +66,7 @@ classDiagram
 | `Department` | A part of the store with an emoji, in store-walk order. Exactly one, «Другое», is the fallback and cannot be deleted. | «Справочник», column A |
 | `DepartmentKeyword` | A normalised word start, or several («зубн паст»), pointing to a department. `Learned` when it came from moving an item. | «Справочник», columns C:D |
 | `ShoppingSettings` | `CartKeepHours` (1–72, default 3) and `FrequentDays` (30–730, default 183). One row. | constants of the bot |
-| `Version` | PostgreSQL `xmin` ([ADR 0017](../decisions/backend/0017-row-version-via-xmin-for-edits.md)). | none |
+| `Version` | PostgreSQL `xmin` ([ADR-0019](../adr/0019-row-version-via-xmin-for-edits.md)). | none |
 
 Rules (in `Shopping.Domain`, tested in `tests/UnitTests/Shopping`):
 
@@ -116,7 +116,7 @@ Shared read helpers: `Features/Items/Views/` (the item view, the item–departme
 frequent statistics) and `Features/Dictionary/` (the matcher loaded in store order, keyword learning).
 
 - **Creates** (`AddItems`, `CreateDepartment`, `CreateKeyword`) take an `Idempotency-Key`
-  ([ADR 0007](../decisions/backend/0007-idempotency-key-for-creates.md)), stored in `shopping.create_requests` with a
+  ([ADR-0007](../adr/0007-idempotency-key-for-creates.md)), stored in `shopping.create_requests` with a
   fingerprint and the outcome as JSON (the ids an add created, restored and updated), in the same transaction. A
   repeat answers from the outcome (re-reading the items); other data with the same key is `409
   shopping.idempotency_key_reused`.
@@ -162,7 +162,7 @@ to them. The seed is the «Справочник» of 2026-11-26: departments in 
 ## HTTP API
 
 All under `/api/shopping`, tag `Shopping`, behind sign-in like every module
-([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
+([ADR-0037](../adr/0037-google-sign-in-with-server-sessions.md)). Every write uses the `PublicWrite` rate limit and can
 answer `429`. Errors are problem responses with `code`.
 
 | Operation | Route | Notes |
@@ -210,3 +210,44 @@ example `sheet:<ID column>`) with `ON CONFLICT DO NOTHING` makes a second run ch
   `409` through `TestHost/RacingShoppingDb`).
 - Architecture: the module is found by its folder; `ModuleBoundaryTests.Every_Module_IsComposedByTheHost` checks it is
   registered in the host.
+
+## Design decisions
+
+Choices that shape only this part of the system. Decisions that cross modules or are hard to reverse are
+[architecture decision records](../adr/README.md).
+
+### Text parsing and department matching are pure domain services ported from the bot, with learned keywords
+
+*Decided 2026-11-26; was ADR-0035 before the ADR log was trimmed on 2026-12-01.*
+
+The bot read «молоко, хлеб, яйца 10, сыр 300 г» with two regular expressions (`parseItems_`) and put every item into a
+department with a keyword dictionary (`deptOf_`): exact name first, then the longest keyword whose words start words of
+the name, «Другое» otherwise. When someone moved an item to another department, the bot appended «exact name →
+department» to the dictionary. The family is used to these results; the site must give the same ones.
+
+**Options weighed:**
+
+- A. Pure domain classes ported line by line from the bot, tested with its cases; learned keywords stored (chosen): no typo tolerance
+- B. A language model classifies each item: unpredictable results, needs a key
+- C. Fuzzy matching (trigram similarity in PostgreSQL): different results from the bot; `pg_trgm` refused on the server
+
+**Decision:**
+
+- `ItemTextParser`, `NameNormalizer` and `DepartmentMatcher` are pure classes in `Shopping.Domain`, ported from the bot
+  with its `UNITS` list and quirks (a decimal comma splits the text, only ASCII digits are numbers).
+- The matcher takes keywords in a defined order (department store order, then keyword) so ties are deterministic;
+  `Application` builds it from the tables per request (a few hundred rows).
+- Keywords are stored normalised and unique. Moving an item to a non-fallback department upserts its normalised name as
+  a `Learned` keyword in the same save; the settings page shows «выучено» and lets the family edit or delete it.
+- `GET /api/shopping/departments/match` exposes the same matcher for the preview while typing.
+
+**Consequences:**
+
+- **Better:** results equal the bot's; fully unit-tested; no service to pay or wait for.
+- **Worse / accepted cost:** no stems or typo tolerance; better matching (stems, a model) would replace the matcher
+  behind the same calls with its own ADR.
+
+**Revisit when:**
+
+- Wrong departments become a regular annoyance, or an AI feature is added to the site anyway (then compare a model on
+  the same test cases first).

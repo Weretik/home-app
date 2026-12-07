@@ -2,10 +2,10 @@
 
 Sign-in for the family. The family members sign in with their Google accounts; the API keeps a session per device and
 requires one for every endpoint of every module, except the few listed below. The module was added in
-[ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md) from the specification
+[ADR-0037](../adr/0037-google-sign-in-with-server-sessions.md) from the specification
 [specs/identity/001-google-sign-in](../specs/backend/identity/001-google-sign-in/README.md); it ends the open period of
-[ADR 0015](../decisions/backend/0015-expenses-open-until-identity.md). [Spec 002](../specs/backend/identity/002-who-is-signed-in/README.md)
-adds who the member is in the home ([ADR 0038](../decisions/backend/0038-allowlist-position-says-who-the-member-is.md)).
+[ADR-0017](../adr/0017-expenses-open-until-identity.md). [Spec 002](../specs/backend/identity/002-who-is-signed-in/README.md)
+adds who the member is in the home ([ADR-0039](../adr/0039-allowlist-position-says-who-the-member-is.md)).
 
 Code: [`src/Modules/Identity`](../../api/src/Modules/Identity). Schema: `identity`.
 
@@ -13,8 +13,8 @@ Code: [`src/Modules/Identity`](../../api/src/Modules/Identity). Schema: `identit
 
 | Concept | Meaning |
 | --- | --- |
-| `Session` | One signed-in device: the SHA-256 of its bearer token, the member's e-mail, name and picture, created, last seen, expires (30 days after the last use, slid at most once an hour, never past 90 days after the sign-in, [ADR 0046](../decisions/backend/0046-session-max-age-and-sign-out-everywhere.md)), revoked. |
-| `FamilyAllowlist` | The e-mails that may sign in (`Identity:AllowedEmails`), compared trimmed and lower-case. Entry 0 is member B, entry 1 is member A (`PersonOf`, [ADR 0038](../decisions/backend/0038-allowlist-position-says-who-the-member-is.md)). |
+| `Session` | One signed-in device: the SHA-256 of its bearer token, the member's e-mail, name and picture, created, last seen, expires (30 days after the last use, slid at most once an hour, never past 90 days after the sign-in, [ADR-0049](../adr/0049-session-max-age-and-sign-out-everywhere.md)), revoked. |
+| `FamilyAllowlist` | The e-mails that may sign in (`Identity:AllowedEmails`), compared trimmed and lower-case. Entry 0 is member B, entry 1 is member A (`PersonOf`, [ADR-0039](../adr/0039-allowlist-position-says-who-the-member-is.md)). |
 | `FamilyPerson` | Who a member is in the home: `Vitaliy` or `Maria`, as `person` on `GET /me` and on the sign-in response (null for a later entry). |
 | `MemberProfile` / `FamilyMember` | Who a session belongs to; `FamilyMember` is the form the API returns. |
 
@@ -33,13 +33,13 @@ Code: [`src/Modules/Identity`](../../api/src/Modules/Identity). Schema: `identit
 5. A `GET` with the right `X-Deploy-Check-Key` authenticates as the read-only service `deploy-check` (scheme
    `DeployCheckKey`), so the deploy can check that every section reads; the header does nothing on other methods. The
    scheduler key (`X-Scheduler-Key`) only runs the ticks and reads nothing
-   ([ADR 0045](../decisions/backend/0045-separate-deploy-check-key.md)).
+   ([ADR-0045](../adr/0045-separate-deploy-check-key.md)).
 
 ## Who is signed in, for other modules
 
 `Identity.Contracts` exposes `ICurrentMember.Get()`, which returns `SignedInMember(Email, Name, Person)` with
 `HouseholdPerson` `Vitaliy` or `Maria` (by the allowlist order), or `null` for the deploy check key and outside a request
-([ADR 0040](../decisions/backend/0040-current-member-through-identity-contracts.md)). `Identity.Api` implements it
+([ADR-0041](../adr/0041-current-member-through-identity-contracts.md)). `Identity.Api` implements it
 (`Authentication/CurrentMember`, scoped, over `IHttpContextAccessor`). Notes uses it for the author of a note; no other
 module reads claims or `HttpContext.User`, which `ModuleBoundaryTests.Only_TheIdentityModule_ReadsClaims` checks.
 

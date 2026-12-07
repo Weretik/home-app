@@ -18,7 +18,7 @@ The `xmin` row version is unchanged, so an edit based on an older version is sti
 
 ## Migration order: add first, remove later
 
-The deploy runs the migration bundle before the new code (ADR 0016), so `LimitAmountsByMonth` only adds
+The deploy runs the migration bundle before the new code (ADR-0018), so `LimitAmountsByMonth` only adds
 (rules.md "add first, remove later"):
 
 - `amounts` / `monthly_limits` are added with the default `'[]'` and filled with one step from 2000-01-01 per row

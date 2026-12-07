@@ -11,7 +11,7 @@
 
 One month at a glance, like the sheet's «Сводка» without its «План / Факт / Прогноз» block: incomes by person,
 expenses by payer, the result after the jar, the jar and its goal, every spending limit's usage and the top five
-categories. Computed on every request, nothing stored ([ADR 0020](../../../../decisions/backend/0020-month-summary-computed-on-read.md)).
+categories. Computed on every request, nothing stored ([Expenses design decisions](../../../../modules/expenses.md#the-month-summary-is-computed-on-every-read-no-totals-are-stored)).
 The November 2026 figures were checked against the sheet.
 
 Retroactive: no behavior change; gaps are in [overview](requirements/overview.md).

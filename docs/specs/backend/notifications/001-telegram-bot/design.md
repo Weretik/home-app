@@ -2,9 +2,9 @@
 
 Follows the module layout of [Todos](../../../../modules/todos.md): five projects, a `NotificationsDbContext` with schema
 `notifications`, use cases as `Commands/` and `Queries/`, minimal API endpoints, `Result` errors. Decisions:
-[ADR 0033](../../../../decisions/backend/0033-notifications-module-and-telegram-webhook.md) (module, webhook, linking),
-[ADR 0034](../../../../decisions/backend/0034-scheduler-github-actions-cron.md) (scheduler),
-[ADR 0035](../../../../decisions/backend/0035-integration-events-through-the-outbox.md) (outbox between modules).
+[ADR-0024](../../../../adr/0024-notifications-module-and-telegram-webhook.md) (module, webhook, linking),
+[ADR-0025](../../../../adr/0025-scheduler-github-actions-cron.md) (scheduler),
+[ADR-0026](../../../../adr/0026-integration-events-through-the-outbox.md) (outbox between modules).
 
 ## Model
 
@@ -52,7 +52,7 @@ classDiagram
 | --- | --- |
 | `linked_chats` | `id uuid pk`, `audience varchar(16)` unique, `chat_id bigint` unique, `title varchar(200) null`, `linked_at_utc timestamptz` |
 | `deliveries` | `id uuid pk`, `key varchar(200)` unique, `kind varchar(32)`, `audience varchar(16)`, `chat_id bigint`, `created_at_utc timestamptz`, `sent_at_utc timestamptz null`; index `created_at_utc desc` |
-| `outbox_messages` | the shared outbox table ([ADR 0006](../../../../decisions/backend/0006-outbox-with-scheduled-tick.md)) |
+| `outbox_messages` | the shared outbox table ([ADR-0006](../../../../adr/0006-outbox-with-scheduled-tick.md)) |
 
 Migration `Initial` only adds the schema and tables. The deploy workflow gets a `Notifications` migrations bundle.
 

@@ -6,12 +6,12 @@
 - **Status:** accepted for delivery
 - **Owner:** product owner
 - **Created:** 2026-11-27 · **Updated:** 2026-11-27
-- **Decisions:** [ADR 0037](../../../../decisions/backend/0037-google-sign-in-with-server-sessions.md) (supersedes
-  [0015](../../../../decisions/backend/0015-expenses-open-until-identity.md) and closes 0009)
+- **Decisions:** [ADR-0037](../../../../adr/0037-google-sign-in-with-server-sessions.md) (supersedes
+  [0018](../../../../adr/0017-expenses-open-until-identity.md) and closes 0009)
 - **Frontend SDD:** [docs/specs/web/identity/001-sign-in](../../../web/identity/001-sign-in/README.md)
 
 Until now the site and the API were open: anyone who found the API address could read and change the family's
-expenses, gifts, to-dos and shopping list ([ADR 0015](../../../../decisions/backend/0015-expenses-open-until-identity.md)). On
+expenses, gifts, to-dos and shopping list ([ADR-0017](../../../../adr/0017-expenses-open-until-identity.md)). On
 2026-11-27 the owner asked for sign-in («давай добавим … авторизацию»). Only the family members may use the site; they
 sign in with their Google accounts, and every read and write of every module needs a signed-in member. The Telegram
 webhook and the scheduler keep their own secrets, and `/health` stays public for the deploy checks.

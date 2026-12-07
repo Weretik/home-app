@@ -10,7 +10,7 @@
   [003 budget settings](../003-budget-settings-and-limits/README.md) (where the goal is stored and edited)
 
 The jar (card *8140) is a log of signed movements: plus puts money in, minus takes it out
-([ADR 0018](../../../../decisions/backend/0018-savings-jar-as-signed-movements.md)). Its balance is never stored. A month shows
+([Expenses design decisions](../../../../modules/expenses.md#the-savings-jar-is-a-log-of-signed-movements-the-balance-is-never-stored)). Its balance is never stored. A month shows
 its movements with balances at start and end; an overview lists every month with the running balance. The savings
 goal is a number in the budget settings that the web compares with the current balance.
 

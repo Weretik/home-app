@@ -1,5 +1,5 @@
 /**
- * The pages of the Gifts section, shown as tabs (web ADR 0006). «Налаштування» is reached from the gear next to the
+ * The pages of the Gifts section, shown as tabs (ADR-0031). «Налаштування» is reached from the gear next to the
  * tabs, not a tab itself (docs/rules/design.md).
  */
 export interface GiftsPageEntry {

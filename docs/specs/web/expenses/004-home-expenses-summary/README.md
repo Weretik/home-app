@@ -13,7 +13,7 @@
 The home page shows one section summary at a time, picked with a switcher (`?s=`); the expenses summary shows a
 month (`?year=&month=`): four figure cards (Доходы, Расходы against the monthly limit, Итог месяца, Копилка against
 the goal), «Лимиты месяца» with «ИТОГО» and per-day amounts, «Кто сколько потратил» and «Топ-5 категорий»
-([web ADR 0008](../../../../decisions/web/0008-home-page-as-a-registry-of-section-summaries.md)).
+([Web design decisions](../../../../architecture/web.md#the-home-page-shows-one-section-summary-at-a-time-picked-from-a-registry)).
 
 This SDD was written after the code, from the web code at `8378e4a`. It gives the behavior stable `R-*`/`SC-*` ids
 for later changes and audits and changes nothing. Gaps between code and rules are open questions in

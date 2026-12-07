@@ -52,18 +52,18 @@ added to the file. No speed verdict is given beyond that.
 
 | ID | Severity | Status | Path | Evidence and impact | Decision |
 | --- | --- | --- | --- | --- | --- |
-| AF-001 | Medium | accepted | `Gifts.Application.csproj`, `Todos.Application.csproj` | Gifts and Todos each reference the other's `Contracts` (two-way event flow). The project graph is acyclic (`Contracts` reference nothing), but the modules now know each other. | Recorded as a consequence in [ADR 0035](../../../../decisions/backend/0035-integration-events-through-the-outbox.md); limited to three message types. |
-| AF-002 | Low | accepted | `Notifications.Application/Sending/TelegramMessageHandler.cs` | Telegram has no idempotency key: if the process stops after `sendMessage` and before the outbox marks the message, the next tick sends it again (a second identical digest). | At-least-once by design (ADR 0033); the window is milliseconds and the harm is one repeated message. |
-| AF-003 | Low | accepted | `SendNotificationsTestEndpoint.cs` | `POST /api/notifications/test` sends outside without a request key; a double click sends two test messages. | Harmless test message, rate limited by `PublicWrite`; no state to protect (ADR 0033). |
-| AF-004 | Low | accepted | `TelegramWebhookEndpoint.cs`, `NotificationsTickEndpoint.cs` | Anonymous machine endpoints without a rate limit policy. | Guarded by a secret compared in constant time (404 without a token or key); allow-listed in `EndpointRulesTests` with ADRs 0033/0034. |
-| AF-005 | Low | accepted | `HandleTelegramUpdateHandler.cs` | Interactive replies are sent at once, not through the outbox; a Telegram failure loses the reply. | Best effort on purpose (ADR 0033): the person asks again; the webhook always answers 200 so Telegram does not redeliver. |
+| AF-001 | Medium | accepted | `Gifts.Application.csproj`, `Todos.Application.csproj` | Gifts and Todos each reference the other's `Contracts` (two-way event flow). The project graph is acyclic (`Contracts` reference nothing), but the modules now know each other. | Recorded as a consequence in [ADR-0026](../../../../adr/0026-integration-events-through-the-outbox.md); limited to three message types. |
+| AF-002 | Low | accepted | `Notifications.Application/Sending/TelegramMessageHandler.cs` | Telegram has no idempotency key: if the process stops after `sendMessage` and before the outbox marks the message, the next tick sends it again (a second identical digest). | At-least-once by design (ADR-0024); the window is milliseconds and the harm is one repeated message. |
+| AF-003 | Low | accepted | `SendNotificationsTestEndpoint.cs` | `POST /api/notifications/test` sends outside without a request key; a double click sends two test messages. | Harmless test message, rate limited by `PublicWrite`; no state to protect (ADR-0024). |
+| AF-004 | Low | accepted | `TelegramWebhookEndpoint.cs`, `NotificationsTickEndpoint.cs` | Anonymous machine endpoints without a rate limit policy. | Guarded by a secret compared in constant time (404 without a token or key); allow-listed in `EndpointRulesTests` with ADR-0024/0034. |
+| AF-005 | Low | accepted | `HandleTelegramUpdateHandler.cs` | Interactive replies are sent at once, not through the outbox; a Telegram failure loses the reply. | Best effort on purpose (ADR-0024): the person asks again; the webhook always answers 200 so Telegram does not redeliver. |
 | AF-006 | Low | open | `notifications.deliveries` | No retention: about 5 rows a day, under 2 000 a year. Stores chat ids and keys, no message text. | Revisit if it passes 10 000 rows; a delete older than a year is a one-line job on the tick. |
 | AF-007 | Low | accepted | `Notifications.Domain/Schedule/DigestSchedule.cs` | Russian display titles of the schedule live in Domain next to the windows. | Kept together on purpose: one place for the times and how they read on the site; plain strings, no framework dependency. |
 | AF-008 | Low | open | integration tests | Ordering of the personal morning and the common message is not guaranteed (both go through one outbox tick). | Acceptable for a family; noted in the module page. Not covered by a test. |
 
 ## Architecture records
 
-- [x] ADRs 0033 (module, webhook), 0034 (GitHub Actions cron), 0035 (integration events), 0036 (chat linking) are
+- [x] ADR-0024 (module, webhook), 0034 (GitHub Actions cron), 0035 (integration events), 0036 (chat linking) are
   accepted and match the code.
 - [x] C4 context (Telegram, cron), containers (webhook, ticks) and API components (Notifications, events between Gifts
   and Todos) updated.

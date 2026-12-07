@@ -12,7 +12,7 @@ Frontend code audit (`frontend-code-audit`) of both phases against [web rules](.
 | Accessibility                     | «Ще» is a button with `aria-haspopup` / `aria-expanded`; the sheet list is named; hit areas do not change accessible names       |
 | Contract, data, idempotency       | no API change                                                                                                                    |
 | Tests                             | SC-M-001 – SC-M-006 covered; full suite, lint, typecheck, format and structure pass                                              |
-| Docs                              | design.md «Phone and touch», architecture.md, ADR 0019 and 0020                                                                  |
+| Docs                              | design.md «Phone and touch», architecture.md, design rules and design rules                                                                  |
 
 Findings: none open. Residual: the `:has()` rule that hides the bottom bar while typing is not testable in jsdom; it
 is a style only, checked in the browser at 360px.

@@ -18,7 +18,7 @@ namespace BuildingBlocks.Infrastructure.Persistence;
 /// </summary>
 public abstract class ModuleDbContext(DbContextOptions options, string schema) : DbContext(options)
 {
-    /// <summary>True for a module that writes outbox messages (ADR 0035).</summary>
+    /// <summary>True for a module that writes outbox messages (ADR-0026).</summary>
     protected virtual bool HasOutbox => false;
 
     /// <summary>Adds an outbox row for <paramref name="message"/>; it is saved with the data by the next save.</summary>

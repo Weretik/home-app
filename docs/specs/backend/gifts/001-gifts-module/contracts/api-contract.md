@@ -3,10 +3,10 @@
 **Status:** agreed (routes fixed by the product brief; shapes decided here and generated into the machine contract)
 
 The machine-readable contract is [`docs/contracts/openapi.json`](../../../../../contracts/openapi.json), generated from
-the endpoints on every build (ADR 0008). This page records the decisions; the schema lives only there. Consumer: the
+the endpoints on every build (ADR-0008). This page records the decisions; the schema lives only there. Consumer: the
 web app, through `npm run contracts:generate`.
 
-All routes are under `/api/gifts`, tag `Gifts`, open without sign-in (ADR 0015). Enums travel as strings. Every write
+All routes are under `/api/gifts`, tag `Gifts`, open without sign-in (ADR-0017). Enums travel as strings. Every write
 uses the `PublicWrite` rate limit and lists `429`.
 
 | operationId | Method and route | Body / headers | Success | Errors |
@@ -43,7 +43,7 @@ architecture test `ContractSchemaNameTests` enforces it.
   giftedCount, giftedPriceSum }`.
 - Dates are `yyyy-MM-dd`; `createdAtUtc` is ISO 8601; prices are JSON numbers with up to two decimals.
 
-Errors are RFC 9457 problems with `code` (`gifts.*`) and, for validation, `errors` by field (ADR 0003).
+Errors are RFC 9457 problems with `code` (`gifts.*`) and, for validation, `errors` by field (ADR-0003).
 
 Idempotency: creates take `Idempotency-Key` (≤ 100). Same key and data → the first `{ id }` with `201`; same key with
 other data or another kind → `409` `gifts.idempotency_key_reused`. Edits and the status change are target values and

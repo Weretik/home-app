@@ -136,7 +136,7 @@ rows a month, keyword dictionary of about 400 rows. See AF-001.
 - The first production deploy failed: `CREATE EXTENSION IF NOT EXISTS pg_trgm` gave `3F000: no schema has been
   selected to create in` on the hosting provider's server. **Fix:** the extension and the gin trigram index on
   `department_keywords.keyword` were removed (the search scans about 400 rows); the unapplied `Initial` migration was
-  regenerated. Exception to the rules.md search rule recorded in ADR 0031.
+  regenerated. Exception to the rules.md search rule recorded in ADR-0023.
 
 ### AF-015 — design index names (fixed)
 
@@ -146,7 +146,7 @@ rows a month, keyword dictionary of about 400 rows. See AF-001.
 
 ### AF-016 — decisions index merge
 
-- `main` has API ADRs 0021–0026 (Gifts), Budget takes 0027–0029 and Todos 0030; Shopping uses **0031** and **0032**.
+- `main` has ADR-0020–Gifts design decisions (Gifts), Budget takes 0027–0029 and Todos 0030; Shopping uses **0031** and **0032**.
   This tree's `docs/decisions/README.md` lacks the rows 0021–0030, so merging will conflict there: keep all rows.
 
 ## Database checklist
@@ -168,7 +168,7 @@ grouped in SQL; keyword search is an escaped `ILIKE` on the trigram index. No ex
 ## Rate limits and access
 
 13 write endpoints use `RateLimitPolicies.PublicWrite`; 8 reads use the global soft limit, as in Expenses. Access is
-open until Google sign-in ([ADR 0015](../../../../../decisions/backend/0015-expenses-open-until-identity.md)); no personal data
+open until Google sign-in ([ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)); no personal data
 beyond the two fixed names.
 
 ## Folder axiom

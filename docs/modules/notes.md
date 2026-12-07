@@ -3,9 +3,9 @@
 What the family members like, dislike and should know about each other: «учасник А любить півонії», «не любить молоко з
 АТБ, але любить з Агромолу», «учасник Б не любить томатний сік». Either of them adds, edits and deletes notes about
 themselves or about the other; everything is shared between the two. The module was added in
-[ADR 0039](../decisions/backend/0039-notes-module-model.md) from the specification
+[ADR-0040](../adr/0040-notes-module-model.md) from the specification
 [specs/notes/001-notes-module](../specs/backend/notes/001-notes-module/README.md); who wrote a note comes from the Identity
-module through [ADR 0040](../decisions/backend/0040-current-member-through-identity-contracts.md).
+module through [ADR-0041](../adr/0041-current-member-through-identity-contracts.md).
 
 Code: [`src/Modules/Notes`](../../api/src/Modules/Notes). Schema: `notes`.
 
@@ -63,7 +63,7 @@ List (R-012, R-013): one query, at most 1000 notes, no paging. Order: category `
 last), important first, then the kind (Likes, Dislikes, Fact; ranked in SQL since it is stored as text), then
 `lower(title)`. Filters: `about`, `kind` (repeatable), `categoryId` or `withoutCategory` (not both, `400`), `search`:
 each word is an escaped `LIKE` on `lower(title)`, `lower(details)` or `lower(place)` (`SearchPattern`), every word
-must match. No trigram index: the host forbids `pg_trgm` and the table holds hundreds of rows (ADR 0039).
+must match. No trigram index: the host forbids `pg_trgm` and the table holds hundreds of rows (ADR-0040).
 
 ## Use cases
 
@@ -109,12 +109,12 @@ Seeded categories (fixed ids, `CategorySeed`):
 | `019ac3a0-0000-7000-8000-000000000100` | 📝 | Інше | 100 |
 
 The deploy workflow builds a `notes` migrations bundle with the other modules' and runs it before the new version
-starts ([ADR 0016](../decisions/backend/0016-migrations-as-bundles-in-deploy.md)); the smoke step then reads
+starts ([ADR-0018](../adr/0018-migrations-as-bundles-in-deploy.md)); the smoke step then reads
 `GET /api/notes/items` and `GET /api/notes/categories` with the deploy check key.
 
 ## HTTP API
 
-Group `/api/notes`, tag `Notes`. Every endpoint needs a signed-in member (ADR 0037) and lists `401`; the deploy check key
+Group `/api/notes`, tag `Notes`. Every endpoint needs a signed-in member (ADR-0037) and lists `401`; the deploy check key
 only reads. Every write uses the `PublicWrite` rate limit and lists `429`.
 
 | Operation | Method and path | Request | Response |
@@ -137,7 +137,7 @@ quoted or not; a missing header is a `400`.
 - Unit (`tests/UnitTests/Notes`): note and category rules, validators, the author mapping (`NoteAuthors`);
   `tests/UnitTests/Identity/CurrentMemberTests` for `ICurrentMember`.
 - Architecture: the module is found by folder like every module; `ModuleBoundaryTests.Only_TheIdentityModule_ReadsClaims`
-  keeps claims and `HttpContext.User` out of every module but Identity (ADR 0040).
+  keeps claims and `HttpContext.User` out of every module but Identity (ADR-0041).
 - Integration (`tests/IntegrationTests/Api/Notes`): the author from the session (the family members), the last editor,
   `409` on a stale edit or delete, repeats with the same key, list order, filters, the word search, categories (seed,
   unique names, rename, delete keeps notes), the rate limit on every write, `401` without a session, the deploy check key

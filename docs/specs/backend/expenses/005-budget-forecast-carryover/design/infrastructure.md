@@ -23,7 +23,7 @@
 - One migration (`ForecastAndCarryOver`): add `expenses.outside_limits` with default false, add
   `budget_settings.limits_from` with default `2026-11-01` (then the row holds it), create `planned_expenses`.
   Additive only, so the previous release keeps working (rules, "Data").
-- Applied as an EF bundle in the deploy job before the app ([ADR 0016](../../../../../decisions/backend/0016-migrations-as-bundles-in-deploy.md)).
+- Applied as an EF bundle in the deploy job before the app ([ADR-0018](../../../../../adr/0018-migrations-as-bundles-in-deploy.md)).
 - Check locally with `dotnet ef migrations script` and the integration tests (Testcontainers) before merge.
 - Rollback: redeploy the previous app (it ignores the new columns and table); the migration's `Down` drops them and is
   run only if the feature is abandoned (it loses plans and flags).

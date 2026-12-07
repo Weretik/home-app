@@ -4,7 +4,7 @@
 
 The machine contract is generated from the code into
 [`docs/contracts/openapi.json`](../../../../../contracts/openapi.json) on every build; this page records the
-decisions. Group `/api/shopping`, tag `Shopping`, anonymous (ADR 0015 applies the same way), every write opts into
+decisions. Group `/api/shopping`, tag `Shopping`, anonymous (ADR-0017 applies the same way), every write opts into
 `PublicWrite` and lists 429.
 
 ## Conventions

@@ -1,8 +1,7 @@
 # Architecture review, 2026-11-27: before
 
 The baseline review of home-app (API and web) before the improvement work. Level: Quick (questions whose failure
-costs data, money or downtime, plus a pass over every quality target). Code at `main` `6f4a02e`. Method: obsidian
-`Architecture/ArchitectPlan/analysis-by-steps.md` (context → targets in numbers → boundaries → internal structure →
+costs data, money or downtime, plus a pass over every quality target). Code at `main` `6f4a02e`. Method: [six steps](README.md#the-method) (context → targets in numbers → boundaries → internal structure →
 check against targets → priorities and decisions). The same review is repeated after the fixes for a before → after
 comparison.
 
@@ -47,7 +46,7 @@ Quality targets with their thresholds: [quality-targets.md](../architecture/qual
 | SEC3 0 outside keys can read family data | ❌ | F2, F3, F6 |
 | OFF1 shopping and to-do screens work offline | ✅ | `web/src/platform/offline/cache`, `queue`, used by shopping and todos; manual airplane-mode check pending |
 | OFF2 an offline expense is sent within 1 minute, exactly once | ❌ | F4 |
-| COST1 0 ₴ on top of the database | ✅ | App Service F1 and Static Web Apps Free ([ADR 0002](../decisions/repository/0002-azure-free-hosting.md)) |
+| COST1 0 ₴ on top of the database | ✅ | App Service F1 and Static Web Apps Free ([ADR-0013](../adr/0013-azure-free-hosting.md)) |
 | PERF1 API P95 ≤ 0.4 s | ❓ | no telemetry (F1) |
 | PERF2 first request after sleep ≤ 3 s | ❓ | no telemetry (F1) |
 | MOD1 a new section in one evening | ✅ (recipe), time not measured | [api/README.md](../../api/README.md#add-a-module) |
@@ -61,9 +60,9 @@ Severity: Critical (data or money already at risk), High (will hurt), Medium, Lo
 | Id | Finding | Evidence | Target | Severity |
 | --- | --- | --- | --- | --- |
 | F1 | No telemetry and no alerts: speed targets cannot be measured, an outage is noticed by the users | no Application Insights or OpenTelemetry in `api/src`; no alert rules named in `docs/deploy.md` | PERF1, PERF2 | High |
-| F2 | The scheduler key, held by cron-job.org, also reads every section (the post-deploy smoke uses it) | `SchedulerKeyAuthenticationHandler.cs`, [ADR 0005](../decisions/repository/0005-post-deploy-smoke-reads-every-section.md) | SEC3 | Medium |
+| F2 | The scheduler key, held by cron-job.org, also reads every section (the post-deploy smoke uses it) | `SchedulerKeyAuthenticationHandler.cs`, [ADR-0035](../adr/0035-post-deploy-smoke-reads-every-section.md) | SEC3 | Medium |
 | F3 | A database connection string with full rights lives in GitHub for migrations; whether the `production` environment requires approval is not visible in the code | `.github/workflows/api.yml` (`DATABASE_CONNECTION_STRING`) | SEC3 | Medium |
-| F4 | Expenses have no offline queue: an expense recorded without internet is not saved | `web/src/features/expenses` does not use `platform/offline/queue`; [web ADR 0022](../decisions/web/0022-offline-cache-and-queued-writes.md) queues only shopping and to-dos | OFF2 | Medium |
+| F4 | Expenses have no offline queue: an expense recorded without internet is not saved | `web/src/features/expenses` does not use `platform/offline/queue`; [ADR-0048](../adr/0048-offline-cache-and-queued-writes.md) queues only shopping and to-dos | OFF2 | Medium |
 | F5 | A session has no upper lifetime: a stolen token in regular use never expires; there is no "sign out everywhere"; the token is in `localStorage` without a Content Security Policy | `Session.cs`, `SignOutHandler.cs`, web `home.session` | SEC2 | Medium |
 | F6 | The Telegram webhook secret is derived from the bot token: one leak gives both phishing as the bot and forged button presses | `TelegramWebhookSecret.For(Token)` | SEC3 | Low |
 | F7 | The DDD checklist rules (typed ids, value objects as `readonly record struct`, marked aggregate roots) are not adopted: not in `AGENTS.md`, not tested; ids are plain `Guid` | `docs/rules/backend.md`, `tests/ArchitectureTests` | MOD2 | Medium, decision pending |
@@ -76,13 +75,13 @@ Priority = (impact + likelihood) × (6 − cost), each scored 1–5; dependencie
 
 | Order | Finding | Impact | Likelihood | Cost | Priority | Decision | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | F1 telemetry and alerts: Application Insights with a daily cap (free up to 5 GB a month), a free uptime job on `/health` every 15 minutes ([ADR 0044](../decisions/backend/0044-telemetry-in-application-insights.md)) | 3 | 5 | 2 | 32 | now | fixed in #51; smart detection e-mails skipped by the owner, the uptime job covers outages |
-| 2 | F2 two keys: the scheduler key runs the ticks only; a separate read key for the post-deploy smoke stays in GitHub ([ADR 0045](../decisions/backend/0045-separate-deploy-check-key.md)) | 4 | 2 | 1 | 30 | now | fixed in #52 |
+| 1 | F1 telemetry and alerts: Application Insights with a daily cap (free up to 5 GB a month), a free uptime job on `/health` every 15 minutes ([ADR-0044](../adr/0044-telemetry-in-application-insights.md)) | 3 | 5 | 2 | 32 | now | fixed in #51; smart detection e-mails skipped by the owner, the uptime job covers outages |
+| 2 | F2 two keys: the scheduler key runs the ticks only; a separate read key for the post-deploy smoke stays in GitHub ([ADR-0045](../adr/0045-separate-deploy-check-key.md)) | 4 | 2 | 1 | 30 | now | fixed in #52 |
 | 3 | F3 required approval for the `production` environment and a database role for migrations only | 5 | 1 | 1 | 30 | risk accepted 2026-11-28 by the owner: one approval click per deploy and a second database role are not worth it for a family site; only he can merge to `main` | accepted, revisit when a third person gets write access to the repository or the hosting, or when the database holds data that cannot be re-entered |
 | 4 | F4 offline queue for expenses, reusing `platform/offline/queue` ([web SDD expenses/007](../specs/web/expenses/007-offline-expense-add/README.md)) | 3 | 4 | 2 | 28 | now | fixed in #54 |
-| 5 | F5 a session ends 90 days after sign-in at the latest; "sign out everywhere"; CSP later ([ADR 0046](../decisions/backend/0046-session-max-age-and-sign-out-everywhere.md)) | 4 | 2 | 2 | 24 | now (CSP later) | fixed in #55 (CSP still open) |
+| 5 | F5 a session ends 90 days after sign-in at the latest; "sign out everywhere"; CSP later ([ADR-0049](../adr/0049-session-max-age-and-sign-out-everywhere.md)) | 4 | 2 | 2 | 24 | now (CSP later) | fixed in #55 (CSP still open) |
 | — | F6 a separate random webhook secret | 3 | 1 | 1 | 20 | later | open |
-| 6 | F7 typed ids: every entity gets its own `readonly record struct` id, no bare `Guid` in the Domain, tested ([ADR 0047](../decisions/backend/0047-typed-ids-for-every-entity.md)) | 2 | 3 | 2 | 20 | now, chosen by the owner on 2026-11-28 | fixed: ids in #56, value objects as `readonly record struct` and checked aggregate roots in #58 ([ADR 0048](../decisions/backend/0048-value-objects-and-checked-aggregate-roots.md)) |
+| 6 | F7 typed ids: every entity gets its own `readonly record struct` id, no bare `Guid` in the Domain, tested ([ADR-0050](../adr/0050-typed-ids-for-every-entity.md)) | 2 | 3 | 2 | 20 | now, chosen by the owner on 2026-11-28 | fixed: ids in #56, value objects as `readonly record struct` and checked aggregate roots in #58 ([ADR-0051](../adr/0051-value-objects-and-checked-aggregate-roots.md)) |
 | — | F8 refresh the module map and AGENTS.md | 1 | 5 | 1 | — | now | fixed in #48 |
 
 ## Strengths

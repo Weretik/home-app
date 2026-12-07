@@ -7,7 +7,7 @@ client generated from the backend contract. It follows the frontend of
 - [Architecture](../docs/architecture/web.md): folders, the API client, how data flows.
 - [Rules](../docs/rules/web.md): the conventions every change follows, each with the check that enforces it in CI.
 - [Design](../docs/rules/design.md): theme, light/dark/system, the shell and card patterns every screen follows.
-- [Decisions](../docs/decisions/web/README.md): why it is built this way.
+- [Decisions](../docs/adr/README.md): why it is built this way.
 - [Specifications (SDD)](../docs/specs/web/README.md): each feature's scenarios, design and tasks, written before the code.
 
 ## Commands
@@ -28,7 +28,7 @@ You need Node.js 22.
 
 ## Environment variables
 
-| Name                    | Meaning                                                                                                                                                                                                                                                                                      |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_URL`          | The API origin without a trailing slash, baked in at build time. Public, not a secret. CI sets it to the Azure App Service address.                                                                                                                                                          |
-| `VITE_GOOGLE_CLIENT_ID` | The Google OAuth client id of «Sign in with Google» ([ADR 0015](../docs/decisions/web/0015-sign-in-gate-with-google-button-and-bearer-token.md)). Public, not a secret. CI takes it from the repository variable of the same name; without it the sign-in screen says sign-in is not set up. |
+| Name                    | Meaning                                                                                                                                                                                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`          | The API origin without a trailing slash, baked in at build time. Public, not a secret. CI sets it to the Azure App Service address.                                                                                                                                                |
+| `VITE_GOOGLE_CLIENT_ID` | The Google OAuth client id of «Sign in with Google» ([ADR-0046](../docs/adr/0046-sign-in-gate-with-google-button-and-bearer-token.md)). Public, not a secret. CI takes it from the repository variable of the same name; without it the sign-in screen says sign-in is not set up. |

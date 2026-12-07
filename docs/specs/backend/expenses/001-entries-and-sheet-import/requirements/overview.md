@@ -19,7 +19,7 @@ the Google Sheet and its Telegram bot are no longer needed.
 
 - Managing categories (planned page «Категории»).
 - Accounts or cards per payment (card numbers stay in the comment).
-- Sign-in: open until the Identity module ([ADR 0015](../../../../../decisions/backend/0015-expenses-open-until-identity.md)).
+- Sign-in: open until the Identity module ([ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)).
 
 ## Actors and external systems
 
@@ -39,7 +39,7 @@ the Google Sheet and its Telegram bot are no longer needed.
 ## Open questions and gaps found while writing this SDD
 
 - [GAP-001] Deletes of expenses and incomes take no version (`If-Match`), unlike edits; a delete can remove a row that
-  someone else just changed. ADR 0017 speaks of "edits" only, so this matches the ADR, but the new SDD 005 requires
+  someone else just changed. ADR-0019 speaks of "edits" only, so this matches the ADR, but the new SDD 005 requires
   `If-Match` on plan deletes — decide one rule for the module.
   **Open, product question (2026-11-26 audit):** behavior unchanged until the owner decides one rule for deletes.
 - [GAP-002] `docs/rules/backend.md` says "domain tests and handler tests in `UnitTests`". There are no handler unit tests;

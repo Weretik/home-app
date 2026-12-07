@@ -6,7 +6,7 @@
   the regenerated `web/src/api-client/generated/api.ts`, `web/docs/{architecture.md,design.md}`.
 - **Date:** 2026-11-26
 - **Rules:** root `AGENTS.md` (Boundaries); `docs/rules/web.md` (Structure, API, Writes, App, Tests);
-  `docs/architecture/web.md`; `docs/rules/design.md`; web ADRs 0002, 0003, 0006, 0007, 0008; the user's size rule
+  `docs/architecture/web.md`; `docs/rules/design.md`; ADR-0028, ADR-0029, ADR-0031, ADR-0032, web design decisions; the user's size rule
   (component ≤150 lines, hook/module ≤200), 2026-11-26.
 - **Verdict:** **ready for review.** No open finding inside the feature; one project-level finding (AF-002) and one
   accepted duplication (AF-001) remain, neither blocks delivery.
@@ -30,7 +30,7 @@ performance verdict is given without them.
 | Module                        | Role and paths                                                                                | Owner by project rules                                  | Allowed dependencies                                    | Finding |
 | ----------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | ------- |
 | `features/gifts`              | the section: data, display, url-state, section, editing, card, list, pages, editors, settings | one feature folder per backend module (architecture.md) | `api-client` (only `*-api.ts`), `platform`, MUI, router | —       |
-| `features/home/gifts-summary` | the home summary                                                                              | home feature (ADR 0008)                                 | its own `*-api.ts`; no `features/gifts` import          | —       |
+| `features/home/gifts-summary` | the home summary                                                                              | home feature (web design decisions)                                 | its own `*-api.ts`; no `features/gifts` import          | —       |
 | `app/root/App.tsx`            | routes only                                                                                   | app composition                                         | feature pages                                           | —       |
 
 `npm run architecture:structure`: «Structure is fine.» No feature imports another (grep for `features/expenses`,
@@ -41,10 +41,10 @@ performance verdict is given without them.
 | Flow            | Actual path                                                                       | Approved path                                            | Finding       |
 | --------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- |
 | list reads      | `GiftsPage → useGiftList → useGifts → apiCall(api.GET)`                           | React Query hook in `*-api.ts` through `platform/api.ts` | —             |
-| gift writes     | `GiftDialog → useEditForm → useSaveGift → Writer → api.POST/PUT`                  | same, ADR 0007                                           | —             |
+| gift writes     | `GiftDialog → useEditForm → useSaveGift → Writer → api.POST/PUT`                  | same, ADR-0032                                           | —             |
 | status change   | `CardActions → useGiftList.changeStatus → useChangeGiftStatus → api.PUT …/status` | same                                                     | fixed: AF-003 |
 | settings writes | `DetailDialog`/`CategoryDialog → useEditForm → settings-writes-api`               | same                                                     | —             |
-| home summary    | `GiftsSummary → useGiftsSummary → api.GET /api/gifts/summary`                     | own `*-api.ts` (ADR 0008)                                | —             |
+| home summary    | `GiftsSummary → useGiftsSummary → api.GET /api/gifts/summary`                     | own `*-api.ts` (web design decisions)                                | —             |
 
 - [x] Server data only in React Query; filters in the URL; form values only while a dialog is open.
 - [x] `ApiError`, `apiCall`, `newIdempotencyKey` imported only by `gifts/data/*-api.ts` and `summary-api.ts`.

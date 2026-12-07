@@ -31,7 +31,7 @@ create_requests
 | Department | UUID v7; seed: UUID v5 of `department:<name>` | domain / seed | yes | stable seed, import script can compute |
 | Keyword | UUID v7; seed: UUID v5 of `keyword:<keyword>` | domain / seed | yes | same |
 | Settings | fixed GUID | seed | no | singleton |
-| Create request | client `Idempotency-Key` (≤100) | client | no | ADR 0007 |
+| Create request | client `Idempotency-Key` (≤100) | client | no | ADR-0007 |
 
 ## Invariants and integrity
 

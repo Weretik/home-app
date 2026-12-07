@@ -38,7 +38,7 @@ Paths relative to `api/src/Modules/Expenses/`.
 | `Expenses.Application/Features/Expenses/Commands/{Create,Update,Delete}Expense/`, `Queries/ListExpenses/` | existing | expense use cases |
 | `Expenses.Application/Features/Incomes/Commands/{Create,Update,Delete}Income/`, `Queries/ListIncomes/` | existing | income use cases |
 | `Expenses.Application/Features/Categories/Queries/ListCategories/` | existing | category list |
-| `Expenses.Application/Idempotency/` | existing | `CreateRequest`, fingerprint and repeat rules (ADR 0007) |
+| `Expenses.Application/Idempotency/` | existing | `CreateRequest`, fingerprint and repeat rules (ADR-0007) |
 | `Expenses.Application/Features/Imports/Commands/ImportSheet/`, `Imports/SheetFormat/` | existing | the one-time import and the sheet cell reader |
 | `Expenses.Infrastructure/Persistence/Entries/`, `Persistence/Reference/CategoryConfiguration.cs`, `CategorySeed.cs` | existing | mapping, seed of 14 categories |
 | `Expenses.Api/Endpoints/Expenses/`, `Endpoints/Incomes/`, `Endpoints/Import/`, `EntryVersionHeader.cs` | existing | endpoints, `If-Match` parsing |

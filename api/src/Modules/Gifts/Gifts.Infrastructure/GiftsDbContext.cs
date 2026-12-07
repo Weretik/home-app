@@ -16,7 +16,7 @@ public sealed class GiftsDbContext(DbContextOptions<GiftsDbContext> options)
 {
     public const string Schema = "gifts";
 
-    /// <summary>The purchase events for Todos go out through the module's outbox (ADR 0035).</summary>
+    /// <summary>The purchase events for Todos go out through the module's outbox (ADR-0026).</summary>
     protected override bool HasOutbox => true;
 
     public DbSet<Gift> Gifts => Set<Gift>();
@@ -29,7 +29,7 @@ public sealed class GiftsDbContext(DbContextOptions<GiftsDbContext> options)
 
     /// <summary>
     /// A gift whose variants were replaced is saved as changed even when its own columns are the same, so its row
-    /// version (<c>xmin</c>) is checked and moves: the variants are part of the gift (ADR 0022).
+    /// version (<c>xmin</c>) is checked and moves: the variants are part of the gift (Gifts design decisions).
     /// </summary>
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

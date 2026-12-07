@@ -7,7 +7,7 @@ the same change.
 ## Process
 
 - Every feature, above all a new one, goes SDD first, then the code, then an architecture audit
-  ([repository ADR 0004](../decisions/repository/0004-sdd-first-feature-delivery.md)): the specification in
+  ([ADR-0015](../adr/0015-sdd-first-feature-delivery.md)): the specification in
   [specs](../specs/web/README.md) (`frontend-feature-spec`), the implementation from it (`frontend-feature-delivery`), then
   `frontend-code-audit` against the SDD, these rules and the checklists; every finding is fixed or recorded.
 
@@ -46,14 +46,14 @@ the same change.
 
 - Every mutation disables its submit while pending (a queued write while it is `isSaving`: offline it waits without
   locking the screen).
-- A write that must work offline is a queued write (`useQueuedWrite` from `src/platform/offline`, web ADR 0022): a
+- A write that must work offline is a queued write (`useQueuedWrite` from `src/platform/offline`, ADR-0048): a
   serialisable request with its module, a Ukrainian label and, for a versioned record, the path to read its version
   again. Every other write fails at once offline (`networkMode: 'always'`).
 - A write the backend protects with `Idempotency-Key` makes one key per attempt, reuses it on retry, and renews it
   after success or a change of the data.
 - Every read of a backend module starts its query key with the module's prefix (`src/platform/client/query-client.ts`); every
   write to the module invalidates that prefix, so every page and summary showing the module refreshes
-  ([ADR 0009](../decisions/web/0009-writes-refresh-their-backend-module.md)).
+  ([ADR-0033](../adr/0033-writes-refresh-their-backend-module.md)).
 - A write's type allows only what the API offers: a record that is only changed has no create or delete
   (`useChange`).
 
@@ -80,7 +80,7 @@ the same change.
 `npm run architecture:structure` runs `tools/check-structure.mjs`, whose rules live in `tools/architecture/` (folders,
 files, imports, app); `tools/architecture/rules.test.mjs` (part of `npm test`) proves each rule catches a breach. CI
 (`.github/workflows/web.yml`) runs every check below on each push and pull request
-([ADR 0010](../decisions/web/0010-every-rule-has-a-check.md)).
+([ADR-0021](../adr/0021-every-rule-checked-by-a-test.md)).
 
 | Rule                                                                               | Check                                                                                                                                   |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |

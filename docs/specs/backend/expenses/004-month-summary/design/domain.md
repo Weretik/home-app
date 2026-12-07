@@ -2,7 +2,7 @@
 
 ## Responsibility
 
-The summary is a read model in Application (`Features/Summary/Report/`), not a domain aggregate (ADR 0020). It uses
+The summary is a read model in Application (`Features/Summary/Report/`), not a domain aggregate (Expenses design decisions). It uses
 the domain's `SpendingLimit.PeriodAround` for period bounds; everything else is arithmetic in the handler.
 
 ## Cross-module interaction

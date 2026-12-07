@@ -17,5 +17,5 @@ foreign key.
 
 ## Risks
 
-- Overlapping limits double-count a category by design (ADR 0019).
+- Overlapping limits double-count a category by design (Expenses design decisions).
 - `SortOrder` race (GAP-009).

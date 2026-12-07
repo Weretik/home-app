@@ -21,7 +21,7 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
 - A per-limit history of past periods' amounts (the current limit amount is used for past periods, as in the sheet).
 - An «in limits / above limits» choice on a plan (a plan always counts toward its limits in the forecast).
 - Recurring payments («Платежи»), the «План / Факт» block per category, «Баланс по месяцам».
-- Authentication: the endpoints stay open and rate limited ([ADR 0015](../../../../../decisions/backend/0015-expenses-open-until-identity.md)).
+- Authentication: the endpoints stay open and rate limited ([ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)).
 
 ## Actors and external systems
 
@@ -50,6 +50,6 @@ and «Сводка» tabs of the Google Sheet without losing how they worked.
   period"; the SDD follows it (R-FC-006).]
 - [NEEDS CLARIFICATION (audit 2026-11-26, AF-002): a plan delete takes no version. [forecast](forecast.md) R-FC-003 /
   SC-FC-004, the [contract](../contracts/api-contract.md) and TS-010 require `If-Match` on `deletePlannedExpense`;
-  [ADR 0028](../../../../../decisions/backend/0028-planned-expenses-for-the-forecast.md), the module page and the code delete
+  [Expenses design decisions](../../../../../modules/expenses.md#planned-expenses-are-their-own-table-and-are-recorded-into-real-expenses), the module page and the code delete
   without a version, like every other delete in the module (001 GAP-001, 003 GAP-010). Behavior is unchanged until
   the owner picks one rule for all deletes; then either the SDD or the code (and the web client) follows.]

@@ -19,4 +19,4 @@ No new identifiers: rows reuse limit and category ids.
 
 ## Invariants
 
-- Nothing is stored; every figure is reproducible from entries and budget (ADR 0020).
+- Nothing is stored; every figure is reproducible from entries and budget (Expenses design decisions).

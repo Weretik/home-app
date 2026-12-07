@@ -7,7 +7,7 @@ namespace Notifications.Infrastructure.Persistence.Migrations
 {
     /// <summary>
     /// Drops <c>notifications.scheduler_heartbeat</c>, the <c>int</c>-keyed table that <c>SchedulerHeartbeatTypedId</c>
-    /// replaced with <c>scheduler_heartbeats</c> (ADR 0048). The release that used it is gone, so nothing reads it now.
+    /// replaced with <c>scheduler_heartbeats</c> (ADR-0051). The release that used it is gone, so nothing reads it now.
     /// The model does not change.
     /// </summary>
     public partial class DropOldSchedulerHeartbeat : Migration

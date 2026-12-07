@@ -70,9 +70,9 @@ The ≤6 rule is checked by `npm run architecture:structure`; the final audit ch
   `['todos', 'summary']` (home feature). Every task or step write invalidates `['todos']`; category writes also.
   The home summary invalidates on its own done tick.
 - Create sends `Idempotency-Key` (one per opened form or quick-add text, renewed after success), edits send the
-  `version` in `If-Match` (as [ADR 0007](../../../../decisions/web/0007-editing-in-dialogs-with-idempotency-and-versions.md)).
+  `version` in `If-Match` (as [ADR-0032](../../../../adr/0032-editing-in-dialogs-with-idempotency-and-versions.md)).
 - Done tick is optimistic: the row moves out at once, rolls back with the error message on failure.
-- URL state with `useSearchParams`, as Expenses (ADR 0006).
+- URL state with `useSearchParams`, as Expenses (ADR-0031).
 
 ### Routes and shell
 

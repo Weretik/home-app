@@ -2,9 +2,9 @@
 
 Follows the module layout of [Todos](../../../../modules/todos.md): five projects, a `NotesDbContext` with schema
 `notes`, use cases as `Commands/` and `Queries/` folders, minimal API endpoints, `Result` errors, row versions from
-`xmin` ([ADR 0017](../../../../decisions/backend/0017-row-version-via-xmin-for-edits.md)), `Idempotency-Key` on creates
-([ADR 0007](../../../../decisions/backend/0007-idempotency-key-for-creates.md)). Decisions:
-[ADR 0039](../../../../decisions/backend/0039-notes-module-model.md), [ADR 0040](../../../../decisions/backend/0040-current-member-through-identity-contracts.md).
+`xmin` ([ADR-0019](../../../../adr/0019-row-version-via-xmin-for-edits.md)), `Idempotency-Key` on creates
+([ADR-0007](../../../../adr/0007-idempotency-key-for-creates.md)). Decisions:
+[ADR-0040](../../../../adr/0040-notes-module-model.md), [ADR-0041](../../../../adr/0041-current-member-through-identity-contracts.md).
 
 ## Model
 
@@ -44,14 +44,14 @@ classDiagram
 - Domain errors (`NoteErrors`, `CategoryErrors`): `notes.title_invalid`, `notes.details_too_long`,
   `notes.place_too_long`, `notes.note_not_found` (404), `notes.category_not_found` (404),
   `notes.category_name_invalid`, `notes.category_emoji_too_long`, `notes.category_name_taken` (409),
-  `notes.changed_meanwhile` (409). Messages in Ukrainian ([ADR 0037](../../../../decisions/backend/0037-ukrainian-user-facing-texts.md)).
+  `notes.changed_meanwhile` (409). Messages in Ukrainian ([ADR-0038](../../../../adr/0038-ukrainian-user-facing-texts.md)).
 
-## Who is signed in (ADR 0040)
+## Who is signed in (ADR-0041)
 
 `Identity.Contracts` gets `ICurrentMember` with `SignedInMember? Get()` and the record
 `SignedInMember(string Email, string Name, HouseholdPerson? Person)`, `HouseholdPerson` = `Vitaliy`, `Maria`.
 `Identity.Api` implements it over `IHttpContextAccessor` and the session claims (scoped); the person comes from the
-allowlist order (`Identity:AllowedEmails:0` is member B, `:1` is member A, the identity work's ADR 0038). `null` outside a
+allowlist order (`Identity:AllowedEmails:0` is member B, `:1` is member A, the identity work's ADR-0039). `null` outside a
 member's request (the scheduler key). `Notes.Application` references `Identity.Contracts` only and maps
 `HouseholdPerson` to its own `NotePerson`; no module reads claims itself.
 
@@ -66,8 +66,8 @@ member's request (the scheduler key). `Notes.Application` references `Identity.C
 Seeded categories (fixed ids in `CategorySeed`, sort 10, 20, …): 🍲 Їжа, 🥤 Напої, 💐 Квіти, 💻 Техніка, 👕 Одяг,
 🎬 Дозвілля, ✈️ Подорожі, 🩺 Здоров'я, 🏠 Дім, 📝 Інше. Migration `Initial` creates the schema, the tables and the seed;
 no extension (the hosting forbids `pg_trgm`, and hundreds of rows need no index for the search). The deploy workflow
-gets a `Notes` migrations bundle ([ADR 0016](../../../../decisions/backend/0016-migrations-as-bundles-in-deploy.md)) and the
-smoke step reads `GET /api/notes/items` and `GET /api/notes/categories` with the scheduler key (root ADR 0005).
+gets a `Notes` migrations bundle ([ADR-0018](../../../../adr/0018-migrations-as-bundles-in-deploy.md)) and the
+smoke step reads `GET /api/notes/items` and `GET /api/notes/categories` with the scheduler key (root ADR-0005).
 
 ## Contract (`/api/notes`, tag `Notes`)
 

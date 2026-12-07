@@ -8,14 +8,14 @@
 - **Owner:** product owner
 - **Created:** 2026-11-28
 - **Backend counterpart:** none. `POST /api/expenses` already takes an `Idempotency-Key`.
-- **Decision:** [web ADR 0022](../../../../decisions/web/0022-offline-cache-and-queued-writes.md), amended: adding an expense
+- **Decision:** [ADR-0048](../../../../adr/0048-offline-cache-and-queued-writes.md), amended: adding an expense
   is a queued write.
 - **Why:** finding F4 of the [2026-11-27 architecture review](../../../../architecture-review/2026-11-27-review-before.md),
   quality target OFF2 ([quality targets](../../../../architecture/quality-targets.md)).
 
 An expense is usually recorded in a shop, where the network is often weak. Until now an expense added without a
 network failed with «Немає звʼязку…» and was lost once the dialog closed. Shopping and to-dos already queue their
-writes (web ADR 0022). This change gives the expense add the same queue.
+writes (ADR-0048). This change gives the expense add the same queue.
 
 ## Requirements
 
@@ -37,7 +37,7 @@ writes (web ADR 0022). This change gives the expense add the same queue.
 | SC-OEA-02 | SC-OEA-01, then network back   | —                                  | one `POST /api/expenses` with the `Idempotency-Key`; the list reloads; «Очікують мережі» is gone | the same test                                                                                                                     |
 | SC-OEA-03 | online, the server answers 500 | the member saves                   | the add is sent again by itself with the same key; the dialog closes on success                  | «a server error on an add is sent again by itself with the same key»                                                              |
 | SC-OEA-04 | online, the server answers 429 | the member saves, then saves again | the dialog shows «Забагато змін поспіль…»; the second save sends the same key                    | «adds an expense with an Idempotency-Key and keeps the key when it is sent again»                                                 |
-| SC-OEA-05 | an offline add, app closed     | the app opens with the network     | the paused write is restored from IndexedDB and sent (the queue's defaults, ADR 0022)            | `query-persistence.test.ts` (paused queued writes are kept) and the queue's mutation defaults (ADR 0022); manual check on a phone |
+| SC-OEA-05 | an offline add, app closed     | the app opens with the network     | the paused write is restored from IndexedDB and sent (the queue's defaults, ADR-0048)            | `query-persistence.test.ts` (paused queued writes are kept) and the queue's mutation defaults (ADR-0048); manual check on a phone |
 
 ## Design
 
@@ -60,7 +60,7 @@ writes (web ADR 0022). This change gives the expense add the same queue.
   the cached categories), amount and date. The card is not rendered when nothing waits.
 
 No new dependency, no contract change. The refresh after the write is the queue's default: it invalidates
-`moduleKeys.expenses` (ADR 0009).
+`moduleKeys.expenses` (ADR-0033).
 
 ## File map (as built)
 
@@ -76,7 +76,7 @@ Paths are relative to `web/src/features/expenses/`.
 | `expense-list/ExpensesPage.tsx`                                     | existing       | the snackbar and the pending card                                      | TS-002 |
 | `expense-list/PendingExpenses.tsx`                                  | new            | «Очікують мережі»                                                      | TS-002 |
 | `expense-list/ExpensesPage.test.tsx`                                | existing       | SC-OEA-01 … 04                                                         | TS-003 |
-| docs (this folder, ADR 0022, architecture, specs index, the review) | existing / new | —                                                                      | TS-004 |
+| docs (this folder, ADR-0048, architecture, specs index, the review) | existing / new | —                                                                      | TS-004 |
 
 ## Tasks
 

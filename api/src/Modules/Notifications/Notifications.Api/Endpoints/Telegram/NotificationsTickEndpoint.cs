@@ -11,7 +11,7 @@ using Notifications.Application.Features.Tick.Commands.RunTick;
 namespace Notifications.Api.Endpoints.Telegram;
 
 /// <summary>
-/// <c>POST /internal/notifications/tick</c>: the scheduler (GitHub Actions cron, ADR 0034) calls it every 15 minutes
+/// <c>POST /internal/notifications/tick</c>: the scheduler (GitHub Actions cron, ADR-0025) calls it every 15 minutes
 /// with the scheduler key, before the outbox tick that sends what it planned. Hidden from OpenAPI.
 /// </summary>
 internal static class NotificationsTickEndpoint

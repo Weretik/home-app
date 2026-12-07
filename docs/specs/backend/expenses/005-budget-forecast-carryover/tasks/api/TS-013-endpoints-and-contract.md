@@ -5,7 +5,7 @@
 - **Depends on:** TS-005 … TS-012
 - **Exact paths:** `src/Modules/Expenses/Expenses.Api/Endpoints/Planned/Plans/*`, `.../Endpoints/Planned/Recording/*`, `src/Modules/Expenses/Expenses.Api/ExpensesModule.cs`, `docs/contracts/openapi.json` (relative to `api/`)
 - **Test level:** architecture tests (OpenAPI conventions) + integration
-- **Architecture basis:** [AGENTS.md, API contract](../../../../../../../AGENTS.md), [ADR 0008](../../../../../../decisions/backend/0008-openapi-generated-from-code.md)
+- **Architecture basis:** [AGENTS.md, API contract](../../../../../../../AGENTS.md), [ADR-0008](../../../../../../adr/0008-openapi-generated-from-code.md)
 
 ## Work
 

@@ -7,7 +7,7 @@
 - **Owner:** product owner
 - **Created:** 2026-11-28
 - **Backend counterpart:** [api identity 003](../../../backend/identity/003-session-limit-and-sign-out-everywhere/README.md)
-- **Decision:** [api ADR 0046](../../../../decisions/backend/0046-session-max-age-and-sign-out-everywhere.md)
+- **Decision:** [ADR-0049](../../../../adr/0049-session-max-age-and-sign-out-everywhere.md)
 
 ## Requirements and scenarios
 

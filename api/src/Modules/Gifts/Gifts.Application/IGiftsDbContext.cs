@@ -11,7 +11,7 @@ namespace Gifts.Application;
 /// The module's unit of work: handlers query the sets and call <see cref="SaveChangesAsync"/> once. Infrastructure
 /// implements it with the EF Core context that lives in the <c>gifts</c> schema. Variants have no set of their own:
 /// they load and save with their gift. <see cref="IOutboxPublisher.Publish"/> stores the purchase events for Todos in
-/// the same save (ADR 0035).
+/// the same save (ADR-0026).
 /// </summary>
 public interface IGiftsDbContext : IOutboxPublisher
 {

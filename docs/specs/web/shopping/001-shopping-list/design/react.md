@@ -1,7 +1,7 @@
 # React design
 
 - **Routing:** React Router 6 nested routes under `/shopping` with `ShoppingSection` as the layout (`<Outlet />`), as
-  Expenses (ADR 0006).
+  Expenses (ADR-0031).
 - **Server state:** TanStack Query 5 (`useQuery`, `useInfiniteQuery` for history, `useMutation` with
   `onMutate` / `onError` / `onSettled` for the optimistic toggle). No other state library.
 - **Local state:** dialogs and the snackbar in component state; «Я» via `useSyncExternalStore` so the header toggle

@@ -2,7 +2,7 @@ namespace Expenses.Domain.Budget.Amounts;
 
 /// <summary>
 /// The amounts of a limit by the period they start in, so changing a limit does not rewrite earlier periods
-/// (ADR 0041). Immutable: a change returns a new history. The amount of a period is the amount of the last step that
+/// (Expenses design decisions). Immutable: a change returns a new history. The amount of a period is the amount of the last step that
 /// starts on or before the period's first day; a period before the first step takes the first step's amount. Two
 /// histories are equal when they hold the same steps; <c>default</c> is the same as <see cref="Start"/> with 0, the
 /// history of a limit with no amount.

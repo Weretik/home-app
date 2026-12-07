@@ -3,14 +3,14 @@
 Short, stable rules for every change. The ones marked **(tested)** are enforced by `tests/ArchitectureTests` (or
 `tests/IntegrationTests` where a database is needed) and fail CI when broken; the [enforcement table](#enforcement)
 names the test for each rule and the reason for each rule that is review only
-([ADR 0029](../decisions/backend/0029-every-rule-checked-by-a-test.md)).
+([ADR-0021](../adr/0021-every-rule-checked-by-a-test.md)).
 
 ## Structure
 
 - A module is five projects: `Api`, `Application`, `Contracts`, `Domain`, `Infrastructure`. **(tested)**
 - A module uses another module only through that module's `Contracts`. **(tested)**
 - Only the Identity module reads claims or `HttpContext.User`; other modules learn who is signed in through
-  `Identity.Contracts.ICurrentMember` ([ADR 0040](../decisions/backend/0040-current-member-through-identity-contracts.md)). **(tested)**
+  `Identity.Contracts.ICurrentMember` ([ADR-0041](../adr/0041-current-member-through-identity-contracts.md)). **(tested)**
 - `Domain` references no EF Core and no ASP.NET Core; `Application` references no `Infrastructure` or `Api`.
   **(tested)**
 - `Host.Api` holds composition only and references only module `Api` projects and shared infrastructure. **(tested)**
@@ -19,14 +19,14 @@ names the test for each rule and the reason for each rule that is review only
   aggregate's `Identifiers/` folder past six files), and every reference inside the module uses that type; the Domain
   holds no bare `Guid`. `Contracts`, commands, queries and HTTP records keep the plain `Guid`: the handler wraps it
   (`new NoteId(c.Id)`), a query compares typed ids and unwraps `.Value` only in the final projection.
-  `ModuleDbContext` maps the ids to `uuid` columns by convention ([ADR 0047](../decisions/backend/0047-typed-ids-for-every-entity.md)).
+  `ModuleDbContext` maps the ids to `uuid` columns by convention ([ADR-0050](../adr/0050-typed-ids-for-every-entity.md)).
   **(tested)**
 - A value object (a value without an identity: an amount step, a parsed line, a profile) is a `readonly record struct`;
   one that holds a collection writes its own `Equals` over the items. The Domain has no record classes and no class
-  with value equality ([ADR 0048](../decisions/backend/0048-value-objects-and-checked-aggregate-roots.md)). **(tested)**
+  with value equality ([ADR-0051](../adr/0051-value-objects-and-checked-aggregate-roots.md)). **(tested)**
 - Every stored Domain type is an `Entity<TId>`; aggregate roots carry `IAggregateRoot`, only roots get a `DbSet`, and
   every other entity is held by its root and changed through it. HTTP responses carry Application read records, not
-  Domain values ([ADR 0048](../decisions/backend/0048-value-objects-and-checked-aggregate-roots.md)). **(tested)**
+  Domain values ([ADR-0051](../adr/0051-value-objects-and-checked-aggregate-roots.md)). **(tested)**
 - Folders follow features and aggregates, never kinds of classes: `Features/Products/Commands/CreateProduct/`, not
   `Handlers/` or `Services/`. Names such as `Shared`, `Common`, `Helpers`, `Utils`, `Services`, `Entities` are not
   allowed as folders. **(tested)**
@@ -74,12 +74,12 @@ names the test for each rule and the reason for each rule that is review only
 - Errors are RFC 9457 problem responses with `code` and, for validation, `errors` by field. **(tested)**
 - Every endpoint needs a signed-in member through the Identity module's fallback policy; nothing adds its own
   `RequireAuthorization`. Only the endpoints listed with a reason in `AuthorizationRulesTests` say `AllowAnonymous`
-  ([ADR 0037](../decisions/backend/0037-google-sign-in-with-server-sessions.md)). **(tested)**
+  ([ADR-0037](../adr/0037-google-sign-in-with-server-sessions.md)). **(tested)**
 - Every endpoint that writes, and the sign-in, opts into a rate limit policy
   (`RequireRateLimiting(RateLimitPolicies.PublicWrite)`, `SignIn` for the sign-in) and lists `429` in its
   `Produces...`. **(tested)**
 - A create (`201`) takes an `Idempotency-Key` header and an edit (`PUT`) takes `If-Match` with the row version; an
-  exception is named in the test with its ADR (`recordPlannedExpense`, [ADR 0028](../decisions/backend/0028-planned-expenses-for-the-forecast.md)).
+  exception is named in the test with its ADR (`recordPlannedExpense`, [Expenses design decisions](../modules/expenses.md#planned-expenses-are-their-own-table-and-are-recorded-into-real-expenses)).
   **(tested on the OpenAPI document)**
 - The OpenAPI document is generated on build and committed; CI fails when it differs from the code. Never edit it by
   hand. **(tested in CI: `git diff --exit-code`)**
@@ -92,8 +92,8 @@ names the test for each rule and the reason for each rule that is review only
 - Reads use projections or `AsNoTracking` and page in SQL (page size at most 100). **(tested)**
 - No query and no `SaveChanges` inside a loop.
 - Search splits the input into words; each word is an escaped `LIKE` on a lower-cased,
-  `pg_trgm`-indexed column (exceptions: Shopping keywords, about 400 rows, ADR 0031; Notes, hundreds of rows,
-  ADR 0039; the production server does not allow `CREATE EXTENSION`).
+  `pg_trgm`-indexed column (exceptions: Shopping keywords, about 400 rows, ADR-0023; Notes, hundreds of rows,
+  ADR-0040; the production server does not allow `CREATE EXTENSION`).
 - Shared state gets a named race guard: unique index, row version, or conditional `UPDATE`. The guard is tested by
   letting a second request in between the read and the save (`TestHost/RacingExpensesDb`).
 - Migrations are a separate step before a deploy and must keep the previous release working (add first, remove
@@ -110,7 +110,7 @@ names the test for each rule and the reason for each rule that is review only
   **(tested)**
 - A client of an outside system (Telegram) is tested as it runs in production: the real client and its `HttpClient`
   registration, with only the network stubbed and the request urls checked. Secrets in tests have the real format (a
-  Telegram token has a colon) ([repository ADR 0005](../decisions/repository/0005-post-deploy-smoke-reads-every-section.md)).
+  Telegram token has a colon) ([ADR-0035](../adr/0035-post-deploy-smoke-reads-every-section.md)).
   **(tested: `NotificationsTelegramHttpTests`)**
 
 ## Host and configuration
@@ -165,15 +165,15 @@ push. "Review only" rules are checked by the audit of each feature.
 | Use case folder, names, handler and validator beside it | `UseCases/UseCaseRulesTests.Every_UseCase_SitsInItsOwnFolder…`, `.Every_UseCase_IsNamedAfterItsFolder…` |
 | Every use case returns a `Result`; every use case with input has a validator | `UseCaseRulesTests.Every_UseCase_ReturnsAResult`, `.Every_UseCase_WithInput_HasAValidator` |
 | Queries never write; reads without tracking or through a projection | `UseCases/HandlerRulesTests.A_Query_NeverChangesState`, `.A_Query_ReadsWithoutTracking_OrThroughAProjection` |
-| A command saves once | `HandlerRulesTests.A_Command_SavesOnce` (allow-list: `DeleteDepartmentHandler`, set-based moves of the history rows and the delete in one explicit transaction, ADR 0031) |
+| A command saves once | `HandlerRulesTests.A_Command_SavesOnce` (allow-list: `DeleteDepartmentHandler`, set-based moves of the history rows and the delete in one explicit transaction, ADR-0023) |
 | Page size at most 100 | `HandlerRulesTests.A_PagedList_ServesAtMost100RowsAPage` |
 | No `throw` for business rules in `Domain`/`Application` | `HandlerRulesTests.Business_Rules_ReturnResults_InsteadOfThrowing` |
 | Validators check shape, the domain checks rules | `UnitTests/<Module>/Input/*`, `UnitTests/<Module>/Domain/*` (per rule); the split itself is review only (meaning) |
 | Unique `WithName` (camelCase) and `WithSummary` | `Http/OpenApiDocumentTests.Every_Operation_HasAUniqueCamelCaseId_AndASummary` |
 | `Produces…` for every body; errors are problem responses; input lists `400` | `OpenApiDocumentTests.Every_SuccessWithABody_HasASchema`, `.Every_Error_IsAProblemResponse`, `.Every_Operation_WithInput_ListsTheValidationProblem` |
 | Closed by default, anonymous only from the list | `Http/AuthorizationRulesTests` (architecture), `Api/Identity/IdentityProtectionApiTests` (integration: every documented `GET` is `401` without a session) |
-| Writes rate limited and list `429` | `Http/EndpointRulesTests.Every_Write_OptsIntoARateLimit` (allow-list: the keyed outbox tick, ADR 0006; the keyed notifications tick, ADR 0034; the Telegram webhook, ADR 0033), `OpenApiDocumentTests.Every_Write_IsRateLimited_AndLists429` |
-| `Idempotency-Key` on creates, `If-Match` on edits | `OpenApiDocumentTests.Every_Create_TakesAnIdempotencyKey_AndEvery_Edit_TheVersion` (allow-lists: `recordPlannedExpense` without a key, ADR 0028; `renameGiftCategory` without a version, a rename is a target value, ADR 0024; `setShoppingItemStatus` and `reorderShoppingDepartments` without a version, target values, ADR 0031) |
+| Writes rate limited and list `429` | `Http/EndpointRulesTests.Every_Write_OptsIntoARateLimit` (allow-list: the keyed outbox tick, ADR-0006; the keyed notifications tick, ADR-0025; the Telegram webhook, ADR-0024), `OpenApiDocumentTests.Every_Write_IsRateLimited_AndLists429` |
+| `Idempotency-Key` on creates, `If-Match` on edits | `OpenApiDocumentTests.Every_Create_TakesAnIdempotencyKey_AndEvery_Edit_TheVersion` (allow-lists: `recordPlannedExpense` without a key, Expenses design decisions; `renameGiftCategory` without a version, a rename is a target value, Gifts design decisions; `setShoppingItemStatus` and `reorderShoppingDepartments` without a version, target values, ADR-0023) |
 | Request record ≠ command; one endpoint per file | `OpenApiDocumentTests.Request_Bodies_AreEndpointRequestRecords_NotCommands`, `EndpointRulesTests.An_Endpoint_NeverBindsACommandOrAQuery_FromHttp`, `.A_File_MapsOneEndpoint_AndIsNamedAfterIt` |
 | HTTP records and enums have names no other module uses | `Http/ContractSchemaNameTests.Http_Records_HaveNames_NoOtherModuleUses`, `Enums_HaveNames_NoOtherModuleUses`, `Shared_EnumNames_KeepTheSameMembers_InEveryModule` |
 | Numbers are JSON numbers | `OpenApiDocumentTests.Numbers_AreNotAlsoStrings` |
@@ -184,7 +184,7 @@ push. "Review only" rules are checked by the audit of each feature.
 | ADRs have a status and are indexed; SDDs indexed; every module has a page | `Structure/DocumentationIndexTests` |
 | No query and no `SaveChanges` in a loop | review only: a loop over an in-memory list is fine, over a query is not; the text cannot tell them apart reliably |
 | Search: words, escaped `LIKE`, trigram index | `UnitTests/BuildingBlocks/SearchPatternTests` for the pattern; the index is review only (migration content) |
-| Migrations keep the previous release working (add first, remove later) | review only: needs judgement on each migration; the deploy runs them as a bundle before the code (ADR 0016) |
+| Migrations keep the previous release working (add first, remove later) | review only: needs judgement on each migration; the deploy runs them as a bundle before the code (ADR-0018) |
 | Outside clients tested for real, secrets in real format | `IntegrationTests/Api/Notifications/NotificationsTelegramHttpTests` (real `TelegramBotClient`, stubbed network, BotFather-format token); post-deploy smoke reads every section (`.github/workflows/api.yml`) |
 | Side effects through the outbox; handlers safe twice | integration tests run each handler through `POST /internal/outbox/tick` (gift ↔ to-do flow, Telegram message); handlers are upserts or status checks (gifts/002 R-007) |
 | A unique violation becomes `Conflict` in the handler | integration tests of each existing race; a new unique index needs its race test (review) |

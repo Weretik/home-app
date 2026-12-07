@@ -51,7 +51,7 @@ notifications/
 
 - Server state only in React Query under a new module prefix `moduleKeys.notifications = ['notifications']`
   (`src/platform/query-keys.ts`); `['notifications', 'status']` is the only read. The unlink invalidates the prefix
-  (ADR 0009); the test send changes nothing stored and refreshes nothing.
+  (ADR-0033); the test send changes nothing stored and refreshes nothing.
 - «Тест» sends `POST /api/notifications/test` `{ audience }`; the API sends at once and stores nothing, so no
   `Idempotency-Key` (backend SDD, "Contract"); «Отвязать» sends `DELETE /api/notifications/chats/{audience}`.
 - No URL state: the page has nothing to filter.

@@ -5,7 +5,7 @@ import { startOfflineSync } from '../../platform/offline/cache/offline-sync';
 import { syncOfflineData } from './offline-data';
 
 /**
- * Keeps the main pages' data in the offline cache (web ADR 0022): loads it once the signed-in member is known (the
+ * Keeps the main pages' data in the offline cache (ADR-0048): loads it once the signed-in member is known (the
  * default lists depend on the person), then again when the network is back, when the app is shown and every 5 min.
  */
 export function OfflineSync() {

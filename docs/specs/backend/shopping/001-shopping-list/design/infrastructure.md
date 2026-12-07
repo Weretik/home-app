@@ -6,7 +6,7 @@
   implements `IShoppingDbContext` (sets + `SaveChangesAsync` + `Database` for the one explicit transaction).
 - Configurations in `Persistence/Items/` (items, create requests) and `Persistence/Reference/` (departments,
   keywords, settings, `DictionarySeed`, `SeedIds`).
-- Enums stored as text; `Version` mapped to `xmin` (`IsRowVersion`), as in Expenses (ADR 0017).
+- Enums stored as text; `Version` mapped to `xmin` (`IsRowVersion`), as in Expenses (ADR-0019).
 - Commands save once. Exception: deleting a department moves items and keywords with two set-based `UPDATE`s and
   deletes the row in one explicit transaction (items can be thousands of history rows; loading them would break the
   "no query in a loop / bounded load" rules). Creating a department and reordering departments change several

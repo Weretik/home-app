@@ -19,7 +19,7 @@ to open the site to keep track.
 
 ## Out of scope
 
-- Sign-in on the site ([ADR 0015](../../../../decisions/backend/0015-expenses-open-until-identity.md) applies).
+- Sign-in on the site ([ADR-0017](../../../../adr/0017-expenses-open-until-identity.md) applies).
 - Adding expenses, shopping items or tasks from Telegram (the old bots keep doing that until they are retired).
 - Changing the schedule from the site (fixed times, changed in code).
 - AI parsing of messages.
@@ -28,7 +28,7 @@ to open the site to keep track.
 
 - Member A, member B: Telegram users and site users.
 - Telegram Bot API: delivers updates to the webhook and accepts messages.
-- Scheduler: GitHub Actions cron, every 15 minutes ([ADR 0034](../../../../decisions/backend/0034-scheduler-github-actions-cron.md)).
+- Scheduler: GitHub Actions cron, every 15 minutes ([ADR-0025](../../../../adr/0025-scheduler-github-actions-cron.md)).
 
 ## Business rules
 
@@ -52,8 +52,8 @@ to open the site to keep track.
 | R-016 | The webhook accepts only requests with the secret header derived from the bot token (constant-time compare; `401` otherwise, `404` when no token is configured) and always answers `200` for a valid request, so Telegram does not resend it. Replies to commands are sent at once and best effort. |
 | R-017 | The tick needs the scheduler key (`X-Scheduler-Key` = `OutboxTick:Key`); it also sets the webhook when Telegram reports another url. Without a bot token it plans nothing and reports `configured: false`. |
 | R-018 | A test message from the site goes at once to a linked chat (`404` when not linked, `409` `notifications.not_configured` without a token, `409` `notifications.telegram_failed` when Telegram refuses). |
-| R-019 | All site writes are rate limited (`PublicWrite`). They were anonymous until 2026-11-27; since then they need a signed-in member ([ADR 0037](../../../../decisions/backend/0037-google-sign-in-with-server-sessions.md)). |
-| R-020 | Every keyed tick records when it came (one `scheduler_heartbeat` row, written before planning, so a failing plan still counts). The status shows `lastTickAtUtc` and `schedulerSilent` (no tick for over an hour, or never), so a scheduler that stopped calling is visible instead of a quiet morning. Added 2026-11-27 after GitHub ran the `*/15` cron once overnight and the morning digests never went out ([ADR 0043](../../../../decisions/backend/0043-external-cron-and-scheduler-heartbeat.md)). |
+| R-019 | All site writes are rate limited (`PublicWrite`). They were anonymous until 2026-11-27; since then they need a signed-in member ([ADR-0037](../../../../adr/0037-google-sign-in-with-server-sessions.md)). |
+| R-020 | Every keyed tick records when it came (one `scheduler_heartbeat` row, written before planning, so a failing plan still counts). The status shows `lastTickAtUtc` and `schedulerSilent` (no tick for over an hour, or never), so a scheduler that stopped calling is visible instead of a quiet morning. Added 2026-11-27 after GitHub ran the `*/15` cron once overnight and the morning digests never went out ([ADR-0043](../../../../adr/0043-external-cron-and-scheduler-heartbeat.md)). |
 
 ## Acceptance scenarios
 
@@ -73,7 +73,7 @@ to open the site to keep track.
 
 | Requirement | Value | Check |
 | --- | --- | --- |
-| Free hosting | no background thread (F1 sleeps); a public-repo cron calls the API | `HostRulesTests.Nothing_RunsInTheBackground`, ADR 0034 |
+| Free hosting | no background thread (F1 sleeps); a public-repo cron calls the API | `HostRulesTests.Nothing_RunsInTheBackground`, ADR-0025 |
 | Delivery | at least once; a duplicate is possible only when Telegram accepted a message and the save of `sent_at_utc` failed | outbox retries, R-007 |
 | Message size | each message under Telegram's 4096 characters: lists are cut with «…і ще N» | formatter unit tests |
 | Secrets | only `Telegram:BotToken` and `OutboxTick:Key`, from App Service settings; nothing in the repo | `ConfigurationRulesTests` |

@@ -1,7 +1,7 @@
 # Design rules
 
 How the app looks and how screens are laid out. Every feature follows these rules; a change to them is a decision
-([ADR 0005](../decisions/web/0005-blue-coat-theme-and-berry-style-shell.md)) and updates this file in the same change.
+([Design rules](design.md#the-синій-плащ-theme-with-light-dark-and-system-modes-in-a-berry-style-dashboard-frame)) and updates this file in the same change.
 
 ## Theme «Синий плащ»
 
@@ -67,7 +67,7 @@ Computer (md, 900px and wider)              Phone (below md)
   button collapses it to 84px of icons with tooltips; the choice is remembered (`home.side-nav.collapsed`).
 - **Bottom bar** (phone): the five main sections and «Ще» with icon and label; the active one has a tinted pill
   behind the icon. «Ще» opens a bottom sheet with every other page («Про нас», «Стан», «Телеграм», «Профіль») and is
-  the active item while one of them is open ([ADR 0019](../decisions/web/0019-phone-more-sheet-in-the-bottom-bar.md)). It
+  the active item while one of them is open ([Design rules](design.md#the-phones-bottom-bar-ends-with-ще-a-sheet-with-every-other-page)). It
   respects the safe area at the bottom.
 - **Page panel**: `background.default` with rounded top corners. Content starts at the left edge next to the side
   menu (never centred, which leaves a gap on wide screens) and stops at 1600px.
@@ -84,7 +84,7 @@ Computer (md, 900px and wider)              Phone (below md)
 
 ## Phone and touch
 
-Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0020-phone-touch-targets-and-keyboard.md)).
+Most use is the installed app on an Android phone ([Design rules](design.md#phone-tap-targets-of-44px-in-the-theme-rows-that-never-squeeze-room-for-the-keyboard)).
 
 - Tap targets are at least 44px on a touch screen. The theme does it (`src/app/theme/phone-overrides.ts`, only under
   `(pointer: coarse)`): icon and toggle buttons grow to 44px, buttons to 40px with an invisible 44px hit area, small
@@ -99,7 +99,7 @@ Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0
 ## Sections with several pages and month lists
 
 - A section with several pages shows them as tabs under the title (scrollable on a phone), one tab per built page,
-  never a tab for a page that is not built ([ADR 0006](../decisions/web/0006-section-pages-as-tabs-with-state-in-the-url.md)).
+  never a tab for a page that is not built ([ADR-0031](../adr/0031-section-pages-as-tabs-with-state-in-the-url.md)).
 - A section's settings are a page of their own, reached from a gear icon button («Настройки», tooltip and
   `aria-label`) at the end of the tab row, not a tab; it is tinted while the settings are open, and the settings page
   has no month picker.
@@ -178,7 +178,7 @@ Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0
 
 - The home page shows one section's summary at a time. A `ToggleButtonGroup` («Сводка») under the title switches them;
   it scrolls sideways on a phone instead of wrapping. Sections without a summary yet stay in it, disabled, with a
-  small «скоро» ([ADR 0008](../decisions/web/0008-home-page-as-a-registry-of-section-summaries.md)).
+  small «скоро» ([Web design decisions](../architecture/web.md#the-home-page-shows-one-section-summary-at-a-time-picked-from-a-registry)).
 - A month summary has the month picker on the left and a link to the section's month («Открыть расходы») on the right.
 - A month with nothing in it still shows its figure cards (the jar's balance is real) and replaces the rest with the
   empty state «За этот месяц записей нет».
@@ -233,3 +233,120 @@ Most use is the installed app on an Android phone ([ADR 0020](../decisions/web/0
 - Every icon-only button has an `aria-label` and a tooltip.
 - Text contrast is at least 4.5:1 in both schemes; check new colour pairs before adding them.
 - Respect `prefers-reduced-motion`: motion only for short state changes (menu width, hover).
+
+## Design decisions
+
+Choices that shape only this part of the system. Decisions that cross modules or are hard to reverse are
+[architecture decision records](../adr/README.md).
+
+### The «Синій плащ» theme with light, dark and system modes, in a Berry-style dashboard frame
+
+*Decided 2026-11-26; was ADR-0044 before the ADR log was trimmed on 2026-12-01.*
+
+The site replaces sheets and bots for a family and is used on phones and on a computer. Before any feature it needs one
+look, one colour system and one frame with navigation, so expenses, shopping, to-dos and gifts look alike. The owner
+compared three palettes and four MUI dashboard templates (the official MUI dashboard, Minimal, Berry, Mantis).
+
+**Options weighed:**
+
+- A. Own «Синій плащ» palette, MUI CSS-variable colour schemes, a frame in the style of Berry, written by us (chosen): more own code
+- B. Buy and copy a template (Minimal, Berry Pro): licence, large unused code
+- C. The free official MUI dashboard as is: no phone bottom bar, plain look
+- D. MUI default theme: no identity, no frame
+
+**Decision:**
+
+- Palette «Синій плащ»: royal blue primary, crimson secondary, steel and silver neutrals (inspired by the mood of a game
+  character, colours only). Headings in Exo 2, text in Inter, self-hosted through `@fontsource`.
+- Light and dark schemes through MUI CSS variables (`colorSchemes`, `data-color-scheme` on `<html>`); the person chooses
+  light, dark or system; the default is the system.
+- The frame follows the Berry style: full-width header, a side menu that collapses to icons on a computer, a bottom bar
+  with five sections on a phone, pages on a rounded tinted panel, gradient highlight cards on the home page. Own code.
+- The rules every feature follows are in [design.md](../rules/design.md).
+
+**Consequences:**
+
+- **Better:** a palette change happens in one file; every screen looks alike.
+- **Worse / accepted cost:** every screen is checked in both schemes and at phone width; the bottom bar holds at most
+  five sections (more go to «Ще», [Design rules](design.md#the-phones-bottom-bar-ends-with-ще-a-sheet-with-every-other-page)); two font packages and
+  `@mui/icons-material` in the bundle (icons imported one by one).
+
+**Revisit when:**
+
+- The family finds a scheme hard to read outdoors, or the bundle grows past the PERF2 budget.
+
+### The phone's bottom bar ends with «Ще», a sheet with every other page
+
+*Decided 2026-11-27; was ADR-0072 before the ADR log was trimmed on 2026-12-01.*
+
+The bottom bar on a phone held the five main sections only. «Про нас», «Телеграм», «Стан» and «Профіль» were reachable
+on a phone only through links on the home page or the profile page, so in the installed app member B could not find
+«Про нас» at all. [Web design decisions](../architecture/web.md#про-нас-is-a-section-of-its-own-with-person-tabs-про-мене-first) had kept the bar at five for that reason.
+
+**Options weighed:**
+
+- A. A sixth item «Ще» that opens a bottom sheet with the other pages (chosen)
+- B. Put every page in the bar: unreadable labels
+- C. A burger menu in the header: far from the thumb, easy to miss
+- D. Keep the links on the home page: pages stay hidden
+
+**Decision:**
+
+- The bar shows the five main sections and «Ще» (three dots). «Ще» is a button: it opens a bottom sheet
+  (`Drawer anchor="bottom"`, rounded top corners, safe area at the bottom) with every page not in the bar, in the side
+  menu's order: «Про нас», «Стан», «Телеграм», «Профіль» (`phoneMoreSections` in `app/shell/navigation/sections.ts`).
+- While one of those pages is open, «Ще» is the selected item; a tap on a page opens it and closes the sheet.
+- The computer keeps the side menu; «Профіль» stays in the header's member menu there.
+
+**Consequences:**
+
+- **Better:** every page is two taps away on a phone; the home page links stay as a shortcut.
+- **Worse / accepted cost:** six items leave about 60px each at 360px.
+- **Follow-up work:** a seventh page goes into the sheet, never into the bar.
+
+**Revisit when:**
+
+- A page in the sheet becomes daily use and should replace one in the bar.
+
+### Phone tap targets of 44px in the theme, rows that never squeeze, room for the keyboard
+
+*Decided 2026-11-27; was ADR-0073 before the ADR log was trimmed on 2026-12-01.*
+
+The site is used mostly as an installed app on Android phones. A review of every page at 360 and 412px found no
+sideways scroll, but:
+
+- row «⋮» buttons of 30px, icon buttons of 36px and buttons 37px high;
+- phone rows that put a comment in a 150px column next to the amount;
+- spending limits squeezed to a few characters a line next to their amounts;
+- two dialogs that were not full screen;
+- disabled scroll arrows of the section tabs taking room;
+- filters that took a third of the screen;
+- Chrome on Android keeps the layout viewport when the keyboard opens, so a full-screen dialog's actions sit under it.
+
+**Options weighed:**
+
+- A. Sizes in the theme under `@media (pointer: coarse)`; row layouts that stack; `interactive-widget=resizes-content` (chosen): a touch laptop gets the touch sizes
+- B. Fix sizes screen by screen: the next screen forgets
+- C. Bigger sizes for everyone: a bulky computer layout
+
+**Decision:**
+
+- **Tap targets in the theme** (`app/theme/phone-overrides.ts`), only under `@media (pointer: coarse)`: icon and toggle
+  buttons at least 44×44px; buttons at least 40px with an invisible 44px hit area (`::after`); clickable chips and small
+  icon buttons inside fields keep their look and get the same hit area; list item buttons at least 48px.
+- **Tabs on a phone** have no 90px minimum width, and a disabled scroll arrow takes no room.
+- **Phone rows:** the title, the amount and «⋮» share the first line; the details take the whole width under them
+  (`expenses/month-view/CompactRow.tsx`). Rows with more to say stack. A name is never put in a narrow column.
+- **Keyboard:** the viewport meta says `interactive-widget=resizes-content`; the bottom bar hides while a text field has
+  focus (`:has()`).
+- Every add or edit dialog is full screen below `sm`.
+
+**Consequences:**
+
+- **Better:** new screens get the touch sizes for free; no screen sets its own touch sizes.
+- **Worse / accepted cost:** a computer with a touch screen gets the touch sizes too, which is what its user needs; a
+  browser without `:has()` keeps the bar above the keyboard, which still works.
+
+**Revisit when:**
+
+- The family starts using a tablet or a computer with a touch screen as the main device.

@@ -5,7 +5,7 @@
 - **Depends on:** none
 - **Exact paths:** `src/Modules/Expenses/Expenses.Domain/Budget/LimitCarryOver.cs`; `tests/UnitTests/Expenses/Domain/Budget/LimitCarryOverTests.cs` (relative to `api/`)
 - **Test level:** domain unit
-- **Architecture basis:** [ADR 0019](../../../../../../decisions/backend/0019-spending-limits-as-category-sets.md), [requirements](../../requirements/carry-over.md)
+- **Architecture basis:** [Expenses design decisions](../../../../../../modules/expenses.md#spending-limits-are-named-overlapping-sets-of-categories-stored-in-the-module), [requirements](../../requirements/carry-over.md)
 
 ## Work
 

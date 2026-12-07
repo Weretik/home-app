@@ -104,11 +104,11 @@ search box, so no trigram index. Migration `Initial` only adds objects (expand o
 | AF-005 | Low | accepted | `Gifts.Api/GiftVersionHeader.cs`, `Gifts.Application/HouseholdDay.cs` | the same logic exists in Expenses | two copies to keep in step | backend | rule of three: move to `BuildingBlocks.Api` / `BuildingBlocks.Application` when a third module needs them | review |
 | AF-006 | Low | accepted | integration tests | no concurrent test for two racing creates or a delete racing a new gift | the race paths (`UniqueConstraintViolationException`, FK refusal) run only in production | backend | accepted for a family app; the guards are database constraints and the catch blocks mirror Expenses, which has the same coverage | review |
 | AF-007 | Low | accepted | `CreateDetailHandler.cs`, `CreateCategoryHandler.cs` | "last sort order + 10" read and insert are not atomic | two racing creates can get the same position; order then falls back to the label/name | backend | accepted: harmless tie, no reordering feature yet | review |
-| AF-008 | Info | open (handoff) | `gifts.*` tables | columns have no database defaults (`status`, `sort_order`, `created_at_utc`, variant `id` are required) | the import SQL must supply every non-null column | coordinator | noted in the final report and ADR 0026 | import dry run on a local database |
+| AF-008 | Info | open (handoff) | `gifts.*` tables | columns have no database defaults (`status`, `sort_order`, `created_at_utc`, variant `id` are required) | the import SQL must supply every non-null column | coordinator | noted in the final report and Gifts design decisions | import dry run on a local database |
 
 New-feature review list (items the repository rules do not already cover): non-functional numbers → AF-001;
-permission per endpoint → ➖ open site (ADR 0015), owner check not applicable (every member owns all data); personal
-data → details (body sizes), kept until deleted, not logged (ADR 0025); rate limit per endpoint → every write
+permission per endpoint → ➖ open site (ADR-0017), owner check not applicable (every member owns all data); personal
+data → details (body sizes), kept until deleted, not logged (Gifts design decisions); rate limit per endpoint → every write
 `PublicWrite`, reads global default; action journal → ➖ none in the project; monthly cost → ➖ none added.
 
 ## Verification summary

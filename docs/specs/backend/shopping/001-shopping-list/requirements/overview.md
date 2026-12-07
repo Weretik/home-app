@@ -23,7 +23,7 @@ Sheet and its Telegram bot.
 ## Out of scope
 
 - Sign-in and per-user rights: the site is open and rate limited until the Identity module (as Expenses,
-  [ADR 0015](../../../../../decisions/backend/0015-expenses-open-until-identity.md)). «Кто я» is chosen on the device and sent
+  [ADR-0017](../../../../../adr/0017-expenses-open-until-identity.md)). «Кто я» is chosen on the device and sent
   as `addedBy` / `by`.
 - The Telegram bot and «-молоко» text removal (the site has a delete button), undo as an endpoint (the web undoes an
   add by deleting the added rows).
@@ -42,7 +42,7 @@ Sheet and its Telegram bot.
 | Volume | list ≤ ~100 rows, history ~3 000 rows a year, ~400 keywords | queries bounded: list in memory, history paged in SQL (≤100), frequent grouped in SQL |
 | Freshness | another person's change visible within 20 s | web polling; the API is stateless |
 | Concurrency | The family members tick and edit at once without lost updates | status toggle sets a target value; edits use `xmin` + `If-Match` → 409 |
-| Repeats | a flaky phone repeating an add does not duplicate items | `Idempotency-Key` on creates (ADR 0007) |
+| Repeats | a flaky phone repeating an add does not duplicate items | `Idempotency-Key` on creates (ADR-0007) |
 | Security | open writes rate limited by `PublicWrite` (60/min per address) | every write endpoint opts in; tested on the OpenAPI document conventions |
 | Personal data | only the names «member B» / «member A» as who added / bought | no new personal data list entries |
 
