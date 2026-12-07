@@ -18,7 +18,7 @@ export const isStale = (error: Error) =>
     error.status === 412 ||
     error.code === 'gifts.changed_meanwhile');
 
-/** Turns a failed Gifts write into Russian text (docs/rules.md, "API"); `action` names the failed step. */
+/** Turns a failed Gifts write into Russian text (docs/rules/web.md, "API"); `action` names the failed step. */
 export function describeWriteError(
   error: Error,
   action = 'зберегти',

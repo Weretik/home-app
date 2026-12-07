@@ -4,7 +4,7 @@ using Notes.Domain.Notes;
 namespace Notes.Application.Features.Notes;
 
 /// <summary>
-/// Who writes a note: the person of the signed-in member from Identity (ADR 0040), mapped to the module's own
+/// Who writes a note: the person of the signed-in member from Identity (ADR-0041), mapped to the module's own
 /// <see cref="NotePerson"/>; null for a member with no person in the household (R-008).
 /// </summary>
 public static class NoteAuthors

@@ -1,4 +1,4 @@
-// Every mechanical rule of docs/rules.md, in the order the rules table lists them. `check-structure.mjs` runs them all;
+// Every mechanical rule of docs/rules/web.md, in the order the rules table lists them. `check-structure.mjs` runs them all;
 // `rules.test.mjs` proves each one catches a breach.
 import { neverIndexed } from './app-rules.mjs';
 import {

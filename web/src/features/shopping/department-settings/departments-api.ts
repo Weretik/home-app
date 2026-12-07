@@ -11,7 +11,7 @@ import { shoppingKey } from '../data/shopping-api';
 export type Department = Schema<'DepartmentItem'>;
 export type DepartmentRequest = Schema<'UpdateShoppingDepartmentRequest'>;
 
-/** The query of `useDepartments`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `useDepartments`, also used to load it ahead for offline use (ADR-0048). */
 export const departmentsQuery = () =>
   queryOptions({
     queryKey: [...shoppingKey, 'departments'],

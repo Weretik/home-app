@@ -26,7 +26,7 @@ const subjects = {
   category: { changed: 'Категорію змінили', gone: 'Цієї категорії вже немає' },
 } as const;
 
-/** Turns a failed write into Ukrainian text (docs/rules.md, "API"); `action` names the failed step. */
+/** Turns a failed write into Ukrainian text (docs/rules/web.md, "API"); `action` names the failed step. */
 export function describeWriteError(
   error: Error,
   action = 'зберегти',

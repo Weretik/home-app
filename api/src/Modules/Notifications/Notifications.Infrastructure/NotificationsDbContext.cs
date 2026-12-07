@@ -22,6 +22,6 @@ public sealed class NotificationsDbContext(DbContextOptions<NotificationsDbConte
 
     public DbSet<SchedulerHeartbeat> Heartbeats => Set<SchedulerHeartbeat>();
 
-    /// <summary>Planned messages are sent by the outbox (ADR 0033).</summary>
+    /// <summary>Planned messages are sent by the outbox (ADR-0024).</summary>
     protected override bool HasOutbox => true;
 }

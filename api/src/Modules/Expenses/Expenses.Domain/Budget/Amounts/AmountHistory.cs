@@ -2,10 +2,12 @@ namespace Expenses.Domain.Budget.Amounts;
 
 /// <summary>
 /// The amounts of a limit by the period they start in, so changing a limit does not rewrite earlier periods
-/// (ADR 0041). Immutable: a change returns a new history. The amount of a period is the amount of the last step that
-/// starts on or before the period's first day; a period before the first step takes the first step's amount.
+/// (Expenses design decisions). Immutable: a change returns a new history. The amount of a period is the amount of the last step that
+/// starts on or before the period's first day; a period before the first step takes the first step's amount. Two
+/// histories are equal when they hold the same steps; <c>default</c> is the same as <see cref="Start"/> with 0, the
+/// history of a limit with no amount.
 /// </summary>
-public sealed class AmountHistory : IEquatable<AmountHistory>
+public readonly record struct AmountHistory
 {
     /// <summary>The start of the first step of a new limit, so its amount applies to every period.</summary>
     public static readonly DateOnly Beginning = new(2000, 1, 1);
@@ -13,12 +15,16 @@ public sealed class AmountHistory : IEquatable<AmountHistory>
     /// <summary>The last day a step may start on.</summary>
     public static readonly DateOnly LastDay = new(2100, 12, 31);
 
-    private readonly AmountStep[] _steps;
+    private readonly AmountStep[]? _steps;
 
     private AmountHistory(AmountStep[] steps) => _steps = steps;
 
     /// <summary>The steps, oldest first, one per start day; never empty. A read-only view, so the history stays immutable.</summary>
-    public IReadOnlyList<AmountStep> Steps => Array.AsReadOnly(_steps);
+    public IReadOnlyList<AmountStep> Steps => Array.AsReadOnly(Items);
+
+    private static readonly AmountStep[] Nothing = [new AmountStep(Beginning, 0m)];
+
+    private AmountStep[] Items => _steps ?? Nothing;
 
     /// <summary>One amount for every period: a single step from <see cref="Beginning"/>.</summary>
     public static AmountHistory Start(decimal amount) => new([new AmountStep(Beginning, amount)]);
@@ -47,8 +53,9 @@ public sealed class AmountHistory : IEquatable<AmountHistory>
     /// <summary>The amount of the period that starts on <paramref name="periodStart"/>.</summary>
     public decimal For(DateOnly periodStart)
     {
-        var amount = _steps[0].Amount;
-        foreach (var step in _steps)
+        var steps = Items;
+        var amount = steps[0].Amount;
+        foreach (var step in steps)
         {
             if (step.From > periodStart)
                 break;
@@ -64,20 +71,18 @@ public sealed class AmountHistory : IEquatable<AmountHistory>
     /// </summary>
     public AmountHistory ChangeFrom(DateOnly from, decimal amount)
     {
-        var kept = _steps.Where(s => s.From < from).ToList();
+        var kept = Items.Where(s => s.From < from).ToList();
         if (kept.Count == 0 || kept[^1].Amount != amount)
             kept.Add(new AmountStep(from, amount));
         return new AmountHistory([.. kept]);
     }
 
-    public bool Equals(AmountHistory? other) => other is not null && _steps.SequenceEqual(other._steps);
-
-    public override bool Equals(object? obj) => Equals(obj as AmountHistory);
+    public bool Equals(AmountHistory other) => Items.SequenceEqual(other.Items);
 
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        foreach (var step in _steps)
+        foreach (var step in Items)
             hash.Add(step);
         return hash.ToHashCode();
     }

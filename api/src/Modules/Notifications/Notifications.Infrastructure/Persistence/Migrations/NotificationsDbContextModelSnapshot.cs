@@ -219,8 +219,8 @@ namespace Notifications.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Notifications.Domain.Schedule.SchedulerHeartbeat", b =>
                 {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer")
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
                         .HasColumnName("id");
 
                     b.Property<DateTimeOffset?>("LastTickAtUtc")
@@ -229,12 +229,12 @@ namespace Notifications.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("scheduler_heartbeat", "notifications");
+                    b.ToTable("scheduler_heartbeats", "notifications");
 
                     b.HasData(
                         new
                         {
-                            Id = 1
+                            Id = new Guid("5b0e3c8a-2f6d-4e1b-9c47-8a3d1f6e2b90")
                         });
                 });
 #pragma warning restore 612, 618

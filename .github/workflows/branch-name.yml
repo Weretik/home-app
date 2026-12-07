@@ -1,7 +1,7 @@
 name: Branch name
 
 # Every pull request branch follows Conventional Branch: <type>/<short-kebab-description>
-# (docs/decisions/0007-conventional-branch-names.md). Bot branches (dependabot/*, renovate/*) are allowed as they are.
+# (docs/adr/0036-conventional-branch-names.md). Bot branches (dependabot/*, renovate/*) are allowed as they are.
 on:
   pull_request:
     types: [opened, reopened, synchronize, edited]

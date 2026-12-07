@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <UserSecretsId>home-app-host-api</UserSecretsId>
-    <!-- Every local build writes the OpenAPI document of the code to docs/contracts/openapi.json. -->
+    <!-- Every local build writes the OpenAPI document of the code to the repository's docs/contracts/openapi.json. -->
     <OpenApiGenerateDocuments Condition="'$(DOTNET_RUNNING_IN_CONTAINER)' != 'true'">true</OpenApiGenerateDocuments>
-    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../../docs/contracts</OpenApiDocumentsDirectory>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../../../docs/contracts</OpenApiDocumentsDirectory>
     <OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
   </PropertyGroup>
 

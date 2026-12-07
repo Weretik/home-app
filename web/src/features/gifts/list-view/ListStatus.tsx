@@ -21,7 +21,7 @@ interface ListStatusProps {
   children: ReactNode;
 }
 
-/** Loading, error and empty states of a gift tab (docs/design.md: designed, not blank); the list otherwise. */
+/** Loading, error and empty states of a gift tab (docs/rules/design.md: designed, not blank); the list otherwise. */
 export function ListStatus(props: ListStatusProps) {
   const online = useOnline();
   const { isPending, error, isEmpty, isFiltered, empty, children } = props;

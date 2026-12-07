@@ -3,7 +3,7 @@ namespace Identity.Application.Features.Members;
 /// <summary>
 /// The e-mail addresses that may sign in (setting <c>Identity:AllowedEmails</c>), compared trimmed and
 /// case-insensitively (spec identity/001, R-002). The position says who the member is (spec identity/002, R-001,
-/// ADR 0038): entry 0 is Vitaliy, entry 1 is Maria; any later entry may sign in but is nobody in particular.
+/// ADR-0039): entry 0 is Vitaliy, entry 1 is Maria; any later entry may sign in but is nobody in particular.
 /// </summary>
 public sealed class FamilyAllowlist
 {

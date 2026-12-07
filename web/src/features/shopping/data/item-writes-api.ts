@@ -64,7 +64,7 @@ export const addRequest = ({ body, idempotencyKey }: AddInput) => ({
 
 /**
  * Adds items from text («молоко, хлеб, яйца 10»); the API splits it, finds departments and merges repeats. A queued
- * write (web ADR 0022): offline it waits and is sent when the network is back; every shopping query refreshes after.
+ * write (ADR-0048): offline it waits and is sent when the network is back; every shopping query refreshes after.
  */
 export const useAddItems = () =>
   useQueuedWrite<AddInput, AddItemsResult>(addRequest);
@@ -118,7 +118,7 @@ export function useClearCart() {
 }
 
 /**
- * The Idempotency-Key of an add (docs/rules.md, "Writes"): the same key while the same data is retried, a new one
+ * The Idempotency-Key of an add (docs/rules/web.md, "Writes"): the same key while the same data is retried, a new one
  * when the data changes or after a success (`renew`).
  */
 export function useIdempotencyKey() {

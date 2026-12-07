@@ -70,7 +70,7 @@ export const addTaskRequest = ({ body, idempotencyKey }: AddTaskInput) => ({
   label: `справу «${body.title}»`,
 });
 
-/** The quick add of a task: a queued write (web ADR 0022), so offline it waits and is sent when the network is back. */
+/** The quick add of a task: a queued write (ADR-0048), so offline it waits and is sent when the network is back. */
 export const useAddTask = () => useQueuedWrite(addTaskRequest);
 
 /** Deletes a task for good. */
@@ -87,7 +87,7 @@ export function useDeleteTask() {
 }
 
 /**
- * The Idempotency-Key of one opened form or one quick-add text (docs/rules.md, "Writes"): the same key while the same
+ * The Idempotency-Key of one opened form or one quick-add text (docs/rules/web.md, "Writes"): the same key while the same
  * data is retried, a new one when the data changes, and a new one after a success (`renew`), so adding the same title
  * twice on purpose makes two tasks.
  */

@@ -1,4 +1,4 @@
-/** The URL parameter of a link to one gift (web ADR 0013): `/gifts?gift=<id>`. */
+/** The URL parameter of a link to one gift (web design decisions): `/gifts?gift=<id>`. */
 export const GIFT_PARAM = 'gift';
 
 export type GiftLinkStep<T> =

@@ -14,7 +14,7 @@ export type SavePushSubscriptionRequest = Schema<'SavePushSubscriptionRequest'>;
 
 export const pushKey = [...notificationsKeys.all, 'push'] as const;
 
-/** The query of `usePushStatus`, also used to load it ahead for offline use (web ADR 0022). */
+/** The query of `usePushStatus`, also used to load it ahead for offline use (ADR-0048). */
 export const pushStatusQuery = () =>
   queryOptions({
     queryKey: pushKey,

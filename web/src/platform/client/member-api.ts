@@ -13,7 +13,7 @@ export const memberKeys = {
 
 /**
  * The signed-in member (`getCurrentMember`); it does not change during a session. In platform/ because every section
- * starts on the signed-in person (web ADR 0016) and features never import each other.
+ * starts on the signed-in person (web design decisions) and features never import each other.
  */
 export function useCurrentMember() {
   return useQuery({

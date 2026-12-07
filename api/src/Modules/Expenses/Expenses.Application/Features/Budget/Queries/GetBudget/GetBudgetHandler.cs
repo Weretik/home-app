@@ -1,5 +1,6 @@
 using BuildingBlocks.Domain.Results;
 using Expenses.Domain.Budget;
+using Expenses.Domain.Budget.Amounts;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,11 +26,14 @@ public sealed class GetBudgetHandler(IExpensesDbContext db, TimeProvider clock) 
         return new BudgetView(
             settings.Version,
             settings.MonthlyLimitFor(LimitCarryOver.PeriodStart(LimitPeriod.Month, today)),
-            settings.MonthlyLimits.Steps,
+            Items(settings.MonthlyLimits),
             settings.SavingsGoal,
             settings.LimitsFrom,
             limits.Select(l => new SpendingLimitItem(
-                l.Id, l.Version, l.Name, l.Period, l.AmountFor(LimitCarryOver.PeriodStart(l.Period, today)), l.Amounts.Steps, l.CategoryIds))
+                l.Id.Value, l.Version, l.Name, l.Period, l.AmountFor(LimitCarryOver.PeriodStart(l.Period, today)), Items(l.Amounts), l.CategoryIds.Select(id => id.Value).ToList()))
                 .ToList());
     }
+
+    private static List<AmountStepItem> Items(AmountHistory history) =>
+        history.Steps.Select(s => new AmountStepItem(s.From, s.Amount)).ToList();
 }

@@ -1,6 +1,6 @@
 import type { Recipient } from './summary-api';
 
-/** Own copy of the Gifts labels: features never import each other (web ADR 0008). */
+/** Own copy of the Gifts labels: features never import each other (web design decisions). */
 export const recipientLabels: Record<Recipient, string> = {
   Maria: 'Маша',
   Vitaliy: 'Віталій',
