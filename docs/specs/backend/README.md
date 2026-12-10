@@ -26,6 +26,7 @@ SDD existed; it gives the behavior stable ids and lists gaps, and changes nothin
 | Notifications | [002 — Web Push next to Telegram (subscriptions, VAPID sender, digests on both channels)](notifications/002-web-push/README.md) | change | implemented | [web 002](../web/notifications/002-push-settings/README.md), [web platform 003](../web/platform/003-pwa-offline/README.md) |
 | Platform | [001 — Ukrainian texts from the API and the bot](platform/001-ukrainian-texts/README.md) | new | implemented, audited | [web 001](../web/platform/001-ukrainian-interface/README.md) |
 | Platform | [002 — Telemetry and free alerts](platform/002-telemetry/README.md) | new | implemented | — |
+| Platform | [003 — MCP server: the family data as tools for Claude (13 tools, OAuth over sessions)](platform/003-mcp-server/README.md) | new | accepted | — |
 | Shopping | [001 — Shopping list (list, cart, history, departments, keywords, frequent items, summary)](shopping/001-shopping-list/README.md) | new | implemented | [web 001](../web/shopping/001-shopping-list/README.md) |
 | Shopping | [002 — Name suggestions for the quick add](shopping/002-name-suggestions/README.md) | new | implemented, audited | [web 002](../web/shopping/002-name-suggestions/README.md) |
 | Todos | [001 — Todos module (tasks, steps, statuses, categories, archive, summary)](todos/001-todos-module/README.md) | new | implemented, audited | [web 001](../web/todos/001-todos-section/README.md) |
