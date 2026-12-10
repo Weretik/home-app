@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted |
+| **Status** | Accepted; amended by [ADR-0054](0054-mcp-tools-served-by-each-module.md) (an optional sixth project, `<Module>.Mcp`) |
 | **Date** | 2026-11-16 |
 | **Decided by** | the owner |
 | **Area** | backend · structure |
@@ -79,3 +79,4 @@ It wins because drivers 1–3 become compile errors or tests instead of review c
 | --- | --- |
 | 2026-11-16 | Accepted (from the template). Was backend ADR 0002. |
 | 2026-12-01 | Rewritten in the full ADR template; renumbered into the single series. |
+| 2026-12-10 | Amended by ADR-0054: a module with MCP tools adds an optional `<Module>.Mcp` project. |

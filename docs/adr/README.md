@@ -30,7 +30,7 @@ names the record that replaced the part.
 | ADR | Decision | Area | Status | Date |
 | --- | --- | --- | --- | --- |
 | [ADR-0001](0001-modular-monolith.md) | One deployable API built as a modular monolith, not microservices | backend · structure | Accepted | 2026-11-16 |
-| [ADR-0002](0002-module-projects-and-contracts.md) | Five projects per module; other modules are used only through `Contracts` | backend · structure | Accepted | 2026-11-16 |
+| [ADR-0002](0002-module-projects-and-contracts.md) | Five projects per module; other modules are used only through `Contracts` | backend · structure | Accepted (amended) | 2026-11-16 |
 | [ADR-0003](0003-result-and-typed-errors.md) | Business rules return `Result` with a typed `Error`; exceptions are for bugs and outages | backend · error handling | Accepted | 2026-11-16 |
 | [ADR-0004](0004-dbcontext-port-instead-of-repositories.md) | A `DbContext` port per module instead of repositories | backend · data access | Accepted | 2026-11-16 |
 | [ADR-0005](0005-schema-per-module.md) | One PostgreSQL database with a schema per module, no foreign keys across schemas | backend · data | Accepted | 2026-11-16 |
@@ -82,3 +82,5 @@ names the record that replaced the part.
 | [ADR-0051](0051-value-objects-and-checked-aggregate-roots.md) | Value objects are record structs, aggregate roots are checked | backend · Domain, all modules | Accepted | 2026-11-28 |
 | [ADR-0052](0052-one-documentation-folder.md) | All documentation in one root folder | repository · documentation | Accepted (amended) | 2026-11-30 |
 | [ADR-0053](0053-one-adr-series-in-the-full-template.md) | One ADR series in `docs/adr/` for architecture decisions only, every record in the full template | repository · documentation | Accepted | 2026-12-01 |
+| [ADR-0054](0054-mcp-tools-served-by-each-module.md) | The API serves MCP at `/mcp`; each module brings its tools in an optional `<Module>.Mcp` project | backend · structure, AI integration | Accepted | 2026-12-10 |
+| [ADR-0055](0055-oauth-for-mcp-clients-over-family-sessions.md) | Identity is the OAuth 2.1 server for MCP clients; a client's token is a family session | backend · Identity, security | Accepted | 2026-12-10 |
