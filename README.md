@@ -203,7 +203,7 @@ npm run dev
 
 ## Author
 
-Built by [Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliythupin/), full-stack .NET + React developer. The same
+Built by [Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliy-tsiupin/), full-stack .NET + React developer. The same
 approach runs in the production systems I build for businesses.
 
 ## License
